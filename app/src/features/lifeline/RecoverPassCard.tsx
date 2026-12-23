@@ -23,16 +23,19 @@ export function RecoverPassCard() {
 	const [checked, setChecked] = useState<string | null>(null);
 	const [done, setDone] = useState<{ recovered: string[]; skipped: string[] } | null>(null);
 
-	const check = async (event?: FormEvent) => {
-		event?.preventDefault();
-		const id = oldId.trim();
-		if (!id) return;
+	const readStatus = async (id: string) => {
 		const result = await run(() => dataSource.lifeline.claimOf(id));
 		if (result?.ok) {
 			setStatus(result.value);
 			setChecked(id);
-			setDone(null);
 		}
+		return result?.ok === true;
+	};
+
+	const check = async (event: FormEvent) => {
+		event.preventDefault();
+		const id = oldId.trim();
+		if (id && (await readStatus(id))) setDone(null);
 	};
 
 	const finish = async () => {
@@ -42,7 +45,8 @@ export function RecoverPassCard() {
 		});
 		if (result?.ok) {
 			setDone({ recovered: result.value.recovered, skipped: result.value.skipped });
-			void check();
+			// Refresh the claim without clearing the hand-over summary just shown.
+			void readStatus(checked);
 		}
 	};
 
