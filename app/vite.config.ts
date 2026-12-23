@@ -64,7 +64,7 @@ export default defineConfig({
 		chunkSizeWarningLimit: 3500,
 	},
 	test: {
-		include: ["src/**/*.test.ts", "api/**/*.test.ts"],
+		include: ["src/**/*.test.ts", "api/**/*.test.ts", "shared/**/*.test.ts"],
 		// Tests read English whatever the machine's language is.
 		setupFiles: ["src/testSetup.ts"],
 	},

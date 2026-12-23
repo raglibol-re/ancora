@@ -1,6 +1,6 @@
 import { startAuthentication, startRegistration } from "@simplewebauthn/browser";
 import { IndexedDBStorage, SmartAccountErrorCode, SmartAccountKit } from "smart-account-kit";
-import { withRpcTimeout } from "../../../shared/rpcServer.ts";
+import { withRpcGuards } from "../../../shared/rpcServer.ts";
 import { askAgainForFreshTransactions } from "./freshTransactions.ts";
 import type { TestnetConfig } from "./testnetConfig.ts";
 
@@ -37,7 +37,7 @@ export function passkeyKit(config: TestnetConfig): SmartAccountKit {
 			startAuthentication,
 		},
 	});
-	askAgainForFreshTransactions(withRpcTimeout(kit.rpc));
+	askAgainForFreshTransactions(withRpcGuards(kit.rpc));
 	return kit;
 }
 
