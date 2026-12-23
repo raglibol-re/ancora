@@ -2,6 +2,13 @@
 
 Notable changes to ancora, newest first. The project is in public preview on the Stellar testnet and has no versioned app releases yet; contract releases are named where they matter.
 
+## 2026-12-23
+
+### Fixed
+
+- Completing a Lifeline recovery now keeps the "Handed over in … organizations" summary on screen; the status refresh right after it used to clear it.
+- One busy answer from the public testnet RPC no longer switches open apps to sample data: the server's health check asks once more before reporting the testnet unreachable.
+
 ## 2026-11-15
 
 ### Added

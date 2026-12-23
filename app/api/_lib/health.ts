@@ -15,7 +15,20 @@ export type RpcHealth = {
 	error?: string;
 };
 
+// The public testnet RPC rejects single calls when busy ("preflight queue full; retry later").
+// One rejection would otherwise switch every open app to sample data for the next 30 s, so a fast
+// failure is asked once more; a slow one is not, to stay within the browser's 12 s wait.
+const RETRY_WITHIN_MS = 4_000;
+const RETRY_PAUSE_MS = 1_000;
+
 export async function rpcHealth(config: ServerConfig): Promise<RpcHealth> {
+	const first = await latestLedger(config);
+	if (first.ok || first.latencyMs > RETRY_WITHIN_MS) return first;
+	await new Promise((resolve) => setTimeout(resolve, RETRY_PAUSE_MS));
+	return latestLedger(config);
+}
+
+async function latestLedger(config: ServerConfig): Promise<RpcHealth> {
 	const started = Date.now();
 	try {
 		const latest = await rpcServer(config.rpcUrl).getLatestLedger();
