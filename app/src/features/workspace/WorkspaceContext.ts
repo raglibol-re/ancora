@@ -9,6 +9,8 @@ export type SourceStatus = {
 	demoMode: DemoMode | null;
 	/** Set when the testnet was wanted but sample data is shown instead. */
 	fallbackReason: string | null;
+	/** The testnet stays in use but its last health check failed, so steps may fail for now. */
+	degraded: boolean;
 	/** Re-checks the site health and switches back to the testnet if it answers. */
 	retry: () => void;
 };

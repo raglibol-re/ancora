@@ -66,8 +66,18 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
 		if (testnetConfig && preferences.dataSource !== "sample" && !testnet) void loadTestnet();
 	}, [preferences.dataSource]);
 
-	const resolution = resolveDataSource(preferences.dataSource, health, testnetConfig !== null);
+	// Once this page runs on the testnet, a failed check no longer swaps in sample data.
+	const [ranOnTestnet, setRanOnTestnet] = useState(false);
+	const resolution = resolveDataSource(
+		preferences.dataSource,
+		health,
+		testnetConfig !== null,
+		ranOnTestnet,
+	);
 	const wantsTestnet = resolution?.effective === "testnet";
+	useEffect(() => {
+		if (wantsTestnet) setRanOnTestnet(true);
+	}, [wantsTestnet]);
 
 	useEffect(() => {
 		if (wantsTestnet && !testnetSource) void loadTestnet().then(setTestnetSource);
@@ -98,6 +108,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
 			sourceStatus={{
 				demoMode: resolution.demoMode,
 				fallbackReason: resolution.fallbackReason,
+				degraded: resolution.degraded,
 				retry: checkHealth,
 			}}
 			preferences={preferences}

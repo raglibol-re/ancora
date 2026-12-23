@@ -88,6 +88,8 @@ export const de: Readonly<Record<string, string>> = {
 	"real transactions with test money; the rules run in your organization's contract. Signed in as {name}.":
 		"echte Transaktionen mit Testgeld; die Regeln laufen im Vertrag Ihrer Organisation. Angemeldet als {name}.",
 	"Updating from Stellar…": "Wird von Stellar aktualisiert…",
+	"Stellar's network is answering slowly right now, so a step may fail; try it again in a moment.":
+		"Das Stellar-Netzwerk antwortet gerade langsam, daher kann ein Schritt fehlschlagen. Versuchen Sie es gleich noch einmal.",
 	Change: "Ändern",
 	"Simulated:": "Simuliert:",
 	"sample data, not on the Stellar testnet. Viewing as {name}.":

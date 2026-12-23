@@ -35,8 +35,17 @@ export function DataSourceBanner() {
 						{ name: me.name },
 					)}
 					{syncing ? ` ${t("Updating from Stellar…")}` : ""}
+					{sourceStatus.degraded
+						? ` ${t("Stellar's network is answering slowly right now, so a step may fail; try it again in a moment.")}`
+						: ""}
 				</span>
-				<Link to="/app/me#data-source">{t("Change")}</Link>
+				{sourceStatus.degraded ? (
+					<button type="button" className={styles.retry} onClick={sourceStatus.retry}>
+						{t("Retry")}
+					</button>
+				) : (
+					<Link to="/app/me#data-source">{t("Change")}</Link>
+				)}
 			</p>
 		);
 	}

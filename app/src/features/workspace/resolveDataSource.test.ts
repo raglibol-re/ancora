@@ -40,7 +40,26 @@ describe("resolveDataSource", () => {
 		expect(resolveDataSource("auto", "unreachable", true)).toEqual({
 			effective: "sample",
 			fallbackReason: null,
+			degraded: false,
 			demoMode: null,
+		});
+	});
+
+	it("keeps a page that already runs on the testnet there when a check fails", () => {
+		for (const failed of [rpcDown, "unreachable" as const]) {
+			expect(resolveDataSource("auto", failed, true, true)).toMatchObject({
+				effective: "testnet",
+				fallbackReason: null,
+				degraded: true,
+			});
+		}
+		expect(resolveDataSource("auto", up, true, true)).toMatchObject({ degraded: false });
+	});
+
+	it("still follows a deliberate switch to sample data on a page that ran on the testnet", () => {
+		expect(resolveDataSource("sample", rpcDown, true, true)).toMatchObject({ effective: "sample" });
+		expect(resolveDataSource("auto", siteSample, true, true)).toMatchObject({
+			effective: "sample",
 		});
 	});
 });
