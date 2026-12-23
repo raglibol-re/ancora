@@ -38,7 +38,7 @@ All documented in `app/.env.example`; local values live in the gitignored `app/.
 |---|---|---|
 | CI (`ci.yml`) | every push | `pnpm verify`, contract fmt, clippy and tests |
 | Live check (`live-check.yml`) | hourly at :17 | production answers, can sponsor fees and hand out test money (`scripts/check-live.mjs`) |
-| E2E (`e2e.yml`) | nightly 05:30 UTC, or by hand | the eleven Playwright flows against production |
+| E2E (`e2e.yml`) | nightly 05:30 UTC, or by hand | the eleven Playwright flows against production; a flow gets one retry in CI, and the run summary lists flows that passed only on the second try |
 | Backup (`backup.yml`) | nightly 03:15 UTC, or by hand | encrypted export of the Neon tables, kept 90 days |
 
 ## Operating it
@@ -85,7 +85,7 @@ In priority order. Product milestones are in ROADMAP.
 ## Known issues
 
 - **End-to-end stall in CI (15 Nov, run `43728889451`):** the deal flow's "Propose the deal" click took 154 s while the page stopped painting, so no transaction was sent and the flow timed out. It passed locally right after, and profiling the Deals page with a 4× slower CPU showed 1.8 s of long tasks in the first 5 s and idle afterwards. The likely cause is the CI runner's browser. If stalls appear in other flows too, try retries or a larger runner before changing code.
-- **Testnet RPC latency** is often 1–6 s per call. The app waits 12 s for `/api/health` before falling back to sample data, and every RPC client times out after 30 s (`app/shared/rpcServer.ts`; always use `rpcServer()` or `withRpcTimeout()`).
+- **Testnet RPC latency** is often 1–6 s per call. The app waits 12 s for `/api/health` before falling back to sample data, and every RPC client times out after 30 s and asks again up to three times while the RPC answers busy (`app/shared/rpcServer.ts`; always use `rpcServer()` or `withRpcGuards()`). Once a page runs on the testnet, a failed health check keeps it there with a "slow network" notice instead of switching to sample data.
 - **Pictures uploaded before 12 Nov** point at the old Blob store and show initials once it is deleted, until they are uploaded again.
 - **The automatic stablecoin refills** have run in tests and by hand but not yet inside a live request; they start when a float drops below 500.
 

@@ -29,5 +29,6 @@ npm-debug.log*
 playwright-report/
 pnpm-debug.log*
 test-results/
+e2e-results.json
 yarn-debug.log*
 yarn-error.log*

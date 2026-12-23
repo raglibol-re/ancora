@@ -98,6 +98,7 @@ Gaps measured against Revolut Business for everyday banking and Squads (Solana) 
 2. **End-to-end coverage** of the remaining flows (M1). Playwright with Chromium's virtual WebAuthn authenticator already drives eleven flows nightly; it is the main quality lever.
 3. **Mainnet profile:** network settings per environment, the operator key in a KMS instead of a Vercel secret, a fee budget with alerts, rate limits on every function, storage migrations between contract releases.
 4. **Monitoring:** error tracking for the app and the functions. The hourly live check (`scripts/check-live.mjs`) already covers uptime, the RPC, test money and the operator's XLM float.
+   - **Own RPC endpoint:** the public testnet RPC is rate-limited and causes most nightly E2E failures; a provider with its own quota (and a second URL to fall back to) removes the remaining noise. The app already asks again while the RPC answers busy (`app/shared/rpcServer.ts`).
 5. **Legal and partners:** KYB and fiat through a licensed partner (euro SEPA anchor, MoneyGram Access for cash), terms and privacy, the "not a bank" wording reviewed per jurisdiction.
 
 ### Everyday banking

@@ -7,7 +7,12 @@ Notable changes to ancora, newest first. The project is in public preview on the
 ### Fixed
 
 - Completing a Lifeline recovery now keeps the "Handed over in … organizations" summary on screen; the status refresh right after it used to clear it.
-- One busy answer from the public testnet RPC no longer switches open apps to sample data: the server's health check asks once more before reporting the testnet unreachable.
+- The public testnet RPC's "busy, retry later" answers no longer fail a step: every RPC call asks again up to three times over about 5 seconds.
+- A page already running on the testnet no longer switches to sample data (and loses what was being typed) when a health check fails; it stays on the testnet and the banner says the network is slow, with a Retry button.
+
+### Changed
+
+- Nightly end-to-end flows get one retry in CI; the run summary lists the flows that passed only on the second try.
 
 ## 2026-11-15
 

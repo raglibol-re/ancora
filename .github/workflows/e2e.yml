@@ -36,6 +36,12 @@ jobs:
       - run: pnpm e2e
         env:
           E2E_BASE_URL: https://ancora-gray.vercel.app
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f e2e-results.json ]; then
+            node e2e/flakySummary.mjs e2e-results.json >> "$GITHUB_STEP_SUMMARY"
+          fi
       - if: failure()
         uses: actions/upload-artifact@v4
         with:
