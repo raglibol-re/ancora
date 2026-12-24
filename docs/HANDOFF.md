@@ -2,13 +2,13 @@
 
 What someone taking over ancora needs beyond the code: where it runs, how it is operated, how it is tested, and what is open. Read it after [CONTRIBUTING.md](../CONTRIBUTING.md) (working rules) and before [ROADMAP.md](ROADMAP.md). Design is in [ARCHITECTURE.md](ARCHITECTURE.md), the reasons behind it in [DECISIONS.md](DECISIONS.md), the history in [CHANGELOG.md](../CHANGELOG.md).
 
-State as of 15 Nov 2026.
+State as of 24 Dec 2026.
 
 ## Current state
 
 - **Live:** https://ancora-gray.vercel.app, public preview on the Stellar testnet (protocol 30). Every feature in the README table marked *Real on testnet* runs on ancora's contracts with test money; sample data is the labelled fallback when the testnet or ancora's server doesn't answer.
 - **Product framing:** an open-source product heading for mainnet. The use cases on the landing page are fictional and labelled *Illustrative* until there are real pilots (DECISIONS, 2026-11-04). Pilot applications go by email to the address in `PILOT_EMAIL` (`app/src/features/landing/landingContent.ts`).
-- **Health:** the hourly live check, CI and the nightly end-to-end suite were green on 15 Nov, except for one end-to-end stall described under [Known issues](#known-issues).
+- **Health (24 Dec):** CI and the hourly live check are green. The nightly end-to-end suite failed on most nights from 11 to 22 Dec on testnet RPC timeouts; the RPC retries and the one-retry policy of 23 Dec made it green again (two runs by hand), and the 14-night streak of ROADMAP M1 counts from there. The nightly backup has never succeeded: see [Known issues](#known-issues).
 
 ## Services and accounts
 
@@ -29,8 +29,8 @@ All documented in `app/.env.example`; local values live in the gitignored `app/.
 | Secret | Where it is set |
 |---|---|
 | `DEPLOYER_SECRET`, `ADMIN_PASSPHRASE`, `CRON_SECRET`, `VAPID_PRIVATE_KEY` | Vercel (production, preview), by `scripts/setup-testnet.sh --sync-vercel` |
-| `DATABASE_URL` | Vercel (production, preview) and GitHub Actions |
-| `BACKUP_PASSPHRASE` | GitHub Actions; keep a copy outside the repository, without it no backup can be read |
+| `DATABASE_URL` | Vercel (production, preview); GitHub Actions needs it too, but it is not set there yet (see Known issues) |
+| `BACKUP_PASSPHRASE` | GitHub Actions, not set yet; keep a copy outside the repository, without it no backup can be read |
 
 ### GitHub workflows
 
@@ -84,13 +84,14 @@ In priority order. Product milestones are in ROADMAP.
 
 ## Known issues
 
-- **End-to-end stall in CI (15 Nov, run `43728889451`):** the deal flow's "Propose the deal" click took 154 s while the page stopped painting, so no transaction was sent and the flow timed out. It passed locally right after, and profiling the Deals page with a 4× slower CPU showed 1.8 s of long tasks in the first 5 s and idle afterwards. The likely cause is the CI runner's browser. If stalls appear in other flows too, try retries or a larger runner before changing code.
+- **Nightly backup has never run:** the repository has no GitHub Actions secrets, so `backup.yml` starts with an empty `DATABASE_URL` and exits (every scheduled run since it was added). The account owner sets them with `gh secret set DATABASE_URL` and `gh secret set BACKUP_PASSPHRASE`, then starts one run by hand with `gh workflow run backup.yml`.
+- **End-to-end flakiness in CI:** one-off stalls (15 Nov: the deal flow's "Propose the deal" click took 154 s while the page stopped painting) and testnet RPC timeouts. A flow now gets one retry in CI and the run summary lists flows that passed only on the second try; if the same flow keeps appearing there, investigate it rather than raising retries.
 - **Testnet RPC latency** is often 1–6 s per call. The app waits 12 s for `/api/health` before falling back to sample data, and every RPC client times out after 30 s and asks again up to three times while the RPC answers busy (`app/shared/rpcServer.ts`; always use `rpcServer()` or `withRpcGuards()`). Once a page runs on the testnet, a failed health check keeps it there with a "slow network" notice instead of switching to sample data.
 - **Pictures uploaded before 12 Nov** point at the old Blob store and show initials once it is deleted, until they are uploaded again.
 - **The automatic stablecoin refills** have run in tests and by hand but not yet inside a live request; they start when a float drops below 500.
 
 ## Real, simulated, unverified
 
-- **Real on testnet:** everything marked so in the README feature table; both automatic stablecoin refills (mechanism exercised on 4 and 15 Nov); the nightly backup and its restore (drilled into an empty Neon branch on 15 Nov).
+- **Real on testnet:** everything marked so in the README feature table; both automatic stablecoin refills (mechanism exercised on 4 and 15 Nov); a backup taken by hand and its restore (drilled into an empty Neon branch on 15 Nov).
 - **Simulated:** sample data, the IBAN card, the fallback exchange-rate table, the landing page's use cases.
-- **Unverified:** the first scheduled run of the backup workflow; a restore of discussion rows (the tables were empty during the drill); the refills firing inside a live request.
+- **Unverified:** any run of the backup workflow (blocked on the missing secrets); a restore of discussion rows (the tables were empty during the drill); the refills firing inside a live request.
