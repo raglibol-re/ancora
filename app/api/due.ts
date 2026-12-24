@@ -8,8 +8,8 @@ import { invokeAsServer } from "./_lib/ledger.js";
 import { rememberOrganization } from "./_lib/organizationIndex.js";
 import { required, serverConfig } from "./_lib/serverConfig.js";
 
-// Work that was decided already and only needs someone to send it, in one function (Vercel's
-// Hobby plan allows twelve per deployment). The contracts let anyone do these; the operator
+// Work that was decided already and only needs someone to send it, in one function since the
+// routes share their setup and time budget. The contracts let anyone do these; the operator
 // only pays the fee.
 // - GET: every due standing order, every request past its objection window and every deal
 //   milestone past its objection period, for every known organization. Vercel's cron calls it daily with CRON_SECRET; the demo admin with the passphrase.

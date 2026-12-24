@@ -80,7 +80,6 @@ In priority order. Product milestones are in ROADMAP.
 2. **Mainnet preparation:** the open items under ROADMAP, *SCF #46 milestones* and *Off-chain records* (an off-GitHub backup copy, a scheduled restore drill, registry names read from the registry instead of a table).
 3. **`app/src/adapters/testnet/testnetDataSource.ts`** is about 460 lines against the 250-line guideline. Commands, session, identity, reads and workspace building are already separate tested modules; what remains is the session state, the refresh loop and the wiring (about 135 lines of constructor). Splitting further means a second stateful object; worth it only if the class grows again.
 4. **Pilot contact:** move `PILOT_EMAIL` to a pilot@ address once ancora has its own domain and mailbox.
-5. **API function budget:** `api/_lib/functionBudget.test.ts` still caps the API at twelve functions, a limit of Vercel's Hobby plan; the project is on Pro now. Raise or remove the cap once Pro's limit is confirmed in Vercel's documentation. There are eleven functions today; related routes share one function by HTTP method, which is fine to keep.
 
 ## Known issues
 

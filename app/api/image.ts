@@ -2,8 +2,7 @@ import { createHash } from "node:crypto";
 import { sql } from "./_lib/database.js";
 import { apiHandler, RequestError } from "./_lib/http.js";
 
-// Profile pictures and organization logos, addressed by their content hash, in one function
-// (Vercel's Hobby plan allows twelve per deployment):
+// Profile pictures and organization logos, addressed by their content hash, in one function:
 // - POST with the image as the body: stores it and answers with its URL. The URL is then
 //   written on-chain (registry profile, organization info) with the owner's passkey. Only the
 //   owner can change what an address shows, so the upload itself needs no login: it is a small,

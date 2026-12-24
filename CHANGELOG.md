@@ -2,6 +2,12 @@
 
 Notable changes to ancora, newest first. The project is in public preview on the Stellar testnet and has no versioned app releases yet; contract releases are named where they matter.
 
+## 2026-12-24
+
+### Removed
+
+- The test capping the API at twelve functions: the project is on Vercel Pro, which has no such limit.
+
 ## 2026-12-23
 
 ### Fixed

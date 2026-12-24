@@ -230,7 +230,7 @@ A confidential pot, shipped as a preview.
 
 ## Server functions
 
-Twelve functions, the Vercel Hobby plan's limit; related actions share one function.
+Related actions share one function, split by HTTP method. The Pro plan sets no limit on functions per deployment (DECISIONS, 2026-12-24).
 
 | Function | Purpose | Auth |
 |----------|---------|------|
