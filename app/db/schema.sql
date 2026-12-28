@@ -76,3 +76,31 @@ create table if not exists announced_transactions (
 	hash text primary key,
 	announced_at timestamptz not null default now()
 );
+
+-- Receipts per movement of money, encrypted on the device with the organization's key: `details`
+-- and `file` are base64 of nonce and ciphertext, unreadable here. Rows are never changed or
+-- deleted; a corrected receipt is a new row, and the newest per movement counts.
+create table if not exists receipts (
+	id text primary key,
+	org text not null,
+	-- pay-<request>, pay-<request>-<line> or in-evt-<ledger event>.
+	ref text not null,
+	uploaded_by text not null,
+	-- Milliseconds since 1970.
+	at bigint not null,
+	-- Which of the organization's keys it is encrypted with.
+	epoch integer not null check (epoch > 0),
+	details text not null,
+	-- Null when there is no file; the details then say why.
+	file text
+);
+
+create index if not exists receipts_org on receipts (org, ref, at desc);
+
+-- Whether missing receipts stop members on the Send page, and since when.
+create table if not exists receipt_rules (
+	org text primary key,
+	required_since bigint,
+	set_by text not null,
+	set_at timestamptz not null default now()
+);

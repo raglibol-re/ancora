@@ -1,6 +1,7 @@
 import { type ActivityEntry, balanceEffect, currencyOf, type OrgAccount } from "./account.ts";
 import type { PotEntry } from "./dataSource.ts";
 import type { Cents, Currency } from "./money.ts";
+import type { PersonId } from "./rules/model.ts";
 
 // The bookkeeping statement: every movement of money as a row, built from what the organization
 // already has: executed payment requests (with their reference) and the rest of the activity.
@@ -48,8 +49,23 @@ const TYPE: Partial<Record<ActivityEntry["kind"], string>> = {
 
 type Names = { person: (id: string) => string; payee: (id: string) => string };
 
-/** A statement row with what filters and totals need: time, signed amount, asset. */
-export type StatementItem = { at: number; cents: Cents; token: string; row: StatementRow };
+/** A statement row with what filters, totals and receipts need. */
+export type StatementItem = {
+	/** Names the movement for good, so a receipt can hang on it; null for the confidential pot. */
+	ref: string | null;
+	at: number;
+	/** Signed: money out is negative. */
+	cents: Cents;
+	token: string;
+	/** Who asked for the payment. */
+	requesterId: PersonId | null;
+	row: StatementRow;
+};
+
+/** The reference of a payment, or of one line in a batch. */
+export function paymentRef(requestId: string, line?: number): string {
+	return line === undefined ? `pay-${requestId}` : `pay-${requestId}-${line}`;
+}
 
 /** Money movements only, oldest first; governance and logo changes aren't money. */
 export function statementRows(account: OrgAccount, names: Names): StatementRow[] {
@@ -61,7 +77,9 @@ export function statementItems(account: OrgAccount, names: Names): StatementItem
 	const symbols = new Map(account.org.assets.map((a) => [a.token, a.symbol]));
 	const batches = account.requests.flatMap((request) => {
 		if (request.kind !== "batch" || request.status !== "executed") return [];
-		return request.lines.map((line) => ({
+		return request.lines.map((line, index) => ({
+			ref: paymentRef(request.id, index),
+			requesterId: request.requesterId,
 			at: request.createdAt,
 			cents: -line.amount,
 			token: request.token,
@@ -83,6 +101,8 @@ export function statementItems(account: OrgAccount, names: Names): StatementItem
 		if (request.kind !== "payment" || request.status !== "executed") return [];
 		return [
 			{
+				ref: paymentRef(request.id),
+				requesterId: request.requesterId,
 				at: request.createdAt,
 				cents: -request.amount,
 				token: request.token,
@@ -106,6 +126,8 @@ export function statementItems(account: OrgAccount, names: Names): StatementItem
 		if (!type || !("amount" in entry)) return [];
 		return [
 			{
+				ref: `in-${entry.id}`,
+				requesterId: null,
 				at: entry.at,
 				cents: entry.kind === "earnings" ? entry.amount : balanceEffect(entry),
 				token: entry.token,
@@ -145,6 +167,8 @@ export function potItems(
 		const cents = entry.kind === "sent" ? -entry.amount : entry.amount;
 		return [
 			{
+				ref: null,
+				requesterId: null,
 				at: entry.at,
 				cents,
 				token: pot.contract,

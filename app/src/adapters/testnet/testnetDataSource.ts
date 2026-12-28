@@ -15,6 +15,7 @@ import type {
 	RegistryNameSupport,
 	ReleaseSupport,
 } from "../../domain/dataSource.ts";
+import type { ReceiptSupport } from "../../domain/receipts.ts";
 import { err, ok } from "../../domain/result.ts";
 import { type PersonId, ruleError } from "../../domain/rules/model.ts";
 import { recordError } from "../local/recentErrors.ts";
@@ -42,6 +43,7 @@ import {
 import { PasskeySession } from "./passkeySession.ts";
 import { createPotSupport } from "./pot/potSupport.ts";
 import { createPrivateKeys, type PrivateKeys } from "./privacySupport.ts";
+import { createReceiptSupport } from "./receiptSupport.ts";
 import { createRegistryNameSupport, createReleaseSupport } from "./registrySupport.ts";
 import { createRequestCommands } from "./requestCommands.ts";
 import { RevealedDetails } from "./revealedDetails.ts";
@@ -90,6 +92,7 @@ export class TestnetDataSource {
 	);
 	readonly lifeline: LifelineSupport;
 	readonly discussions: DiscussionSupport;
+	readonly receipts: ReceiptSupport | null;
 	private readonly config: TestnetConfig;
 	private readonly storage: KeyValueStorage | null;
 	/** Ledger history read so far, per organization, so each visit scans only what is new. */
@@ -219,6 +222,9 @@ export class TestnetDataSource {
 				})
 			: null;
 		this.privacy = this.privateKeys?.support ?? null;
+		this.receipts = this.privateKeys
+			? createReceiptSupport({ reads: this.privateKeys.reads, post: postToServer, failed })
+			: null;
 		this.pot =
 			this.privateKeys && config.potContract
 				? createPotSupport({

@@ -3,6 +3,7 @@ import type { Deal, DealAction } from "./deals.ts";
 import type { EntryKind, Reaction } from "./discussion.ts";
 import type { ClaimStatus, LifelineOverview, RecoveryPlan } from "./lifeline.ts";
 import type { Cents, Currency } from "./money.ts";
+import type { ReceiptSupport } from "./receipts.ts";
 import type { Result } from "./result.ts";
 import type { GovernanceChange } from "./rules/governance.ts";
 import type { Asset, PersonId, RoleId, RuleError, TemplateId } from "./rules/model.ts";
@@ -443,6 +444,8 @@ export interface DataSource {
 	/** The confidential pot (preview); null for sample data and where no pot is deployed. */
 	readonly pot: PotSupport | null;
 	readonly discussions: DiscussionSupport;
+	/** Receipts for the bookkeeping; null where there is no keyring to encrypt them with. */
+	readonly receipts: ReceiptSupport | null;
 	subscribe(listener: () => void): () => void;
 	getSnapshot(): Workspace;
 	/** Re-reads balances and organizations from the network; a no-op for sample data. */
