@@ -20,7 +20,6 @@ export const templates: Readonly<Record<TemplateId, Template>> = {
 		],
 		policy: {
 			tiers: [
-				{ upTo: euros(200), approvals: [], objectionWindowHours: 0 },
 				{ upTo: euros(2_000), approvals: [{ roleId: "board", count: 1 }], objectionWindowHours: 0 },
 				{ upTo: null, approvals: [{ roleId: "board", count: 2 }], objectionWindowHours: 48 },
 			],

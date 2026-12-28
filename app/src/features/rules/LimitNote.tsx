@@ -17,7 +17,7 @@ export function LimitNote({ account }: { account: OrgAccount }) {
 						"These rules ask for no approval on any payment, so a spending limit doesn't cap what a member can pay.",
 					)
 				: t(
-						"Every single payment up to {amount} needs no approval, even beyond a member's spending limit. To make limits a ceiling, have the approval tiers start at the smallest amount.",
+						"Every single payment up to {amount} needs no approval, even beyond a member's spending limit. To make limits a ceiling, require approval for every payment under Approval tiers.",
 						{ amount: formatMoney(upTo, org.baseCurrency) },
 					)}
 		</p>

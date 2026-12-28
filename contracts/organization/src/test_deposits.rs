@@ -4,7 +4,7 @@
 
 use soroban_sdk::{contract, contractimpl, symbol_short, token, Address, BytesN, Env, Vec};
 
-use crate::test::{board_member, club, euros, World};
+use crate::test::{allow_small_payments, board_member, club, euros, World};
 use crate::types::{
     Change, DealAction, DealCall, Error, PotAction, PotCall, RecipientMode, Requirement, Status,
 };
@@ -55,6 +55,7 @@ impl LookAlike {
 /// An established club, a board member and a contract nobody at the club has agreed to pay.
 fn club_and_look_alike() -> (World, Address, Address) {
     let w = club(5_000);
+    allow_small_payments(&w);
     let member = board_member(&w);
     let contract = w.e.register(LookAlike, (w.token.clone(), euros(150)));
     LookAlikeClient::new(&w.e, &contract).set_payer(&w.org.address);

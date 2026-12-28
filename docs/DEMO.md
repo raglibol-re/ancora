@@ -12,8 +12,9 @@ shown is real on the testnet; say so once at the start.
 
 ## 2. Rules the account enforces (0:40–1:30)
 
-- Rules → approval tiers: up to €200 no approval, up to €2,000 one board member, above that two
-  plus a 48-hour objection window. Ana adds Rui to the board.
+- Rules → approval tiers: up to €2,000 one board member, above that two
+  plus a 48-hour objection window. Ana allows small payments up to €200 without approval, so the
+  later steps don't wait, and adds Rui to the board.
 - Ana sends €500 to a supplier: the preview shows "1 board approval". Rui approves on his device;
   the payment goes out. Open the transaction in the explorer.
 

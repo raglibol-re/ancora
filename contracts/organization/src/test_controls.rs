@@ -3,7 +3,7 @@
 use soroban_sdk::testutils::{Address as _, Ledger};
 use soroban_sdk::{symbol_short, Address, BytesN, Env, String, Symbol, Vec};
 
-use crate::test::{add_asset, board_member, club, euros, World};
+use crate::test::{add_asset, allow_small_payments, board_member, club, euros, World};
 use crate::types::{Budget, Change, Error, RecipientMode, Status};
 
 /// A SEP-40 oracle quoting currencies against USD with 14 decimals, like Reflector's forex feed.
@@ -65,6 +65,7 @@ fn pay_in(w: &World, by: &Address, to: &Address, amount: i128, category: &str) -
 /// A club whose rules have a soft "gear" budget, with one board member.
 fn club_with_gear_budget() -> (World, Address) {
     let w = club(10_000);
+    allow_small_payments(&w);
     let mut policy = w.org.policy();
     policy.budgets = Vec::from_array(
         &w.e,
@@ -233,6 +234,7 @@ fn allowances_are_validated_and_follow_the_member() {
 #[test]
 fn only_listed_recipients_are_paid_when_the_list_is_strict() {
     let w = club(1_000);
+    allow_small_payments(&w);
     let listed = Address::generate(&w.e);
     let other = Address::generate(&w.e);
     w.org.change_directly(
@@ -296,6 +298,7 @@ fn an_allowlist_holds_distinct_addresses() {
 /// A EUR club accepting USD, with an oracle quoting EUR at 1.10 USD.
 fn club_with_oracle(e_rate_age: u64) -> (World, Address) {
     let w = club(1_000);
+    allow_small_payments(&w);
     let usdc = add_asset(&w, "USD", 1_000);
     w.e.ledger().set_timestamp(10_000_000);
     let oracle = w.e.register(mock_oracle::MockOracle, ());

@@ -15,18 +15,14 @@ const pay = (policy: Policy, amount: number, recipientIsNew = false) =>
 describe("evaluatePayment with the club template", () => {
 	const { policy } = templates.club;
 
-	it("needs no approval up to and including €200", () => {
-		expect(pay(policy, euros(200))).toMatchObject({ tierIndex: 0, approvals: [] });
-	});
-
-	it("needs one board member from €200.01 to €2,000", () => {
-		expect(pay(policy, euros(200) + 1).approvals).toEqual([{ roleId: "board", count: 1 }]);
-		expect(pay(policy, euros(2_000)).tierIndex).toBe(1);
+	it("needs one board member from the first cent up to and including €2,000", () => {
+		expect(pay(policy, 1).approvals).toEqual([{ roleId: "board", count: 1 }]);
+		expect(pay(policy, euros(2_000)).tierIndex).toBe(0);
 	});
 
 	it("needs two board members and a 48h objection window above €2,000", () => {
 		expect(pay(policy, euros(2_000) + 1)).toMatchObject({
-			tierIndex: 2,
+			tierIndex: 1,
 			approvals: [{ roleId: "board", count: 2 }],
 			objectionWindowHours: 48,
 			sealRequired: false,

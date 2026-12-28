@@ -96,7 +96,7 @@ describe("SampleDataSource", () => {
 			kind: "payment",
 			currency: "USD",
 			status: "pending",
-			evaluation: { tierIndex: 2, sealRequired: true },
+			evaluation: { tierIndex: 1, sealRequired: true },
 		});
 		expect(availableBalance(accountOf(ds, "tejo-rowing"), "usdc")).toBe(euros(1_250) - euros(50));
 	});

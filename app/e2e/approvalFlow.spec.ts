@@ -36,17 +36,7 @@ test("a payment waits for a second person and goes out on their approval", async
 
 	await test.step("the founder creates a pass and an organization", async () => {
 		await createPass(founder, founderName);
-		await foundOrganization(founder, `E2E four eyes ${stamp}`);
-	});
-
-	await test.step("from 1 on, payments need a board member", async () => {
-		// Still the setup phase: the founder's rule change applies directly, on-chain.
-		const firstTier = founder.getByLabel(/^Tier 1 upper limit in /);
-		await firstTier.fill("1");
-		await founder.getByRole("button", { name: "Save changes" }).click();
-		await expect(founder.getByText(APPLIED)).toBeVisible();
-		await founder.reload();
-		await expect(founder.getByLabel(/^Tier 1 upper limit in /)).toHaveValue("1");
+		await foundOrganization(founder, `E2E four eyes ${stamp}`, { smallPaymentsFree: false });
 	});
 
 	await test.step("the founder invites the second pass to the board", async () => {

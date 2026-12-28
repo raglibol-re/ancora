@@ -49,6 +49,8 @@ All documented in `app/.env.example`; local values live in the gitignored `app/.
 
 **Who sends transactions.** `VITE_SUBMIT_FROM` (Vercel, production and preview): empty or `server` for the relayer, `device` for the members' devices (ARCHITECTURE, *Sending from the device*). Run `cd app && pnpm db:schema` before the first switch to `device`, then redeploy. To go back, set `server` and redeploy; fee keys keep their XLM. The current mode shows in `/admin`. Not yet tried on the public testnet or on real phones.
 
+**Club template.** The app and the contract each hold the templates, and founding stores the hash of the app's copy. Deploy an app with a changed template only together with the contract version that has the same one.
+
 **Daily limits.** Fees, pictures and records are limited per connection and in total (ARCHITECTURE, *Daily limits*). They work once `cd app && pnpm db:schema` has created the table `daily_usage`; until then `/admin` shows "No limits" on the Relayer card and everything goes through. The nightly end-to-end run uses up part of one connection's share; if it starts failing with 429, raise `DAILY_LIMITS` in `api/_lib/usageLimits.ts`.
 
 **Fee float.** New passes, organizations and payments cost the operator roughly 100 test XLM per new visitor (testnet rent is high; ARCHITECTURE, *Testnet rent*). The XLM float does not refill on its own: top it up from Friendbot with the button in `/admin` when it runs low. It held about 34,000 XLM on 15 Nov.

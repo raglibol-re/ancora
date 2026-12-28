@@ -1,3 +1,4 @@
+import { euros } from "../money.ts";
 import type { Asset, Member, Org, PersonId, RoleId, TemplateId } from "./model.ts";
 import { templates } from "./templates.ts";
 
@@ -19,6 +20,12 @@ export function orgWith(templateId: TemplateId, people: readonly [PersonId, Role
 		baseCurrency: "EUR",
 		assets: [EURC, USDC],
 	};
+}
+
+/** The same organization with a first tier that needs no approval, up to 200. */
+export function withSmallPaymentsFree(org: Org): Org {
+	const free = { upTo: euros(200), approvals: [], objectionWindowHours: 0 };
+	return { ...org, policy: { ...org.policy, tiers: [free, ...org.policy.tiers] } };
 }
 
 export const club = () =>

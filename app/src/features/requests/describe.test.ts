@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { euros } from "../../domain/money.ts";
 import { evaluateGovernance, evaluatePayment } from "../../domain/rules/policy.ts";
-import { club, company, team } from "../../domain/rules/testOrgs.ts";
+import { club, company, team, withSmallPaymentsFree } from "../../domain/rules/testOrgs.ts";
 import { describeChange, describeEvaluation, describeRequirements } from "./describe.ts";
 
 const names = (id: string) => ({ bo: "Bo Lind", max: "Max Rey" })[id] ?? id;
 
 describe("describeEvaluation", () => {
 	it("says when nothing is needed", () => {
-		const org = club();
+		const org = withSmallPaymentsFree(club());
 		expect(
 			describeEvaluation(
 				org,

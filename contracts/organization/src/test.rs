@@ -4,7 +4,7 @@ use soroban_sdk::{symbol_short, token, Address, BytesN, Env, IntoVal, String, Sy
 use ancora_registry::{Registry, RegistryClient as RealRegistryClient};
 
 use crate::test_upgrade::mock_releases::{MockReleases, MockReleasesClient};
-use crate::types::{AssetSpec, BatchLine, Budget, Change, Error, Status, CENT};
+use crate::types::{AssetSpec, BatchLine, Budget, Change, Error, Status, Tier, CENT};
 use crate::{Organization, OrganizationClient};
 use mock_vault::MockVault;
 
@@ -151,6 +151,20 @@ fn recovering_requires_the_recovery_contracts_authorization() {
     }]);
     w.org.recover_member(&bo, &new_pass);
     assert!(w.org.members().iter().any(|m| m.address == new_pass));
+}
+
+/// Lets payments up to 200 go out without an approval, for tests about something else than tiers.
+pub(crate) fn allow_small_payments(w: &World) {
+    let mut policy = w.org.policy();
+    policy.tiers.push_front(Tier {
+        up_to: Some(euros(200)),
+        approvals: Vec::new(&w.e),
+        objection_window_hours: 0,
+    });
+    w.org.change_directly(
+        &w.founder,
+        &Change::UpdatePolicy(policy, BytesN::from_array(&w.e, &[5u8; 32])),
+    );
 }
 
 /// Accepts another token tagged with `currency` (setup phase) and funds it.
@@ -309,8 +323,44 @@ fn an_organization_from_before_the_flag_is_covered_from_its_next_change() {
 }
 
 #[test]
-fn small_payments_go_out_at_once() {
+fn a_new_club_approves_every_payment_and_a_limit_is_a_ceiling() {
     let w = club(1_000);
+    let bo = board_member(&w);
+    let max = Address::generate(&w.e);
+    w.org.change_directly(
+        &w.founder,
+        &Change::AddMember(max.clone(), symbol_short!("member")),
+    );
+    w.org.change_directly(
+        &w.founder,
+        &Change::SetSpendingLimit(max.clone(), euros(150), 30 * 86_400),
+    );
+    let shop = Address::generate(&w.e);
+    let pay = |by: &Address, amount: i128| {
+        let memo = String::from_str(&w.e, "");
+        let id = w
+            .org
+            .propose_payment(by, &w.token, &shop, &amount, &memo, &None, &false);
+        (id, w.org.request(&id).status)
+    };
+    // The board pays nothing alone, however small; one other board member is enough.
+    let (first, status) = pay(&bo, 1);
+    assert_eq!(status, Status::Pending);
+    assert_eq!(
+        w.org.try_approve(&bo, &first),
+        Err(Ok(Error::RequesterCannotApprove))
+    );
+    w.org.approve(&w.founder, &first);
+    assert_eq!(w.org.request(&first).status, Status::Executed);
+    // The member's limit covers 150; after that even the smallest payment waits.
+    assert_eq!(pay(&max, euros(150)).1, Status::Executed);
+    assert_eq!(pay(&max, 1).1, Status::Pending);
+}
+
+#[test]
+fn payments_in_a_tier_without_approvals_go_out_at_once() {
+    let w = club(1_000);
+    allow_small_payments(&w);
     let shop = Address::generate(&w.e);
     let id = w.org.propose_payment(
         &w.founder,
@@ -658,6 +708,7 @@ fn proposing_requires_the_requesters_own_authorization() {
 #[test]
 fn accepts_several_tokens_and_pays_in_each() {
     let w = club(1_000);
+    allow_small_payments(&w);
     let eurc = add_asset(&w, "EUR", 500);
     let assets = w.org.assets();
     assert_eq!(assets.len(), 2);
@@ -704,6 +755,7 @@ fn accepts_several_tokens_and_pays_in_each() {
 #[test]
 fn payments_in_another_currency_take_the_strictest_rules_and_the_seal() {
     let w = club(1_000);
+    allow_small_payments(&w);
     let usdc = add_asset(&w, "USD", 1_000);
     let bo = board_member(&w);
     let bea = board_member(&w);
@@ -731,6 +783,7 @@ fn payments_in_another_currency_take_the_strictest_rules_and_the_seal() {
 #[test]
 fn tokens_in_use_or_alone_cannot_be_removed() {
     let w = club(10);
+    allow_small_payments(&w);
     assert_eq!(
         w.org
             .try_change_directly(&w.founder, &Change::RemoveAsset(w.token.clone())),
@@ -1027,6 +1080,7 @@ fn spending_limits_apply_only_to_the_rules_currency() {
 #[test]
 fn budgets_count_categorised_payments_and_escalate_or_refuse() {
     let w = club(50_000);
+    allow_small_payments(&w);
     let events = Symbol::new(&w.e, "events");
     let gear = symbol_short!("gear");
     let mut policy = w.org.policy();
@@ -1163,6 +1217,7 @@ fn budgets_count_categorised_payments_and_escalate_or_refuse() {
 #[test]
 fn escrowed_payments_go_out_only_when_both_sides_confirm() {
     let w = club(5_000);
+    allow_small_payments(&w);
     let bo = board_member(&w);
     let shop = Address::generate(&w.e);
     let memo = String::from_str(&w.e, "Deposit for the new boat");
@@ -1232,6 +1287,7 @@ fn confirming_an_escrow_requires_the_confirming_partys_authorization() {
 #[test]
 fn standing_orders_repeat_a_payment_under_the_rules_and_skip_missed_runs() {
     let w = club(5_000);
+    allow_small_payments(&w);
     let coach = Address::generate(&w.e);
     w.e.ledger().set_timestamp(1_000);
     // Monthly, first due at once; the founder's small payment needs no approval.

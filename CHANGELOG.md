@@ -4,6 +4,10 @@ Notable changes to ancora, newest first. The project is in public preview on the
 
 ## 2026-12-28
 
+### Changed
+
+- In a new club every payment needs an approval from the first cent; small spending goes through personal limits, which are now a real ceiling. The Rules page can allow small payments without approval, or stop allowing them, in every organization. Existing organizations keep their rules. Needs the next contract version.
+
 ### Added
 
 - Daily limits on what one internet connection, and everyone together, can use of ancora's network fees, picture storage and records. Beyond them ancora says so and nothing is sent. `/admin` shows the fees of the last 24 hours. Needs `pnpm db:schema` once.

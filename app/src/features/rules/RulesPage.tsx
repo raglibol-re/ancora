@@ -1,5 +1,6 @@
 import type { OrgAccount } from "../../domain/account.ts";
 import { isSetupPhase } from "../../domain/rules/governance.ts";
+import { approvalFreeUpTo } from "../../domain/rules/limits.ts";
 import { evaluateGovernance } from "../../domain/rules/policy.ts";
 import { Card } from "../../ui/Card.tsx";
 import { Page } from "../../ui/Page.tsx";
@@ -26,6 +27,7 @@ export function RulesPage() {
 function Rules({ account }: { account: OrgAccount }) {
 	const t = useT();
 	const { me } = useWorkspace();
+	const { org } = account;
 	const setup = isSetupPhase(account.org);
 	const founder = account.org.founderId === me.id;
 
@@ -49,6 +51,13 @@ function Rules({ account }: { account: OrgAccount }) {
 								)
 							: `${t("Changes to people and rules are requests too.")} ${describeEvaluation(account.org, evaluateGovernance(account.org.policy))}`}
 				</p>
+				{setup && founder && org.members.length === 1 && approvalFreeUpTo(org.policy) === 0 && (
+					<p>
+						{t(
+							"Until a second person can approve, payments wait. Add someone, or give yourself a spending limit under People.",
+						)}
+					</p>
+				)}
 			</Card>
 			{/* Keyed so form state resets when the organization or its rules change. */}
 			<TiersCard
