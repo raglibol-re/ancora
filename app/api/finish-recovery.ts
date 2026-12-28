@@ -22,7 +22,7 @@ export default apiHandler("POST", async (request) => {
 	if (!recovery) throw new RequestError("Server is missing the RECOVERY_CONTRACT setting.", 500);
 	const { person } = await readJsonObject(request);
 	if (typeof person !== "string" || !StrKey.isValidContract(person)) {
-		throw new RequestError("Send the ancora ID of the pass being recovered (C…).");
+		throw new RequestError("Send the akkeri ID of the pass being recovered (C…).");
 	}
 	const personVal = new Address(person).toScVal();
 	const claim = (await readView(settings, recovery, "claim", [personVal])) as Native | null;

@@ -5,7 +5,7 @@ import styles from "./HealthPanel.module.css";
 const LABELS = { sample: "Sample data", testnet: "Stellar testnet" } as const;
 
 /**
- * The site-wide default data source: what everyone gets who opens ancora without their own
+ * The site-wide default data source: what everyone gets who opens akkeri without their own
  * choice. A setting of the deployment, shown here so the operator sees what visitors get.
  */
 export function DemoModeCard({ demo }: { demo: AdminHealth["demo"] }) {

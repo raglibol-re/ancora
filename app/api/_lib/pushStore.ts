@@ -1,6 +1,6 @@
 import { sql } from "./database.js";
 
-// Push subscriptions per person (their ancora ID), one row per device. A subscription is only
+// Push subscriptions per person (their akkeri ID), one row per device. A subscription is only
 // an address the browser vendor delivers to; what is sent to it is limited to facts that are
 // public on-chain anyway (see notify.ts).
 

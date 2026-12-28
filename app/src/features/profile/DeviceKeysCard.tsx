@@ -106,7 +106,7 @@ export function DeviceKeysCard() {
 					<input
 						id="backup-code"
 						className={controlClass}
-						placeholder={t("ancora-keys-1.…")}
+						placeholder={t("akkeri-keys-1.…")}
 						spellCheck={false}
 						autoComplete="off"
 						value={input}

@@ -3,7 +3,7 @@ import page from "./LandingPage.module.css";
 import styles from "./LandingSections.module.css";
 import { caseStudies, principles } from "./landingContent.ts";
 
-/** Why ancora exists and what it holds itself to. */
+/** Why akkeri exists and what it holds itself to. */
 export function AboutSection() {
 	const t = useT();
 	return (
@@ -40,16 +40,16 @@ export function AboutSection() {
 	);
 }
 
-/** How three kinds of organization would run on ancora; labeled as illustrative, not as customers. */
+/** How three kinds of organization would run on akkeri; labeled as illustrative, not as customers. */
 export function CaseStudiesSection() {
 	const t = useT();
 	return (
 		<section id="cases" className={page.section}>
 			<p className={styles.eyebrow}>{t("Use cases")}</p>
-			<h2>{t("How organizations run on ancora")}</h2>
+			<h2>{t("How organizations run on akkeri")}</h2>
 			<p className={styles.note}>
 				{t(
-					"Illustrative scenarios with fictional organizations. ancora is in preview, so these show how the account is designed to work, not results from customers.",
+					"Illustrative scenarios with fictional organizations. akkeri is in preview, so these show how the account is designed to work, not results from customers.",
 				)}
 			</p>
 			<div className={styles.cases}>
@@ -63,7 +63,7 @@ export function CaseStudiesSection() {
 						<dl className={styles.caseBody}>
 							<dt>{t("The challenge")}</dt>
 							<dd>{t(study.challenge)}</dd>
-							<dt>{t("With ancora")}</dt>
+							<dt>{t("With akkeri")}</dt>
 							<dd>{t(study.approach)}</dd>
 							<dt>{t("What changes")}</dt>
 							<dd>{t(study.outcome)}</dd>

@@ -57,7 +57,7 @@ async function adminRequest<T>(passphrase: string, body: Record<string, unknown>
 			body: JSON.stringify(body),
 		});
 	} catch {
-		throw new AdminError("ancora's server is unreachable right now.", 0);
+		throw new AdminError("akkeri's server is unreachable right now.", 0);
 	}
 	const payload = (await response.json().catch(() => null)) as {
 		success?: boolean;

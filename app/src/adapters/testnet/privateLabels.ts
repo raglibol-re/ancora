@@ -31,7 +31,7 @@ export async function labelsFor(
 			const parsed = JSON.parse(plain) as { n?: unknown; c?: unknown };
 			labels.set(who, { name: String(parsed.n ?? ""), note: String(parsed.c ?? "") });
 		} catch {
-			// A label that isn't ancora's JSON is left out; the recipient shows as private.
+			// A label that isn't akkeri's JSON is left out; the recipient shows as private.
 		}
 	}
 	return labels;

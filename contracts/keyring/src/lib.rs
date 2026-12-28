@@ -1,4 +1,4 @@
-//! ancora keyring: what lets an organization keep details on-chain that only its members read.
+//! akkeri keyring: what lets an organization keep details on-chain that only its members read.
 //!
 //! Each person publishes an X25519 public key. An organization's members share a symmetric key
 //! per epoch; a member stores it for another member wrapped to that member's public key (the

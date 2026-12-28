@@ -14,7 +14,7 @@ const payer = () => import("../../adapters/testnet/publicLink.ts");
 
 /**
  * The page behind a payment link: anyone pays an organization's invoice or fee from their own
- * Stellar wallet, without an ancora pass. The organization's contract records who paid.
+ * Stellar wallet, without an akkeri pass. The organization's contract records who paid.
  */
 export function PayLinkPage() {
 	const t = useT();
@@ -27,7 +27,7 @@ export function PayLinkPage() {
 	const pickerHost = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
-		document.title = t("Pay with ancora");
+		document.title = t("Pay with akkeri");
 	}, [t]);
 
 	useEffect(() => {
@@ -63,7 +63,7 @@ export function PayLinkPage() {
 
 	return (
 		<main className={styles.page}>
-			<Link to="/" className={styles.brand} aria-label="ancora">
+			<Link to="/" className={styles.brand} aria-label="akkeri">
 				<BrandMark size={32} />
 			</Link>
 			<section className={styles.card} aria-live="polite">
@@ -159,7 +159,7 @@ export function PayLinkPage() {
 			</section>
 			<p className={styles.small}>
 				{t(
-					"Payments go straight to the account of {organization} on Stellar. ancora is not a bank and never holds the money.",
+					"Payments go straight to the account of {organization} on Stellar. akkeri is not a bank and never holds the money.",
 					{ organization: link?.orgName ?? t("the organization") },
 				)}
 			</p>

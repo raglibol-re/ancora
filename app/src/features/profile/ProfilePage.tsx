@@ -71,7 +71,7 @@ export function ProfilePage() {
 				{myAccounts.length === 0 ? (
 					<p className={styles.muted}>
 						{t("No positions yet.")} <Link to="/app/new">{t("Create an organization")}</Link>{" "}
-						{t("or share your ancora ID with one that wants to invite you.")}
+						{t("or share your akkeri ID with one that wants to invite you.")}
 					</p>
 				) : (
 					<ul className={styles.positions}>
@@ -201,7 +201,7 @@ export function ProfilePage() {
 			<Card title={t("Install the app")}>
 				<p className={styles.muted}>
 					{t(
-						"ancora works in any phone browser and can be added to your home screen. No app store needed.",
+						"akkeri works in any phone browser and can be added to your home screen. No app store needed.",
 					)}
 				</p>
 				<InstallHint />

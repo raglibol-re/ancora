@@ -126,7 +126,7 @@ export function PeopleCard({ account }: { account: OrgAccount }) {
 				<form className={styles.invite} onSubmit={invite}>
 					{onTestnet ? (
 						<Field
-							label={t("Invite by ancora ID")}
+							label={t("Invite by akkeri ID")}
 							htmlFor="invite-person"
 							hint={t(
 								"Ask the person for the ID on their pass (starts with C). An agent's key works the same way: add it as a member and give it a spending limit.",

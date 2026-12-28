@@ -6,7 +6,7 @@ import { serverConfig } from "./_lib/serverConfig.js";
 import { takeShare } from "./_lib/usageLimits.js";
 
 // The name an organization registered for its treasury on the Stellar Registry. The registry
-// resolves a name to a contract, not the other way round, so ancora remembers the name per
+// resolves a name to a contract, not the other way round, so akkeri remembers the name per
 // organization (table `registry_names`) and the app verifies it against the registry on every
 // read. Only members may record it; the registration itself is on-chain.
 
@@ -39,7 +39,7 @@ const write = apiHandler("POST", async (request) => {
 	const org = orgParam(body.org);
 	const person = body.person;
 	if (typeof person !== "string" || !StrKey.isValidContract(person)) {
-		throw new RequestError("Send the person's ancora ID (C…).");
+		throw new RequestError("Send the person's akkeri ID (C…).");
 	}
 	const name = body.name;
 	if (typeof name !== "string" || !NAME.test(name)) {
@@ -47,7 +47,7 @@ const write = apiHandler("POST", async (request) => {
 	}
 	const settings = serverConfig();
 	if (!(await isOrganization(settings, org))) {
-		throw new RequestError("Only ancora organizations record a registry name.", 403);
+		throw new RequestError("Only akkeri organizations record a registry name.", 403);
 	}
 	const members = (await readView(settings, org, "members")) as { address: unknown }[];
 	if (!members.some((m) => String(m.address) === person)) {

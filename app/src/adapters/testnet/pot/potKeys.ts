@@ -3,9 +3,9 @@ import { DOMAIN, type Hasher } from "./potHash.ts";
 
 // An organization's keys for one pot. An organization is a contract address with no ed25519
 // key of its own, so its keys come from a raw 32-byte root (docs/sdk/key-derivation.md, "Raw
-// roots"), which ancora keeps encrypted in the keyring for the members (and auditors) who hold
+// roots"), which akkeri keeps encrypted in the keyring for the members (and auditors) who hold
 // the organization's key. The spending key follows OpenZeppelin's derivation exactly; the
-// auditor key is ancora's own (same recipe, another salt): the organization registers it as
+// auditor key is akkeri's own (same recipe, another salt): the organization registers it as
 // its auditor, so its auditor ciphertexts stay with whoever holds the root.
 
 const SPEND_SALT = "openzeppelin/confidential-token/v1/sk";

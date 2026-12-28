@@ -1,7 +1,7 @@
 import { type NeonQueryFunction, neon } from "@neondatabase/serverless";
 import { required } from "./serverConfig.js";
 
-// ancora's off-chain records live in a Neon Postgres database (schema: app/db/schema.sql; why:
+// akkeri's off-chain records live in a Neon Postgres database (schema: app/db/schema.sql; why:
 // docs/DECISIONS.md, 2026-11-12). Queries travel over HTTPS, one request each, so a function
 // holds no connection open between invocations.
 

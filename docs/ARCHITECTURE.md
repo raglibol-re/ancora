@@ -1,6 +1,6 @@
 # Architecture
 
-How ancora is built: what runs where, how the app is layered, what each contract does and who may call it, and what the server does on its behalf. The reasons behind each choice are in [DECISIONS.md](DECISIONS.md); how the system is operated is in [HANDOFF.md](HANDOFF.md).
+How akkeri is built: what runs where, how the app is layered, what each contract does and who may call it, and what the server does on its behalf. The reasons behind each choice are in [DECISIONS.md](DECISIONS.md); how the system is operated is in [HANDOFF.md](HANDOFF.md).
 
 ## What runs where
 
@@ -15,7 +15,7 @@ flowchart LR
   SPA --> RPC["Stellar testnet RPC"]
   API --> RPC
   API --> DB["Neon Postgres (pictures, discussions, push subscriptions,<br/>registry names, organization list)"]
-  RPC --> Person["Person: OZ smart account<br/>(passkey signer) = ancora ID"]
+  RPC --> Person["Person: OZ smart account<br/>(passkey signer) = akkeri ID"]
   RPC --> Org["Organization: ancora_organization<br/>USDC, roles, rules, requests"]
   RPC --> Registry["ancora_registry<br/>profiles, organizations per person"]
 ```
@@ -106,7 +106,7 @@ Features never talk to the outside world directly. They use one `DataSource` int
 
 | Thing | On-chain | Created by | Signs with |
 |-------|----------|------------|------------|
-| Person ("ancora ID") | OpenZeppelin smart account; WebAuthn signer = the person's passkey public key | smart-account-kit in the browser; address derived from the credential id | The passkey on the device (the private key never leaves the authenticator) |
+| Person ("akkeri ID") | OpenZeppelin smart account; WebAuthn signer = the person's passkey public key | smart-account-kit in the browser; address derived from the credential id | The passkey on the device (the private key never leaves the authenticator) |
 | Organization | `ancora_organization` instance: roles (OZ AccessControl, admin = the contract itself), policy and its document hash, accepted assets, requests | The operator (`/api/create-organization`), with the founder as only member | Nobody: the contract acts when its own rules are satisfied |
 | Registry | One `ancora_registry`: profiles, organizations per person, registered organizations | The setup script, once | Profile: the person. Membership: the organization. Registration: the operator |
 
@@ -144,18 +144,18 @@ One instance per organization. Holds roles, policy, accepted assets and requests
 - **Payment features.**
   - Batches: `propose_batch`, 1–50 lines, evaluated on the total, paid in one execution.
   - Standing orders: `set_standing_order`, `cancel_standing_order` (owner or top role), `run_standing_order` (proposes through the same path as `propose_payment`; missed runs are skipped).
-  - Payment links: `create_link` (1–500 payments), `pay_link` (the payer's own authorization; each payer once), `close_link`. The public page `/pay/:org/:link` reads them without an ancora pass (`adapters/testnet/publicLink.ts`) and pays through Stellar Wallets Kit.
+  - Payment links: `create_link` (1–500 payments), `pay_link` (the payer's own authorization; each payer once), `close_link`. The public page `/pay/:org/:link` reads them without an akkeri pass (`adapters/testnet/publicLink.ts`) and pays through Stellar Wallets Kit.
   - Address book: `set_payee` / `remove_payee` (names ≤ 64 bytes, notes ≤ 140, at most 200 entries).
   - Secure handover: a payment with `escrow` becomes `Escrowed` on execution; `confirm_escrow` from both the recipient and the sender side pays out; `cancel_escrow` (sender side) frees the committed amount. The recipient page is `features/escrow/EscrowPage.tsx`.
 - **Limits and budgets.**
   - Spending limits (`SetSpendingLimit`) and allowances per asset and category (`SetAllowance`): a payment that fits the requester's rolling window needs no approval.
-  - Recipient rule (`SetRecipients`): open, approve or only. A deposit into a deal or a pot pays the contract named in the call, and the organization can't tell ancora's contracts from another, so that contract is the recipient the list and the new-recipient approvals apply to (`controls::weigh_deposit`). An organization that limits who it pays ticks "Deposits into deals" and "Deposits into the confidential pot" on the Rules page.
+  - Recipient rule (`SetRecipients`): open, approve or only. A deposit into a deal or a pot pays the contract named in the call, and the organization can't tell akkeri's contracts from another, so that contract is the recipient the list and the new-recipient approvals apply to (`controls::weigh_deposit`). An organization that limits who it pays ticks "Deposits into deals" and "Deposits into the confidential pot" on the Rules page.
   - Budgets (`Policy.budgets`, `Budget { category, amount, period_seconds, hard }`): `propose_payment` books against a rolling window per category and either marks the request over budget (strictest tier) or, for a hard budget, refuses it. `decline` releases the booking.
 - **Reserve.** An asset may carry a DeFindex vault (`Asset.vault`). Moving money in or out needs no request, since it never leaves the organization, but requires treasury rights. The contract calls the vault directly and pre-authorizes the vault's token pull as a sub-invocation. The vault is also the share token, so its balance plus `get_asset_amounts_per_shares` give the Reserve's value; the contract keeps the principal per token so the app can show earnings (variable). `reserve(token)` returns vault, shares, value and principal.
 - **Continuity** (`continuity.rs`). Member actions record when they were last seen. `SetSuccessor` names who takes over after a quiet period; the successor calls `claim_succession`; any member action or `still_here` cancels the claim; `finish_succession` gives the successor the higher role and removes the member.
 - **Seals with a device key** (`seal_key.rs`). With `SetSealVerifier`, seals require `seal_with_key(by, id, signature)`: ML-DSA-44 over `seal_payload(id)` = SHA-256(organization address XDR ‖ id XDR), checked by [seal_verifier](#seal_verifier) against the key the member published with `set_seal_key`. The app keeps the seed in IndexedDB (`adapters/testnet/sealKey.ts`, `@noble/post-quantum`) and signs on the device.
 - **Deals and the pot.** The organization takes part in [deals](#deal) and holds its own [pot](#pot-pot_verifier-pot_auditors) account. Both are requests under its rules (`Deal(DealCall)`, `PotAction`). On execution the organization calls the other contract itself, which satisfies that contract's `require_auth`, and authorizes a deposit's token pull with `authorize_as_current_contract`. A failed step records 1000 + the deal's error code or 2000 + the pot's.
-- **Upgrades.** `Change::Upgrade(hash)` is accepted only when the hash is the latest `ancora-startup-organization` release on the Stellar Registry the organization was deployed with (`fetch_hash`). It is checked when proposed and again when applied, and swaps the code with `update_current_contract`.
+- **Upgrades.** `Change::Upgrade(hash)` is accepted only when the hash is the latest `akkeri-organization` release on the Stellar Registry the organization was deployed with (`fetch_hash`). It is checked when proposed and again when applied, and swaps the code with `update_current_contract`.
 - **Interface version.** `version()` reports what the code offers (currently 10; the list is at `CONTRACT_VERSION` in `lib.rs`). The app uses it to show only what an organization supports; organizations from before the view read as 0.
 - **Code layout.** `rules.rs` is the pure engine (same semantics as the TypeScript one), `templates.rs` the three templates, `types.rs` the errors and data types; `controls.rs`, `continuity.rs`, `seal_key.rs`, `deals.rs` and `pot.rs` hold the later interfaces.
 
@@ -169,7 +169,7 @@ One shared instance; holds no money.
 - `set_membership(org, member, is_member)`: the organization itself, as direct invoker when it applies a change.
 - `set_profile(who, name, avatar)`: the person.
 - Views: `orgs_of`, `is_registered`, `profile`.
-- Server functions treat a contract as an ancora organization when the registry says `is_registered`, not by its Wasm hash, so organizations built from earlier releases still count.
+- Server functions treat a contract as an akkeri organization when the registry says `is_registered`, not by its Wasm hash, so organizations built from earlier releases still count.
 
 ### recovery
 
@@ -224,7 +224,7 @@ A confidential pot, shipped as a preview.
 ### Shared deployments and releases
 
 - From smart-account-kit's testnet deployments: the OZ smart account Wasm and the WebAuthn and Ed25519 verifiers. The kit's threshold and spending-limit policies are not used; see DECISIONS on spending limits.
-- `scripts/publish-registry.sh` publishes `ancora-startup-organization`, `ancora-startup-registry`, `ancora-startup-recovery` and `ancora-startup-seal-verifier` to the Stellar Registry's open channel with `publish_hash` (dry run unless `--publish`; skipped when the hash is already the latest).
+- `scripts/publish-registry.sh` publishes `akkeri-organization`, `akkeri-registry`, `akkeri-recovery` and `akkeri-seal-verifier` to the Stellar Registry's open channel with `publish_hash` (dry run unless `--publish`; skipped when the hash is already the latest).
 - Settings → Organization code (`adapters/testnet/releases.ts`) compares the instance's Wasm hash with the latest release.
 - New organizations are still deployed by the operator from the uploaded Wasm hash (`ORG_WASM_HASH`), the same code as the latest release.
 - **Registry names.** `adapters/testnet/registryNames.ts` resolves names with `fetch_contract_id` on the Stellar Registry (`VITE_STELLAR_REGISTRY_CONTRACT`) and builds `register_contract(name, organization, owner)`, which the person's account calls through the relayer. `/api/registry-name` remembers the chosen name per organization, since the registry only resolves name → contract; the app verifies it against the registry on every read.
@@ -258,7 +258,7 @@ The kit POSTs `{ func, auth }` to `/api/relay`. `api/_lib/relayRules.ts` checks 
 - Deployments: only the accepted smart-account Wasm, from the kit's shared deployer, with exactly one passkey signer whose credential id derives the address.
 - Calls on a smart account: only `execute` and the account's own signer/policy/context-rule functions, and only on a contract running the accepted smart-account Wasm.
 - `execute` targets: the registry, recovery, deal and keyring contracts, the pot auditors, the Stellar Registry, or a registered organization.
-- Token `transfer`: only from an ancora smart account.
+- Token `transfer`: only from an akkeri smart account.
 - Every authorization uses address credentials from that account and matches the submitted call exactly. Source-account credentials are always refused, so the operator never authorizes anything.
 - The simulated resource fee must be at most 300 XLM.
 
@@ -266,7 +266,7 @@ Only then is the operator key read and the transaction submitted with the operat
 
 ### Daily limits
 
-A new pass needs no login, so nothing proves who calls the functions that cost ancora something. `api/_lib/usageLimits.ts` bounds them per internet connection (an IPv4 address or an IPv6 /64) and for everyone together, over the last 24 hours:
+A new pass needs no login, so nothing proves who calls the functions that cost akkeri something. `api/_lib/usageLimits.ts` bounds them per internet connection (an IPv4 address or an IPv6 /64) and for everyone together, over the last 24 hours:
 
 | Resource | Per connection | Everyone | Counted |
 |---|---|---|---|
@@ -281,7 +281,7 @@ A new pass needs no login, so nothing proves who calls the functions that cost a
 
 ### Browser security headers
 
-`app/vercel.json` sets a Content Security Policy on every answer. Only ancora's own script files run (plus WebAssembly for the pot's prover), the app connects only to the listed services, and no other site can frame it. Styles may be inline because the wallet picker injects its own. A new external service has to be added to `connect-src`; `contentSecurityPolicy.test.ts` checks the ones from the network settings. The policy applies only to the deployed app, not to `pnpm dev`.
+`app/vercel.json` sets a Content Security Policy on every answer. Only akkeri's own script files run (plus WebAssembly for the pot's prover), the app connects only to the listed services, and no other site can frame it. Styles may be inline because the wallet picker injects its own. A new external service has to be added to `connect-src`; `contentSecurityPolicy.test.ts` checks the ones from the network settings. The policy applies only to the deployed app, not to `pnpm dev`.
 
 ### Server transactions
 
@@ -304,7 +304,7 @@ In device mode:
 - `adapters/testnet/deviceSubmission.ts` takes the place of the kit's relayer client and sends one transaction after the other. It shares the send-and-wait loop with the server (`shared/sendTransaction.ts`).
 - `/api/fee-key` creates or refills the account from the operator's XLM: up to 150 XLM, when it holds less than 100. The amounts are sized for the testnet's rent. Limits: five grants per key and day, 6,000 XLM per day for everyone (`api/_lib/feeKeyGrants.ts`).
 - After sending, the device reports the hash to `/api/submitted`. The server reads that transaction from the ledger, checks it with the relayer's rules and sends each notification once.
-- What needs no passkey (due standing orders, requests past their objection window, completing a Lifeline recovery) is sent by the device of the person who opens ancora. The daily job only reminds people.
+- What needs no passkey (due standing orders, requests past their objection window, completing a Lifeline recovery) is sent by the device of the person who opens akkeri. The daily job only reminds people.
 - The server still creates organizations and hands out test money, both from the operator's own account.
 
 Before switching a deployment to `device`: apply the schema (`pnpm db:schema`), set the variable, redeploy.
@@ -316,7 +316,7 @@ Before switching a deployment to `device`: apply the schema (`pnpm db:schema`), 
 
 ### Wallet index
 
-smart-account-kit connects a passkey to its account only after verifying the account's creation transaction, which it asks an indexer for. Mercury's testnet indexer lists ancora's wallets but leaves that transaction empty, so ancora answers the lookup itself:
+smart-account-kit connects a passkey to its account only after verifying the account's creation transaction, which it asks an indexer for. Mercury's testnet indexer lists akkeri's wallets but leaves that transaction empty, so akkeri answers the lookup itself:
 
 - `api/wallet-index/api/lookup/[credentialId].ts` answers in Mercury's schema-2 format.
 - Candidates come from Mercury; the creation transaction is found on the ledger (`api/_lib/walletBirth.ts`) and completed by `api/_lib/walletIndex.ts`.
@@ -326,7 +326,7 @@ smart-account-kit connects a passkey to its account only after verifying the acc
 
 `api/due.ts` handles all work that is already decided and only needs someone to submit it. The contracts allow anyone to do this; the operator only pays the fee.
 
-With `VITE_SUBMIT_FROM=device` the daily run submits nothing. It reminds the people concerned of what falls due before the next run (`api/_lib/dueReminders.ts`), and the first member to open ancora sends it. The two POST calls that submit something are refused.
+With `VITE_SUBMIT_FROM=device` the daily run submits nothing. It reminds the people concerned of what falls due before the next run (`api/_lib/dueReminders.ts`), and the first member to open akkeri sends it. The two POST calls that submit something are refused.
 
 - **GET** (daily Vercel cron at 07:00 UTC with the `CRON_SECRET` bearer, or the demo admin with the passphrase): for every organization in the scheduler's list (`api/_lib/organizationIndex.ts`), runs due standing orders (`run_standing_order`), executes requests past their objection window (`execute`) and triggers due deal payouts. Returns a report the admin panel shows (`api/_lib/dueOrders.ts`, `dueDeals.ts`).
 - **POST `{ organization, requestId }`**: executes one ready request ("Send now").
@@ -343,8 +343,8 @@ One Neon Postgres database; schema in `app/db/schema.sql`, access only through `
 | `registry_names` | Name per organization on the Stellar Registry | The registry resolves name → contract only |
 | `discussion_entries`, `discussion_reactions` | Discussion on requests | Conversation, not account state |
 | `push_subscriptions` | Web push endpoints per person and device | Device-specific, not account state |
-| `daily_usage` | What each connection used of fees, pictures and records in a day, by keyed hash | Operating data of ancora's server; not backed up |
-| `fee_key_grants` | XLM given to devices' fee keys, for the daily limits | Operating data of ancora's server; not backed up |
+| `daily_usage` | What each connection used of fees, pictures and records in a day, by keyed hash | Operating data of akkeri's server; not backed up |
+| `fee_key_grants` | XLM given to devices' fee keys, for the daily limits | Operating data of akkeri's server; not backed up |
 | `announced_transactions` | Hashes whose notifications went out, for a day | Keeps a message from being repeated; not backed up |
 | `images` | Profile pictures and logos, by SHA-256 | Too large for contract storage; the URL is written on-chain |
 
@@ -369,7 +369,7 @@ The restore was last drilled on 15 Nov 2026, into an empty database on a Neon br
 
 A person's pass is an OpenZeppelin smart account with their passkey as signer; losing the passkey must not lose their positions.
 
-- The [recovery contract](#recovery) (`contracts/recovery`, one shared instance) holds each person's plan: one to five guardians (other ancora passes), how many must confirm, and a waiting period.
+- The [recovery contract](#recovery) (`contracts/recovery`, one shared instance) holds each person's plan: one to five guardians (other akkeri passes), how many must confirm, and a waiting period.
 - A guardian starts a claim naming the person's new pass; the others confirm. While the claim waits, the old pass can cancel it.
 - Once enough guardians have confirmed and the waiting period is over, anyone can finish it. `/api/finish-recovery` submits it for the person, so the new pass needs no XLM.
 - Every organization built with the recovery contract hands the person's position, spending limit and allowances to the new pass (`recover_member`). Recovery never moves money.

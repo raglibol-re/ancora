@@ -100,7 +100,7 @@ function OnStellarCard({ account }: { account: OrgAccount }) {
 			</dl>
 			<p className={styles.muted}>
 				{t(
-					"The contract holds the money, knows its members by their ancora ID and enforces the rules itself. ancora's operator deploys it and sponsors fees, but holds no role in it.",
+					"The contract holds the money, knows its members by their akkeri ID and enforces the rules itself. akkeri's operator deploys it and sponsors fees, but holds no role in it.",
 				)}
 			</p>
 		</Card>

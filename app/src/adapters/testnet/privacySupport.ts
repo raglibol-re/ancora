@@ -20,7 +20,7 @@ import { address, u32 } from "./scv.ts";
 
 // Private details on the testnet: the person's X25519 secret stays in this browser
 // (deviceStore), the public key, the wrapped organization keys, the auditors and the encrypted
-// recipient labels live in ancora's keyring contract, which asks the organization contract who
+// recipient labels live in akkeri's keyring contract, which asks the organization contract who
 // its members are.
 
 export { PRIVATE_KEY_DATABASE };

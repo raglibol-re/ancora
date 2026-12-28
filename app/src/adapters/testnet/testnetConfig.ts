@@ -22,9 +22,9 @@ export type TestnetConfig = {
 	relayerUrl: string;
 	registryContract: string;
 	orgWasmHash: string;
-	/** ancora's ML-DSA-44 verifier (OpenZeppelin external-verifier interface) for the security seal. */
+	/** akkeri's ML-DSA-44 verifier (OpenZeppelin external-verifier interface) for the security seal. */
 	sealVerifier: string;
-	/** ancora's Lifeline recovery contract (guardians, claims, handover of positions). */
+	/** akkeri's Lifeline recovery contract (guardians, claims, handover of positions). */
 	recoveryContract: string;
 	/** Base URL of the exchange-rate service used for the headline total (display only). */
 	fxRatesUrl: string;
@@ -34,11 +34,11 @@ export type TestnetConfig = {
 	anchorHomeDomain: string;
 	/** The Stellar Registry's open channel on this network; empty when not configured. */
 	stellarRegistryContract: string;
-	/** ancora's deal contract (milestone escrow between parties); empty keeps deals off. */
+	/** akkeri's deal contract (milestone escrow between parties); empty keeps deals off. */
 	dealContract: string;
 	/** SEP-40 oracle (Reflector) an organization may adopt for exchange rates; empty keeps it off. */
 	fxOracle: string;
-	/** ancora's keyring (members' encryption keys, wrapped organization keys); empty: off. */
+	/** akkeri's keyring (members' encryption keys, wrapped organization keys); empty: off. */
 	keyringContract: string;
 	/** The confidential pot over the test USDC, its verifier and auditor registry; empty: off. */
 	potContract: string;
@@ -130,9 +130,9 @@ export const testnetConfig = readTestnetConfig(import.meta.env);
 /** The deployments this build is wired to, labeled for people. */
 export function listDeployments(config: TestnetConfig): { label: string; id: string }[] {
 	return [
-		{ label: "ancora registry (profiles, memberships)", id: config.registryContract },
-		{ label: "ancora seal verifier (ML-DSA-44, quantum-safe)", id: config.sealVerifier },
-		{ label: "ancora Lifeline recovery (guardians, claims)", id: config.recoveryContract },
+		{ label: "akkeri registry (profiles, memberships)", id: config.registryContract },
+		{ label: "akkeri seal verifier (ML-DSA-44, quantum-safe)", id: config.sealVerifier },
+		{ label: "akkeri Lifeline recovery (guardians, claims)", id: config.recoveryContract },
 		...parseAssetOptions(config.orgAssets).map((asset) => ({
 			label: `${asset.symbol} token (${asset.currency})`,
 			id: asset.token,

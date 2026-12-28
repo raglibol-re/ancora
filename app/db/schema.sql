@@ -1,4 +1,4 @@
--- ancora's off-chain records (Neon Postgres; see docs/DECISIONS.md, 2026-11-12). Money, rules,
+-- akkeri's off-chain records (Neon Postgres; see docs/DECISIONS.md, 2026-11-12). Money, rules,
 -- members and requests are on Stellar; this holds only what can't or shouldn't live there.
 -- Every statement can run again: `pnpm db:schema` applies the file as it is.
 

@@ -4,7 +4,7 @@ import { publicKeyOf, unwrapKey } from "./privateCrypto.ts";
 import { type Network, readContract } from "./readContract.ts";
 import { address, u32 } from "./scv.ts";
 
-// Reads from ancora's keyring contract, and the device secret they are opened with.
+// Reads from akkeri's keyring contract, and the device secret they are opened with.
 
 /** Where the person's X25519 secret for private details is kept in this browser. */
 export const PRIVATE_KEY_DATABASE = "ancora-private";

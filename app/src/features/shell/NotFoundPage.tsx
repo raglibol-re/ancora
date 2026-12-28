@@ -12,7 +12,7 @@ export function NotFoundPage() {
 			<h1>{t("This page doesn't exist.")}</h1>
 			<p>{t("Check the address, or go back to your account.")}</p>
 			<Link to="/app" className={buttonClass()}>
-				{t("Open ancora")}
+				{t("Open akkeri")}
 			</Link>
 		</main>
 	);

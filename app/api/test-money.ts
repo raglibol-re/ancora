@@ -11,7 +11,7 @@ import { grantFor, REFILL_BELOW, STROOPS_PER_UNIT } from "./_lib/testMoney.js";
 import { FEE_ESTIMATE, takeShare } from "./_lib/usageLimits.js";
 
 // Testnet only: the demo operator sends test money in one of the accepted stablecoins from its
-// float to an ancora organization. The operator holds no role in any organization; it can only
+// float to an akkeri organization. The operator holds no role in any organization; it can only
 // give, not take.
 
 const MAX_BALANCE_FOR_GRANT = 5_000n * STROOPS_PER_UNIT;
@@ -36,7 +36,7 @@ export default apiHandler("POST", async (request) => {
 	const asset = typeof token === "string" ? settings.orgAssets.get(token) : undefined;
 	if (!asset) throw new RequestError("Test money is available only in the accepted stablecoins.");
 	if (!(await isOrganization(settings, contractId))) {
-		throw new RequestError("Test money only goes to ancora organizations.", 403);
+		throw new RequestError("Test money only goes to akkeri organizations.", 403);
 	}
 	if ((await tokenBalance(settings, asset.token, contractId)) >= MAX_BALANCE_FOR_GRANT) {
 		throw new RequestError(`This organization already has plenty of test ${asset.symbol}.`, 429);
@@ -46,7 +46,7 @@ export default apiHandler("POST", async (request) => {
 	const grant = grantFor(float);
 	if (grant < STROOPS_PER_UNIT) {
 		throw new RequestError(
-			`ancora's test float of ${asset.symbol} is empty right now. Try another asset or later.`,
+			`akkeri's test float of ${asset.symbol} is empty right now. Try another asset or later.`,
 			503,
 		);
 	}

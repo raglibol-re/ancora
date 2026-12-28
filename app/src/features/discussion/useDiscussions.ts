@@ -5,7 +5,7 @@ import { useWorkspace } from "../workspace/WorkspaceContext.ts";
 export type DiscussionsStatus = "loading" | "ready" | "failed";
 
 /**
- * Discussions live on ancora's server, not on Stellar, and are read only where requests are
+ * Discussions live on akkeri's server, not on Stellar, and are read only where requests are
  * shown: a screen calls this for the organizations on it. The entries arrive in the workspace;
  * this reports whether they are there yet, and reads them again on `retry`.
  */

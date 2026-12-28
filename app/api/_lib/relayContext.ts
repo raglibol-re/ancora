@@ -2,7 +2,7 @@ import { isOrganization, isSmartAccount } from "./contracts.js";
 import type { RelayContext } from "./relayRules.js";
 import type { ServerConfig } from "./serverConfig.js";
 
-/** The contracts ancora stands behind: what the relayer pays for and what is announced. */
+/** The contracts akkeri stands behind: what the relayer pays for and what is announced. */
 export function relayContext(settings: ServerConfig): RelayContext {
 	const own = new Set(
 		[

@@ -6,7 +6,7 @@ export const features = [
 	{
 		title: msg("Your passkey is your account"),
 		body: msg(
-			"Face ID or a fingerprint creates your own account on Stellar. Its address is your ancora ID: one identity for every organization you belong to, no seed phrase to lose.",
+			"Face ID or a fingerprint creates your own account on Stellar. Its address is your akkeri ID: one identity for every organization you belong to, no seed phrase to lose.",
 		),
 	},
 	{
@@ -57,13 +57,13 @@ export const steps = [
 	{
 		title: msg("Create your passkey"),
 		body: msg(
-			"Thirty seconds, no app store, no seed phrase. Your pass shows your ancora ID and a QR code others use to invite you.",
+			"Thirty seconds, no app store, no seed phrase. Your pass shows your akkeri ID and a QR code others use to invite you.",
 		),
 	},
 	{
 		title: msg("Create or join an organization"),
 		body: msg(
-			"Pick a template (club, company, team), the currency of the rules and the stablecoins you accept. Invite people by their ancora ID.",
+			"Pick a template (club, company, team), the currency of the rules and the stablecoins you accept. Invite people by their akkeri ID.",
 		),
 	},
 	{
@@ -88,7 +88,7 @@ export const principles = [
 	{
 		title: msg("Honest about money"),
 		body: msg(
-			"ancora is not a bank. We say what is insured (nothing), what earnings depend on, and what is still a preview.",
+			"akkeri is not a bank. We say what is insured (nothing), what earnings depend on, and what is still a preview.",
 		),
 	},
 	{
@@ -180,21 +180,21 @@ export const milestones = [
 
 export const faqs = [
 	{
-		question: msg("Can my organization use ancora today?"),
+		question: msg("Can my organization use akkeri today?"),
 		answer: msg(
 			"You can try every feature now on the Stellar test network. Its money is test money with no value. Real money comes with mainnet, after the external security review.",
 		),
 	},
 	{
-		question: msg("Is ancora a bank?"),
+		question: msg("Is akkeri a bank?"),
 		answer: msg(
-			"No. ancora is software for an account your organization controls on Stellar. Balances are not deposit-insured. Bank transfers and business verification are handled by licensed payment partners.",
+			"No. akkeri is software for an account your organization controls on Stellar. Balances are not deposit-insured. Bank transfers and business verification are handled by licensed payment partners.",
 		),
 	},
 	{
 		question: msg("Who can move our money?"),
 		answer: msg(
-			"Only your organization, under its own rules. ancora holds no key to any organization's account, and the operator that pays network fees has no role in it.",
+			"Only your organization, under its own rules. akkeri holds no key to any organization's account, and the operator that pays network fees has no role in it.",
 		),
 	},
 	{
@@ -215,4 +215,4 @@ export const REPOSITORY = "https://github.com/raglibol-re/ancora";
 export const ROADMAP = `${REPOSITORY}/blob/main/docs/ROADMAP.md`;
 /** Where pilot applications go: a private mailbox, not a public issue. */
 export const PILOT_EMAIL = "rami.ezzeddine@outlook.de";
-export const PILOT_REQUEST = `mailto:${PILOT_EMAIL}?subject=${encodeURIComponent("ancora pilot request")}`;
+export const PILOT_REQUEST = `mailto:${PILOT_EMAIL}?subject=${encodeURIComponent("akkeri pilot request")}`;

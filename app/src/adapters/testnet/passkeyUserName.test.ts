@@ -20,6 +20,6 @@ describe("passkeyUserName", () => {
 	});
 
 	it("never returns an empty name", () => {
-		expect(passkeyUserName("   ")).toBe("ancora");
+		expect(passkeyUserName("   ")).toBe("akkeri");
 	});
 });

@@ -59,14 +59,14 @@ export async function contractWasmHash(
 	}
 }
 
-/** True if the contract runs the smart-account WASM ancora accepts (a person's identity). */
+/** True if the contract runs the smart-account WASM akkeri accepts (a person's identity). */
 export async function isSmartAccount(config: ServerConfig, contractId: string): Promise<boolean> {
 	return (await contractWasmHash(config, contractId)) === config.accountWasmHash;
 }
 
-/** True if the contract is an ancora organization. */
+/** True if the contract is an akkeri organization. */
 /**
- * An ancora organization is one the operator registered after deploying it. The registry, not
+ * An akkeri organization is one the operator registered after deploying it. The registry, not
  * the WASM hash, decides: organizations created before the latest contract build stay ours.
  */
 export async function isOrganization(config: ServerConfig, contractId: string): Promise<boolean> {

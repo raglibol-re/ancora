@@ -38,7 +38,7 @@
 	height: 100%;
 	object-fit: cover;
 	object-position: 50% 100%;
-	/* Brass on night: the globe's coloured rim becomes ancora's brass. */
+	/* Brass on night: the globe's coloured rim becomes akkeri's brass. */
 	filter: grayscale(1) sepia(1) hue-rotate(-14deg) saturate(1.5) brightness(0.82);
 }
 
@@ -209,7 +209,7 @@
 	color: var(--palette-starlight);
 }
 
-/* The promise in ancora's brass. */
+/* The promise in akkeri's brass. */
 .line:nth-child(2) {
 	color: var(--palette-brass);
 }

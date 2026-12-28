@@ -8,7 +8,7 @@ import { SEAL_KEY_DATABASE } from "./sealKey.ts";
 // money on its own (that still needs the person's passkey), but it reads their organizations'
 // private details, so it is shown once and kept like a password.
 
-const PREFIX = "ancora-keys-1.";
+const PREFIX = "akkeri-keys-1.";
 const KEY_BYTES = 32;
 const CHECK_BYTES = 4;
 const HAS_PRIVATE = 1;
@@ -41,7 +41,7 @@ export async function encodeBackupCode(secrets: DeviceSecrets): Promise<string> 
 export async function decodeBackupCode(code: string): Promise<DeviceSecrets> {
 	const trimmed = code.trim();
 	if (!trimmed.startsWith(PREFIX)) {
-		throw new BackupCodeError("This isn't an ancora backup code (it starts with ancora-keys-1.).");
+		throw new BackupCodeError("This isn't an akkeri backup code (it starts with akkeri-keys-1.).");
 	}
 	let bytes: Uint8Array;
 	try {

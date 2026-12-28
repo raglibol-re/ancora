@@ -36,7 +36,7 @@ pub struct PriceData {
     pub timestamp: u64,
 }
 
-/// The two SEP-40 reads ancora needs (Reflector's free "Pulse" forex oracle answers them).
+/// The two SEP-40 reads akkeri needs (Reflector's free "Pulse" forex oracle answers them).
 /// Only the generated `OracleClient` is used; the trait itself describes the interface.
 #[allow(dead_code)]
 #[contractclient(name = "OracleClient")]
@@ -117,7 +117,7 @@ pub(crate) fn recipient_escalates(e: &Env, to: &Address) -> Result<bool, Error> 
 }
 
 /// What the rules require for a deposit into `to`, a deal or pot contract the member named. The
-/// organization can't tell ancora's contracts from a look-alike, so the contract that gets the
+/// organization can't tell akkeri's contracts from a look-alike, so the contract that gets the
 /// money is the recipient: the allowlist and the new-recipient approvals apply to it.
 pub(crate) fn weigh_deposit(
     e: &Env,

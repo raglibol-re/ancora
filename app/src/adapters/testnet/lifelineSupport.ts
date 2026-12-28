@@ -9,7 +9,7 @@ import { type FinishedClaim, finishClaimFromDevice } from "./lifelineFinish.ts";
 import { address } from "./scv.ts";
 import type { TestnetConfig } from "./testnetConfig.ts";
 
-// Lifeline: a person's recovery plan and a guardian's claim, on ancora's recovery contract.
+// Lifeline: a person's recovery plan and a guardian's claim, on akkeri's recovery contract.
 
 /** How long several screens share one read of a person's Lifeline overview. */
 const OVERVIEW_KEEP_MS = 20_000;

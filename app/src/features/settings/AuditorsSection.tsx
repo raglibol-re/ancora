@@ -31,7 +31,7 @@ export function AuditorsSection({ support, orgId, auditors, onChanged }: Props) 
 		event.preventDefault();
 		const auditor = input.trim();
 		if (!StrKey.isValidContract(auditor) && !StrKey.isValidEd25519PublicKey(auditor)) {
-			setError(t("Enter the auditor's ancora ID or Stellar address (starts with C or G)."));
+			setError(t("Enter the auditor's akkeri ID or Stellar address (starts with C or G)."));
 			return;
 		}
 		setError(null);
@@ -57,7 +57,7 @@ export function AuditorsSection({ support, orgId, auditors, onChanged }: Props) 
 		<div className={styles.form}>
 			<p className={styles.muted}>
 				{t(
-					"Auditors read your private details on their own audit page (ancora → Audit) once access is shared with them. They can't change anything.",
+					"Auditors read your private details on their own audit page (akkeri → Audit) once access is shared with them. They can't change anything.",
 				)}
 			</p>
 			{auditors.map((auditor) => (
@@ -78,7 +78,7 @@ export function AuditorsSection({ support, orgId, auditors, onChanged }: Props) 
 					<input
 						id="auditor"
 						className={controlClass}
-						placeholder={t("Their ancora ID (C…)")}
+						placeholder={t("Their akkeri ID (C…)")}
 						spellCheck={false}
 						value={input}
 						onChange={(e) => setInput(e.target.value)}

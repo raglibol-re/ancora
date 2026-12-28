@@ -14,7 +14,7 @@ import { serverConfig } from "./_lib/serverConfig.js";
 import { takeShare } from "./_lib/usageLimits.js";
 
 // Discussion on approval requests, off-chain (see docs/DECISIONS.md). The server checks that
-// the organization is an ancora organization and that the person is one of its members by
+// the organization is an akkeri organization and that the person is one of its members by
 // reading the contract; entries are not yet signed by the person's passkey (roadmap), so the
 // author field is a claim the server verifies against membership, not a proof. Every write
 // answers with the organization's threads as they are afterwards, so the app needn't ask again.
@@ -33,7 +33,7 @@ function orgParam(value: unknown): string {
 
 function personParam(value: unknown): string {
 	if (typeof value !== "string" || !StrKey.isValidContract(value)) {
-		throw new RequestError("Send the person's ancora ID (C…).");
+		throw new RequestError("Send the person's akkeri ID (C…).");
 	}
 	return value;
 }
@@ -48,7 +48,7 @@ function requestParam(value: unknown): string {
 async function requireMember(org: string, person: string) {
 	const settings = serverConfig();
 	if (!(await isOrganization(settings, org))) {
-		throw new RequestError("Discussions exist only on ancora organizations.", 403);
+		throw new RequestError("Discussions exist only on akkeri organizations.", 403);
 	}
 	const members = (await readView(settings, org, "members")) as { address: unknown }[];
 	if (!members.some((m) => String(m.address) === person)) {

@@ -45,7 +45,7 @@ export default apiHandler("POST", async (request) => {
 	const { founder, founderRole, template, name, policyHash, baseCurrency, assets } =
 		await readJsonObject(request);
 	if (typeof founder !== "string" || !StrKey.isValidContract(founder)) {
-		throw new RequestError("The founder must be an ancora account address (C…).");
+		throw new RequestError("The founder must be an akkeri account address (C…).");
 	}
 	if (typeof template !== "string" || !TEMPLATES.has(template)) {
 		throw new RequestError("Pick one of the templates: club, company or team.");
@@ -67,14 +67,14 @@ export default apiHandler("POST", async (request) => {
 	}
 	const accepted = assets.map((token) => {
 		const asset = typeof token === "string" ? settings.orgAssets.get(token) : undefined;
-		if (!asset) throw new RequestError("One of the assets isn't available on ancora.");
+		if (!asset) throw new RequestError("One of the assets isn't available on akkeri.");
 		return asset;
 	});
 	if (new Set(accepted.map((a) => a.token)).size !== accepted.length) {
 		throw new RequestError("Each asset can be picked once.");
 	}
 	if (!(await isSmartAccount(settings, founder))) {
-		throw new RequestError("Only an ancora account can found an organization.", 403);
+		throw new RequestError("Only an akkeri account can found an organization.", 403);
 	}
 
 	if (!settings.recoveryContract) {
@@ -90,7 +90,7 @@ export default apiHandler("POST", async (request) => {
 	const constructorArgs = [
 		new Address(settings.registryContract).toScVal(),
 		new Address(settings.recoveryContract).toScVal(),
-		// The Stellar Registry whose ancora-startup-organization releases it may later move to.
+		// The Stellar Registry whose akkeri-organization releases it may later move to.
 		new Address(settings.stellarRegistryContract).toScVal(),
 		symbol(baseCurrency),
 		xdr.ScVal.scvVec(accepted.map(assetSpec)),

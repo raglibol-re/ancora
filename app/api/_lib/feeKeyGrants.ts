@@ -1,6 +1,6 @@
 import { sql } from "./database.js";
 
-// What ancora has given to devices' fee keys. Anyone can ask for a grant, so the record is what
+// What akkeri has given to devices' fee keys. Anyone can ask for a grant, so the record is what
 // bounds it: a few per key and a fixed amount for everyone together per day.
 
 export const STROOPS_PER_XLM = 10_000_000n;

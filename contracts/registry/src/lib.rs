@@ -1,4 +1,4 @@
-//! ancora registry.
+//! akkeri registry.
 //!
 //! A person is an address (their passkey-secured smart account). This contract keeps the
 //! person's profile (display name, picture URL) and the list of organizations they belong to, so any device can find
@@ -53,7 +53,7 @@ pub struct Registry;
 #[contractimpl]
 impl Registry {
     /// Sets the operator that may register organizations. The operator holds no power over
-    /// any organization; it only vouches that a contract is an ancora organization.
+    /// any organization; it only vouches that a contract is an akkeri organization.
     ///
     /// Auth: none (deployment).
     pub fn __constructor(e: &Env, admin: Address) {
@@ -110,7 +110,7 @@ impl Registry {
             .unwrap_or_else(|| Vec::new(e))
     }
 
-    /// Whether the operator registered `org` as an ancora organization.
+    /// Whether the operator registered `org` as an akkeri organization.
     ///
     /// Auth: none (read).
     pub fn is_registered(e: &Env, org: Address) -> bool {

@@ -2,7 +2,7 @@ import type { DataSource } from "../../domain/dataSource.ts";
 import { msg } from "../../ui/i18n.ts";
 
 /**
- * ancora's own contracts an organization deposits into. For the rules each is the recipient of
+ * akkeri's own contracts an organization deposits into. For the rules each is the recipient of
  * its deposits, so an organization that limits who it pays lists them like any other recipient.
  */
 export function depositTargets(

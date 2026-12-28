@@ -1,13 +1,4 @@
-.brand {
-	display: inline-flex;
-	align-items: center;
-}
-
-.brand img {
-	border-radius: 19%;
-}
-
-/* Wordmark spec: IBM Plex Sans Medium, −3.5 % tracking, always lowercase. */
+/* Wordmark: IBM Plex Sans Medium, −3.5 % tracking, always lowercase. */
 .wordmark {
 	font-family: var(--font-ui);
 	font-weight: var(--weight-medium);

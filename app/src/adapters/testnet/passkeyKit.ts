@@ -23,11 +23,11 @@ export function passkeyKit(config: TestnetConfig): SmartAccountKit {
 		webauthnVerifierAddress: config.webauthnVerifier,
 		relayerUrl: config.relayerUrl,
 		// The kit verifies a wallet's creation through an indexer before it connects a passkey;
-		// ancora's own index (next to the relayer) answers, since Mercury's leaves the birth empty.
+		// akkeri's own index (next to the relayer) answers, since Mercury's leaves the birth empty.
 		indexerUrl: new URL("wallet-index", new URL(config.relayerUrl, window.location.origin)).href,
 		storage: new IndexedDBStorage(),
 		rpId: window.location.hostname,
-		rpName: "ancora",
+		rpName: "akkeri",
 		// New passkeys are asked to support PRF, which some authenticators only enable at
 		// creation; the device keys are derived from it (passkeyKeys.ts).
 		webAuthn: {
@@ -52,7 +52,7 @@ export function describeKitError(error: unknown, action: string): string {
 		return `The passkey prompt was cancelled, so nothing was ${action}. Try again when you're ready.`;
 	}
 	if (isKitError(error, SmartAccountErrorCode.WALLET_PROVENANCE_UNVERIFIED)) {
-		return `This passkey's account on Stellar couldn't be confirmed yet, so nothing was ${action}. Wait a minute and try again; if it keeps failing, the account wasn't created with ancora.`;
+		return `This passkey's account on Stellar couldn't be confirmed yet, so nothing was ${action}. Wait a minute and try again; if it keeps failing, the account wasn't created with akkeri.`;
 	}
 	if (isTimeout(error)) return RPC_TIMED_OUT;
 	const detail = error instanceof Error ? error.message : String(error);

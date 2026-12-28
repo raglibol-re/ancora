@@ -1,13 +1,13 @@
 // Push notifications, imported into the service worker Workbox generates (vite.config.ts).
-// The server sends { title, body, url, tag }; tapping a notification opens or focuses ancora at
+// The server sends { title, body, url, tag }; tapping a notification opens or focuses akkeri at
 // that page.
 
 self.addEventListener("push", (event) => {
 	let notice = {
-		title: "ancora",
+		title: "akkeri",
 		body: "Something needs your attention.",
 		url: "/app",
-		tag: "ancora",
+		tag: "akkeri",
 	};
 	try {
 		notice = { ...notice, ...event.data.json() };

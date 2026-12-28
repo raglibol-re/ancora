@@ -1,5 +1,5 @@
 //! The organization's confidential pot against the real pot, verifier and auditor registry,
-//! with a register proof made in ancora's browser stack for this organization's address. Only
+//! with a register proof made in akkeri's browser stack for this organization's address. Only
 //! members' signatures are mocked; the organization authorizes the pot by calling it itself,
 //! and the deposit's token pull explicitly, exactly as on the network.
 

@@ -76,7 +76,7 @@ export function createOrganizationCommands(deps: Deps): OrganizationCommands {
 			const account = deps.account(orgId);
 			if (!account) return failed("This organization doesn't exist anymore. Reload the page.");
 			if (change.type === "addMember" && !StrKey.isValidContract(change.personId.trim())) {
-				return failed("Enter the person's ancora ID (their account address, starts with C).");
+				return failed("Enter the person's akkeri ID (their account address, starts with C).");
 			}
 			// Rule and role changes carry the fingerprint of the rules document they leave behind.
 			const policyHash =
@@ -118,7 +118,7 @@ export function createOrganizationCommands(deps: Deps): OrganizationCommands {
 				i128(toStroops(amount)),
 			]),
 
-		/** Stores the image in ancora's image store, then writes its URL on the organization. */
+		/** Stores the image in akkeri's image store, then writes its URL on the organization. */
 		setLogo: async (orgId, actorId, logoDataUrl) => {
 			const image = await fetch(logoDataUrl).then((r) => r.blob());
 			const uploaded = await uploadImage(image);

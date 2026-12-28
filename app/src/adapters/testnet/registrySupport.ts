@@ -23,7 +23,7 @@ type Deps = {
 	failed: (message: string) => Result<never, RuleError>;
 };
 
-/** The name ancora remembered for the organization, from its server; null when it has none. */
+/** The name akkeri remembered for the organization, from its server; null when it has none. */
 async function rememberedName(orgId: string): Promise<string | null> {
 	const response = await fetch(`/api/registry-name?org=${encodeURIComponent(orgId)}`).catch(
 		() => null,
@@ -36,7 +36,7 @@ async function rememberedName(orgId: string): Promise<string | null> {
 
 /**
  * Registry names. The registry resolves a name to a contract, not the other way round, so
- * ancora's server remembers the name and every read verifies it against the registry.
+ * akkeri's server remembers the name and every read verifies it against the registry.
  */
 export function createRegistryNameSupport(deps: Deps): RegistryNameSupport {
 	const { network, registry } = deps;

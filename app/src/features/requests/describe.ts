@@ -102,7 +102,7 @@ export function describeChange(org: HasRoles, change: GovernanceChange, nameOf: 
 					.join(", "),
 			});
 		case "upgrade":
-			return t("Move to ancora release {version}", {
+			return t("Move to akkeri release {version}", {
 				version: change.version ?? change.wasmHash.slice(0, 12),
 			});
 		case "setAllowance": {

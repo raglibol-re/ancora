@@ -1,4 +1,4 @@
-//! ancora security seal verifier.
+//! akkeri security seal verifier.
 //!
 //! A quantum-safe signature check for the security seal: ML-DSA-44 (FIPS 204, formerly
 //! Dilithium) verified in the contract, since the testnet (protocol 29) has no ML-DSA host

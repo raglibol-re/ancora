@@ -1,6 +1,6 @@
-//! ancora Lifeline: recovery of a person's pass.
+//! akkeri Lifeline: recovery of a person's pass.
 //!
-//! A person names guardians (other ancora passes), a threshold and a waiting period. If the
+//! A person names guardians (other akkeri passes), a threshold and a waiting period. If the
 //! person loses their passkey, they create a new pass and ask their guardians to confirm it.
 //! Once enough guardians have confirmed and the waiting period has passed, anyone can finish
 //! the claim: every registered organization the person belongs to hands the person's position

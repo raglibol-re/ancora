@@ -1,8 +1,8 @@
 # Roadmap
 
-ancora is a public preview on the Stellar testnet: every feature below runs on ancora's own contracts with test money. The next stage is mainnet with pilot organizations (clubs, NGOs, small companies), along the milestones under [Path to mainnet](#path-to-mainnet). Operational state and short-term open work are in [HANDOFF.md](HANDOFF.md); how it is built is in [ARCHITECTURE.md](ARCHITECTURE.md).
+akkeri continues ancora's public preview on the Stellar testnet. Statuses describe the code; akkeri's own contracts are not deployed yet ([STARTUP_BRANCH.md](STARTUP_BRANCH.md)). The next stage is mainnet with pilot organizations (clubs, NGOs, small companies), along the milestones under [Path to mainnet](#path-to-mainnet). Operational state and short-term open work are in [HANDOFF.md](HANDOFF.md); how it is built is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
-Status legend: **Real on testnet** (ancora's contracts, test money) · **Preview** (real on testnet, labelled preview, not audited) · **Simulated** (labelled sample data in the UI).
+Status legend: **Real on testnet** (this repository's contracts, test money) · **Preview** (real on testnet, labelled preview, not audited) · **Simulated** (labelled sample data in the UI).
 
 ## Where it stands
 
@@ -32,7 +32,7 @@ The first version was built for HackMeridian 2026 (submitted 26 Oct 2026). Every
 | Privacy and security | Encrypted references, batch lines, standing orders, discussions and recipient names | Real on testnet |
 | | Auditors with a read-only Audit page and CSV | Real on testnet |
 | | Device keys from a backup code or the passkey (PRF) | Real on testnet |
-| | Fail-closed fee relayer for ancora's own contracts only | Real on testnet |
+| | Fail-closed fee relayer for akkeri's own contracts only | Real on testnet |
 | Collaboration | Discussions on requests (reasons, questions, reactions) | Real (off-chain, Postgres) |
 | | Web push notifications | Real on testnet |
 | | Activity, search, monthly statement, CSV | Real on testnet |
@@ -59,7 +59,7 @@ Starting point (2 Nov 2026), real on testnet and open source under Apache-2.0:
 - Deals between organizations.
 - Lifeline succession and ML-DSA seals checked by the contract.
 - Private details: encrypted references and recipients, auditors, backup codes, passkey-derived keys.
-- A confidential pot preview on OpenZeppelin's confidential token, with ancora's own browser client.
+- A confidential pot preview on OpenZeppelin's confidential token, with akkeri's own browser client.
 - Coverage: eleven end-to-end flows against production every night (core, approvals, deals, seals, privacy, pot, money, Lifeline, second passkey, registry name, first path in German).
 
 #### M1: proven on testnet (weeks 1–6)
@@ -78,7 +78,7 @@ Starting point (2 Nov 2026), real on testnet and open source under Apache-2.0:
 | Confidential pot out of preview: the event archive, the pot auditor key shared with outside auditors, spender delegation (a standing order paid from the pot), OpenZeppelin's final proving recipe (zero-knowledge mode once the verifier supports it) | An auditor reads a pot's payments on the Audit page; the pot E2E runs on the final recipe |
 | Approval tiers for hidden amounts (privacy phase C, first step): a range proof that a confidential payment is below a tier's limit, checked by the organization | A confidential payment under the first tier runs without approvals, proven, not revealed |
 | Lifeline check-in reminders (push) on top of succession; the native ML-DSA host function replaces the in-contract verifier once Protocol 30 reaches testnet and mainnet | A quiet member is reminded before a successor can claim; seals verify through the host function |
-| Perch step 1: ancora's rules document in perch's IR where it fits | Document and mapping published; upstream proposal for `i128` range predicates and asynchronous approvals |
+| Perch step 1: akkeri's rules document in perch's IR where it fits | Document and mapping published; upstream proposal for `i128` range predicates and asynchronous approvals |
 
 #### M3: ready for mainnet (weeks 15–24)
 
@@ -147,7 +147,7 @@ What is public on Stellar stays public: amounts of ordinary stablecoin transfers
 
 - **Non-fungible holdings:** membership cards, certificates and tickets as OpenZeppelin NonFungible tokens held next to the stablecoins. They have no amounts, so they bypass the tiers and transfers go through governance.
 - **Reserve:** a DeFindex vault per stablecoin as they appear on testnet (today only BlendUSDC has one); auto-sweep rules (keep an amount on the account, the rest in the Reserve).
-- **Deals:** counterparties by ancora name, netting, delivery versus payment, shared pots (`contracts/deal/README.md`).
+- **Deals:** counterparties by akkeri name, netting, delivery versus payment, shared pots (`contracts/deal/README.md`).
 - **Discussions:** attachments (receipts, quotes), @mentions, a decision summary by the requester, passkey-signed entries, and approvals that record the hash of the discussion they were given on.
 - **Lifeline:** an offline recovery kit, later an offline ML-DSA recovery key; a professional guardian service.
 - **Declarative policy IR** in the style of stellar-registry/perch for per-call constraints (function, argument ranges), lowered onto the organization contract's rules.
@@ -219,7 +219,7 @@ Target design for the open parts:
 
 ### Confidential pot
 
-- OpenZeppelin ships no JavaScript client, so ancora wrote one to the OZ SDK specification; Grumpkin and Poseidon2 match every OZ vector.
+- OpenZeppelin ships no JavaScript client, so akkeri wrote one to the OZ SDK specification; Grumpkin and Poseidon2 match every OZ vector.
 - The npm builds of the pinned toolchain reproduce OZ's verification keys byte for byte.
 - A proof takes about 2 s in Node and about 77M instructions to verify (limit 400M).
 - The pot key travels in the keyring, like private details.

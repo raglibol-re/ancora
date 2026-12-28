@@ -9,7 +9,7 @@ import {
 } from "../../../_lib/walletIndex.js";
 
 // The passkey kit connects a passkey to its smart account only once it can verify the account's
-// creation ("birth"), and asks an indexer for it. Mercury's indexer finds ancora's wallets but
+// creation ("birth"), and asks an indexer for it. Mercury's indexer finds akkeri's wallets but
 // leaves their birth empty, which turns every sign-in on a new device (and every page reload
 // once the local session is gone) into a refusal. This index answers in Mercury's format: the
 // candidate wallets come from Mercury, the creation transaction from the ledger, and the kit

@@ -73,10 +73,10 @@ export async function checkRecipient(
 		const others = await otherIssuersOf(network.horizonUrl, to, code);
 		const holds =
 			others.length > 0
-				? `This address holds ${code} from a different issuer (${others.map(shortAddress).join(", ")}), which ancora doesn't pay out. `
+				? `This address holds ${code} from a different issuer (${others.map(shortAddress).join(", ")}), which akkeri doesn't pay out. `
 				: `This Stellar address can't receive ${code} yet: it has no ${code} trustline. `;
 		return refuse(
-			`${holds}Payments go out as ${code} issued by ${issuer}. Ask the recipient to add a trustline for exactly that asset in their wallet, or pay an ancora organization by its address.`,
+			`${holds}Payments go out as ${code} issued by ${issuer}. Ask the recipient to add a trustline for exactly that asset in their wallet, or pay an akkeri organization by its address.`,
 		);
 	}
 	const authorized =

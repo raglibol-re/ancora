@@ -23,7 +23,7 @@ export function FeeAccountCard() {
 		<Card title={t("Sent from this device")}>
 			<p>
 				{t(
-					"This device sends your transactions to Stellar itself. It pays the network fees from its own small account, which ancora tops up. That account can't move your organization's money.",
+					"This device sends your transactions to Stellar itself. It pays the network fees from its own small account, which akkeri tops up. That account can't move your organization's money.",
 				)}
 			</p>
 			{problem && <p role="alert">{t(problem)}</p>}

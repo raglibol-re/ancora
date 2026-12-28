@@ -60,10 +60,10 @@ describe("describeChange", () => {
 		const org = club();
 		const hash = "ab12cd34ef56".repeat(5).slice(0, 64);
 		expect(describeChange(org, { type: "upgrade", wasmHash: hash, version: "0.7.0" }, names)).toBe(
-			"Move to ancora release 0.7.0",
+			"Move to akkeri release 0.7.0",
 		);
 		expect(describeChange(org, { type: "upgrade", wasmHash: hash, version: null }, names)).toBe(
-			"Move to ancora release ab12cd34ef56",
+			"Move to akkeri release ab12cd34ef56",
 		);
 	});
 });

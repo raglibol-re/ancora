@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepares everything ancora needs on the Stellar testnet and writes the public IDs to
+# Prepares everything akkeri needs on the Stellar testnet and writes the public IDs to
 # app/.env.testnet. Safe to run repeatedly: the testnet is reset from time to time, so every
 # step checks the current state first and only does what is missing.
 #
@@ -28,7 +28,7 @@ STELLAR_REGISTRY_CONTRACT=""
 # assets (from https://orchestrator-testnet.reflector.network/config, checked 1 Nov 2026).
 FX_ORACLE="${FX_ORACLE:-CCSSOHTBL3LEWUCBBEB5NJFC2OKFRC74OWEIJIZLRJBGAAU4VMU5NV4W}"
 PASSPHRASE="Test SDF Network ; September 2015"
-DEPLOYER="ancora-startup"
+DEPLOYER="akkeri"
 
 # BlendUSDC: Stellar Asset Contract of USDC:GATALT… issued by Blend's testnet faucet (7 decimals).
 BLEND_USDC="CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU"
@@ -54,7 +54,7 @@ KIT_WEBAUTHN_VERIFIER="CC7EKIHQP3TN4CARQDND6CEOY2UXLWWC2X5GHTD5NLAT7BG5GPZIOM3F"
 KIT_ED25519_VERIFIER="CAAVTMCBXEIBPR64EAASKFXERVPYFZA2JYP5A3BG6PESWEFUJX5IHKN4"
 KIT_THRESHOLD_POLICY="CB3FATQKCIRIQOCYRUPCQ2KREQ7T4RPKS7EAEOZWPEPUKWEDRVROBCEG"
 KIT_SPENDING_LIMIT_POLICY="CABXBYJNZ7IUW4G3D6BND5YCAQF3ASSDMDAOKQQ63UYFSO7WUU2TIP5G"
-# Fee sponsoring goes through ancora's own Vercel Function, paid from the deployer's XLM.
+# Fee sponsoring goes through akkeri's own Vercel Function, paid from the deployer's XLM.
 RELAYER_URL="/api/relay"
 # Keep at least this much XLM (in stroops) for sponsored fees. Testnet rent is escalated while its
 # Soroban state is above target (~20–50 XLM per passkey transaction; see docs/DECISIONS.md).
@@ -233,10 +233,10 @@ own_id() {
 	sed -n "s/^$1=//p" "$ENV_FILE" | head -1
 }
 
-# ancora's own contracts: the organization WASM (uploaded once per build; the operator deploys an
+# akkeri's own contracts: the organization WASM (uploaded once per build; the operator deploys an
 # instance per organization) and the registry (deployed once, id kept in app/.env.testnet).
-ensure_ancora_contracts() {
-	say "ancora contracts"
+ensure_akkeri_contracts() {
+	say "akkeri contracts"
 	local wasm_dir="$ROOT/contracts/target/wasm32v1-none/release"
 	REGISTRY_CONTRACT="$(own_id VITE_REGISTRY_CONTRACT)"
 	SEAL_VERIFIER="$(own_id VITE_SEAL_VERIFIER)"
@@ -373,7 +373,7 @@ VITE_THRESHOLD_POLICY=$KIT_THRESHOLD_POLICY
 VITE_SPENDING_LIMIT_POLICY=$KIT_SPENDING_LIMIT_POLICY
 VITE_RELAYER_URL=$RELAYER_URL
 
-# ancora contracts (built from contracts/)
+# akkeri contracts (built from contracts/)
 VITE_REGISTRY_CONTRACT=$REGISTRY_CONTRACT
 VITE_ORG_WASM_HASH=$ORG_WASM_HASH
 VITE_SEAL_VERIFIER=$SEAL_VERIFIER
@@ -525,16 +525,16 @@ ensure_xlm_float() {
 }
 
 main() {
-	say "ancora testnet setup$($CHECK_ONLY && printf ' (check only)')"
+	say "akkeri testnet setup$($CHECK_ONLY && printf ' (check only)')"
 	require_tools
 	ensure_deployer
 	[[ -n "${DEPLOYER_ADDRESS:-}" ]] && ensure_xlm_float
 	[[ -n "${DEPLOYER_ADDRESS:-}" ]] && ensure_usdc_float
 	[[ -n "${DEPLOYER_ADDRESS:-}" ]] && ensure_circle_assets
 	verify_external_contracts
-	[[ -n "${DEPLOYER_ADDRESS:-}" ]] && ensure_ancora_contracts
+	[[ -n "${DEPLOYER_ADDRESS:-}" ]] && ensure_akkeri_contracts
 	[[ -n "${DEPLOYER_ADDRESS:-}" ]] && resolve_stellar_registry
-	# ancora's own contracts are deployed here as they land (approval policy and requests: task 6,
+	# akkeri's own contracts are deployed here as they land (approval policy and requests: task 6,
 	# Reserve split: task 7, seal verifier: task 8, org registry: task 11). See docs/ROADMAP.md.
 	[[ -n "${DEPLOYER_ADDRESS:-}" ]] && write_env_file
 	sync_vercel

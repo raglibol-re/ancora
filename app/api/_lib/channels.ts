@@ -18,7 +18,7 @@ import type { ServerConfig } from "./serverConfig.js";
 // channels landed in the same ledger. See developers.stellar.org: channel accounts, fee-bump
 // transactions.
 
-/** Enough for the bursts ancora sees (a few people signing at once); each is one more account. */
+/** Enough for the bursts akkeri sees (a few people signing at once); each is one more account. */
 export const CHANNEL_COUNT = 8;
 /** The base reserve twice over: the account plus room for the fee-bumped transactions. */
 const CHANNEL_STARTING_BALANCE = "1.5";

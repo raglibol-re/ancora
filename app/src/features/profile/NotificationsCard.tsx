@@ -17,10 +17,10 @@ const STATE_TEXT: Record<PushState, string> = {
 	on: msg("On for this device."),
 	off: msg("Off for this device."),
 	blocked: msg(
-		"Blocked in this browser's site settings. Allow notifications for ancora there first.",
+		"Blocked in this browser's site settings. Allow notifications for akkeri there first.",
 	),
 	unsupported: msg(
-		"This browser can't receive notifications. On an iPhone, add ancora to the home screen and open it from there.",
+		"This browser can't receive notifications. On an iPhone, add akkeri to the home screen and open it from there.",
 	),
 };
 
@@ -51,7 +51,7 @@ export function NotificationsCard() {
 		<Card title={t("Notifications")}>
 			<p className={styles.muted}>
 				{t(
-					"ancora tells this device when a payment or change waits for your approval, when your request went through or was declined, and when a guardian starts recovering your pass.",
+					"akkeri tells this device when a payment or change waits for your approval, when your request went through or was declined, and when a guardian starts recovering your pass.",
 				)}
 			</p>
 			{state && <p className={styles.state}>{t(STATE_TEXT[state])}</p>}

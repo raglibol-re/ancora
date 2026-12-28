@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks the live ancora deployment the way a visitor depends on it and exits 1 when something
+// Checks the live akkeri deployment the way a visitor depends on it and exits 1 when something
 // is off, so the hourly GitHub Action fails and GitHub emails the team. No dependencies.
 //
 //   node scripts/check-live.mjs                      production
@@ -80,4 +80,4 @@ outcomes.forEach((outcome, index) => {
 for (const warning of warnings) console.log(`::warning::${warning}`);
 for (const problem of problems) console.log(`::error::${problem}`);
 if (problems.length > 0) process.exit(1);
-console.log(`ancora at ${BASE_URL} is healthy.`);
+console.log(`akkeri at ${BASE_URL} is healthy.`);

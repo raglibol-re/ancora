@@ -6,7 +6,7 @@ import { type RuleError, ruleError } from "../../domain/rules/model.ts";
 const OFF_CHAIN_ROUTES = new Set(["/api/discussions", "/api/registry-name"]);
 
 /**
- * Calls one of ancora's own routes. Most of them submit a transaction for the organization
+ * Calls one of akkeri's own routes. Most of them submit a transaction for the organization
  * (creation, due requests, standing orders, test money, recovery), so the working bar shows
  * "Sending to Stellar"; the off-chain stores (discussions, registry names) only say "Saving".
  */
@@ -31,7 +31,7 @@ export async function postToServer<T = unknown>(
 		return err(
 			ruleError(
 				"not-allowed",
-				payload?.error ?? "ancora's server is unreachable right now. Try again shortly.",
+				payload?.error ?? "akkeri's server is unreachable right now. Try again shortly.",
 			),
 		);
 	}

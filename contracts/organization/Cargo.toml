@@ -1,6 +1,6 @@
 [package]
 name = "ancora-organization"
-description = "ancora organization: an on-chain account with positions (OpenZeppelin AccessControl) and approval rules enforced by the contract"
+description = "akkeri organization: an on-chain account with positions (OpenZeppelin AccessControl) and approval rules enforced by the contract"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true

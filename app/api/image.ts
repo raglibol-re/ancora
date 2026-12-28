@@ -58,7 +58,7 @@ const upload = apiHandler("POST", async (request) => {
 		// The database refused or didn't answer: say so instead of a generic server error.
 		console.error(`[image] ${error instanceof Error ? error.message : String(error)}`);
 		throw new RequestError(
-			"Pictures can't be stored right now: ancora's picture storage is unavailable. Nothing was changed; try again later.",
+			"Pictures can't be stored right now: akkeri's picture storage is unavailable. Nothing was changed; try again later.",
 			503,
 		);
 	}

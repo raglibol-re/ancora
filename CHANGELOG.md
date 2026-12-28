@@ -1,11 +1,12 @@
 # Changelog
 
-Notable changes to ancora, newest first. The project is in public preview on the Stellar testnet and has no versioned app releases yet; contract releases are named where they matter.
+Notable changes to akkeri, newest first. Until 28 December 2026 this version shared its history with ancora, the original on `main`; earlier entries use that name. The project is in public preview on the Stellar testnet and has no versioned app releases yet; contract releases are named where they matter.
 
 ## 2026-12-28
 
 ### Changed
 
+- This version is now called akkeri: every visible text in English and German, the installed app, passkey prompts, notifications, backup codes (`akkeri-keys-1.`) and the release names on the Stellar Registry (`akkeri-*`). A plain wordmark and placeholder icons replace the ancora logo. What keeps the old name, and why: `docs/STARTUP_BRANCH.md`.
 - In a new club every payment needs an approval from the first cent; small spending goes through personal limits, which are now a real ceiling. The Rules page can allow small payments without approval, or stop allowing them, in every organization. Existing organizations keep their rules. Needs the next contract version.
 
 ### Added

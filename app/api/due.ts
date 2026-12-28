@@ -51,7 +51,7 @@ const runOne = apiHandler("POST", async (request) => {
 		throw new RequestError("Send the organization's address (C…).");
 	}
 	if (!(await isOrganization(settings, organization))) {
-		throw new RequestError("That contract is not an ancora organization.", 403);
+		throw new RequestError("That contract is not an akkeri organization.", 403);
 	}
 	if (requestId === undefined && orderId === undefined) {
 		await rememberOrganization(organization);

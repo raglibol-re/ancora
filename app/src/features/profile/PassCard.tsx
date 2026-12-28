@@ -18,7 +18,7 @@ type PassCardProps = {
 const grouped = (id: string) => id.match(/.{1,4}/g)?.join(" ") ?? id;
 
 /**
- * The person's pass: picture, name and ancora ID with a QR code. Organizations invite people by
+ * The person's pass: picture, name and akkeri ID with a QR code. Organizations invite people by
  * this ID, so it is made to be shown, scanned and copied.
  */
 export function PassCard({ person, onchain, positions }: PassCardProps) {
@@ -51,18 +51,18 @@ export function PassCard({ person, onchain, positions }: PassCardProps) {
 	const copy = async () => {
 		try {
 			await navigator.clipboard.writeText(person.id);
-			notify({ tone: "success", text: t("Your ancora ID is copied. Share it to get invited.") });
+			notify({ tone: "success", text: t("Your akkeri ID is copied. Share it to get invited.") });
 		} catch {
 			notify({ tone: "error", text: t("Couldn't copy. Select the ID and copy it by hand.") });
 		}
 	};
 
 	return (
-		<section className={styles.pass} aria-label={t("Your ancora pass")}>
+		<section className={styles.pass} aria-label={t("Your akkeri pass")}>
 			<div className={styles.identity}>
 				<Avatar name={person.name} imageUrl={person.avatarUrl} size="xl" shape="circle" />
 				<div className={styles.who}>
-					<span className={styles.eyebrow}>{t("ancora pass")}</span>
+					<span className={styles.eyebrow}>{t("akkeri pass")}</span>
 					<h2 className={styles.name}>{person.name}</h2>
 					<span className={styles.kind}>
 						{onchain ? t("Account on Stellar, secured by your passkey") : t("Sample person")}
@@ -71,7 +71,7 @@ export function PassCard({ person, onchain, positions }: PassCardProps) {
 			</div>
 
 			<div className={styles.idBlock}>
-				<span className={styles.eyebrow}>{t("ancora ID")}</span>
+				<span className={styles.eyebrow}>{t("akkeri ID")}</span>
 				<code className={styles.id}>{grouped(person.id)}</code>
 				<div className={styles.actions}>
 					<button type="button" className={buttonClass("secondary")} onClick={copy}>
@@ -88,7 +88,7 @@ export function PassCard({ person, onchain, positions }: PassCardProps) {
 							src={qr}
 							width={176}
 							height={176}
-							alt={t("QR code of the ancora ID {id}", { id: person.id })}
+							alt={t("QR code of the akkeri ID {id}", { id: person.id })}
 						/>
 					) : (
 						<span className={styles.qrPlaceholder} />

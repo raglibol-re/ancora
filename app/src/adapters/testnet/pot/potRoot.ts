@@ -28,7 +28,7 @@ export async function readPotRoot(
 			? { root: new Uint8Array(root), auditorId: Number(parsed.aud) }
 			: null;
 	} catch {
-		// Not ancora's pot label: treated as no pot key.
+		// Not akkeri's pot label: treated as no pot key.
 		return null;
 	}
 }

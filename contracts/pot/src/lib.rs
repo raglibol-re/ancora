@@ -1,4 +1,4 @@
-//! ancora confidential pot (preview).
+//! akkeri confidential pot (preview).
 //!
 //! OpenZeppelin's confidential token (stellar-confidential 0.8.0) over one SEP-41 asset, with
 //! no hooks and no admin: nobody can freeze an account, claw money back, or change the verifier

@@ -7,7 +7,7 @@ import { toCents, u64 } from "./scv.ts";
 import { testnetConfig } from "./testnetConfig.ts";
 import { connectWallet, payLinkFromWallet, walletBalance } from "./walletFunding.ts";
 
-// What the public pay page needs, without an ancora pass: read one payment link of one
+// What the public pay page needs, without an akkeri pass: read one payment link of one
 // organization from its contract, connect the payer's own wallet, and pay.
 
 export type PublicLink = {
@@ -33,7 +33,7 @@ export async function readPublicLink(
 	linkId: string,
 ): Promise<Result<PublicLink, RuleError>> {
 	const config = testnetConfig;
-	if (!config) return failed("ancora isn't connected to Stellar here.");
+	if (!config) return failed("akkeri isn't connected to Stellar here.");
 	if (!StrKey.isValidContract(organization) || !/^\d+$/.test(linkId)) {
 		return failed("This payment link is incomplete. Ask the organization to send it again.");
 	}
@@ -78,7 +78,7 @@ export async function payLink(
 	linkId: string,
 	wallet: string,
 ): Promise<Result<string, RuleError>> {
-	if (!testnetConfig) return failed("ancora isn't connected to Stellar here.");
+	if (!testnetConfig) return failed("akkeri isn't connected to Stellar here.");
 	const paid = await payLinkFromWallet(
 		testnetConfig,
 		link.organization,

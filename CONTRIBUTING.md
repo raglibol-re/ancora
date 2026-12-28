@@ -1,4 +1,4 @@
-# Contributing to ancora
+# Contributing to akkeri
 
 How the code is organized and the rules every change follows. Operations, accounts and open work are in [docs/HANDOFF.md](docs/HANDOFF.md).
 
@@ -53,9 +53,9 @@ No barrel files and no catch-all `utils` module: name a module after what it doe
 
 ## Product rules
 
-- The name is **ancora**: lowercase, everywhere, also at the start of a sentence.
+- The name is **akkeri**: lowercase, everywhere, also at the start of a sentence.
 - Testnet only, and non-custodial: neither the platform nor the operator ever controls an organization's funds.
-- Legal wording: ancora is not a bank; no "interest" or "savings account"; balances are not deposit-insured. Say "account", "Reserve", "earnings, variable".
+- Legal wording: akkeri is not a bank; no "interest" or "savings account"; balances are not deposit-insured. Say "account", "Reserve", "earnings, variable".
 - Anything simulated is labelled *Simulated* in the UI and in the README.
 - Copy is plain language without crypto jargon (expert mode shows on-chain references), in English and German. Wrap UI text in `t()` from `ui/i18n.ts` with the English text as the key, and add the German (formal "Sie") to `ui/messages/de.ts`; `ui/i18n.test.ts` fails on a missing translation.
 - Accessible: keyboard focus, contrast, `prefers-reduced-motion`.

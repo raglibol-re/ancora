@@ -122,7 +122,7 @@ export function NewDealForm({
 					<Field
 						label={t("Other organization")}
 						htmlFor="deal-party"
-						hint={t("Their account address, from their Settings. ancora names come later.")}
+						hint={t("Their account address, from their Settings. akkeri names come later.")}
 					>
 						<input
 							id="deal-party"

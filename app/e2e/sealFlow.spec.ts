@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import {
 	createPass,
 	foundOrganization,
-	readAncoraId,
+	readAkkeriId,
 	requestPayment,
 	stamp,
 	takeTestMoney,
@@ -29,7 +29,7 @@ test("a payment above the seal threshold goes out on a quantum-safe seal", async
 
 	const approverId = await test.step("the board member creates a pass", async () => {
 		await createPass(approver, approverName);
-		return readAncoraId(approver);
+		return readAkkeriId(approver);
 	});
 
 	await test.step("the founder sets up: small tiers, quantum-safe seals, a board member", async () => {

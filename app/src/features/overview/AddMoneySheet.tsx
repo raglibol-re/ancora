@@ -25,7 +25,7 @@ type AddMoneySheetProps = {
 
 /**
  * Ways to get `asset` onto the organization's account on testnet: from the person's own Stellar
- * wallet (ancora builds the transfer, the wallet signs), test money from the operator, or by
+ * wallet (akkeri builds the transfer, the wallet signs), test money from the operator, or by
  * sending to the organization's address from a wallet that can pay contract addresses.
  */
 export function AddMoneySheet({ account, asset, open, onClose }: AddMoneySheetProps) {
@@ -129,7 +129,7 @@ export function AddMoneySheet({ account, asset, open, onClose }: AddMoneySheetPr
 						<h3>{t("From your wallet")}</h3>
 						<p className={styles.muted}>
 							{t(
-								"Freighter, Hana, xBull or Albedo on testnet. ancora prepares the transfer to the organization's contract; your wallet only signs it.",
+								"Freighter, Hana, xBull or Albedo on testnet. akkeri prepares the transfer to the organization's contract; your wallet only signs it.",
 							)}
 						</p>
 						{wallet ? (
@@ -209,7 +209,7 @@ export function AddMoneySheet({ account, asset, open, onClose }: AddMoneySheetPr
 				<section className={styles.section}>
 					<h3>{t("Test money")}</h3>
 					<p className={styles.muted}>
-						{t("ancora's demo operator sends test {asset} from its float. Not real money.", {
+						{t("akkeri's demo operator sends test {asset} from its float. Not real money.", {
 							asset: asset.symbol,
 						})}
 					</p>

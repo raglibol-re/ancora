@@ -1,7 +1,7 @@
 import { Address, hash, Keypair, xdr } from "@stellar/stellar-sdk";
 import { RequestError } from "./http.js";
 
-// Fail-closed checks before ancora pays a fee, modelled on stellar/smart-account-kit's reference
+// Fail-closed checks before akkeri pays a fee, modelled on stellar/smart-account-kit's reference
 // relayer-proxy. They limit what the relayer pays for; they do not prove wallet ownership (the
 // kit verifies that client-side, and the smart account itself enforces its signers on-chain).
 
@@ -86,7 +86,7 @@ function validateDeployment(
 		executable.switch().name !== "contractExecutableWasm" ||
 		toHex(executable.wasmHash()) !== context.accountWasmHash
 	) {
-		throw refuse("Only ancora smart accounts can be deployed.");
+		throw refuse("Only akkeri smart accounts can be deployed.");
 	}
 	const preimage = deploy.contractIdPreimage();
 	if (preimage.switch().name !== "contractIdPreimageFromAddress") {
@@ -145,7 +145,7 @@ async function validateTransfer(
 		throw refuse("The transfer has an unexpected shape.");
 	}
 	const sender = Address.fromScAddress(from.address()).toString();
-	if (!(await context.isSmartAccount(sender))) throw refuse("Only ancora accounts can send.");
+	if (!(await context.isSmartAccount(sender))) throw refuse("Only akkeri accounts can send.");
 	for (const entry of auth) {
 		const root = entry.rootInvocation();
 		if (
@@ -168,12 +168,12 @@ async function validateWalletCall(
 	if (!WALLET_FUNCTIONS.has(invoke.functionName().toString())) {
 		throw refuse("This account function is not relayed.");
 	}
-	if (!(await context.isSmartAccount(wallet))) throw refuse("Only ancora accounts are relayed.");
+	if (!(await context.isSmartAccount(wallet))) throw refuse("Only akkeri accounts are relayed.");
 	if (invoke.functionName().toString() === "execute") {
 		const [target] = invoke.args();
 		if (target?.switch().name !== "scvAddress") throw refuse("The call has an unexpected shape.");
 		if (!(await context.isTrustedTarget(Address.fromScAddress(target.address()).toString()))) {
-			throw refuse("Only calls to ancora organizations are sponsored.");
+			throw refuse("Only calls to akkeri organizations are sponsored.");
 		}
 	}
 	for (const entry of auth) {

@@ -28,7 +28,7 @@ test("a new organization goes from passkey to first payment", async ({ page }) =
 	await test.step("sign out and back in with the same passkey", async () => {
 		await page.goto("/app/me");
 		await page.getByRole("button", { name: "Sign out" }).click();
-		await expect(page.getByRole("heading", { name: "Welcome to ancora" })).toBeVisible();
+		await expect(page.getByRole("heading", { name: "Welcome to akkeri" })).toBeVisible();
 		await page.getByRole("button", { name: "Sign in with my passkey" }).click();
 		// The same pass, with its name read back from the registry.
 		await expect(page.getByText(name).first()).toBeVisible();
@@ -91,10 +91,10 @@ ${RECIPIENT};1;Fees
 		await page.locator("#link-note").fill("E2E membership");
 		await page.getByRole("button", { name: "Create link" }).click();
 		await expect(page.getByText("Paid 0 of 1")).toBeVisible();
-		// The public page needs no ancora pass: it reads the link straight from the contract.
+		// The public page needs no akkeri pass: it reads the link straight from the contract.
 		const organization = await readOrganizationId(page);
-		// A new organization runs the latest ancora-startup-organization release on the Stellar Registry.
-		await expect(page.getByText(/ancora release [\d.]+, the latest/)).toBeVisible();
+		// A new organization runs the latest akkeri-organization release on the Stellar Registry.
+		await expect(page.getByText(/akkeri release [\d.]+, the latest/)).toBeVisible();
 		// In the report, so a run can be followed on stellar.expert or its link paid from a wallet.
 		test.info().annotations.push({
 			type: "organization",

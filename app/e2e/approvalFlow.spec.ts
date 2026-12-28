@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import {
 	createPass,
 	foundOrganization,
-	readAncoraId,
+	readAkkeriId,
 	requestPayment,
 	stamp,
 	takeTestMoney,
@@ -31,7 +31,7 @@ test("a payment waits for a second person and goes out on their approval", async
 
 	const approverId = await test.step("the board member creates a pass", async () => {
 		await createPass(approver, approverName);
-		return readAncoraId(approver);
+		return readAkkeriId(approver);
 	});
 
 	await test.step("the founder creates a pass and an organization", async () => {

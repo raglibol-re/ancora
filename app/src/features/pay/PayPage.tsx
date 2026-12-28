@@ -302,7 +302,7 @@ function PayForm({ account }: { account: OrgAccount }) {
 							))}
 							{otherOrgs.map((other) => (
 								<option key={other.org.id} value={`${ORG_PREFIX}${other.org.id}`}>
-									{t("{name} (organization on ancora)", { name: other.org.name })}
+									{t("{name} (organization on akkeri)", { name: other.org.name })}
 								</option>
 							))}
 							<option value={NEW_RECIPIENT}>{t("New recipient…")}</option>
@@ -425,7 +425,7 @@ function PayForm({ account }: { account: OrgAccount }) {
 							htmlFor="repeat"
 							hint={t(
 								dataSource.feeAccount
-									? "A standing order goes out when a member opens ancora on or after its day; every run follows the rules like a one-off payment. Turn on notifications to be reminded."
+									? "A standing order goes out when a member opens akkeri on or after its day; every run follows the rules like a one-off payment. Turn on notifications to be reminded."
 									: "A standing order pays again on schedule; every run follows the rules like a one-off payment.",
 							)}
 						>

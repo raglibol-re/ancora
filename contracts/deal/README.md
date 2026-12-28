@@ -1,6 +1,6 @@
-# ancora Deals (`contracts/deal`)
+# akkeri Deals (`contracts/deal`)
 
-Milestone escrow between two parties, usually two ancora organizations. One instance holds every
+Milestone escrow between two parties, usually two akkeri organizations. One instance holds every
 deal; each deal lives under its own storage key.
 
 ## Lifecycle
@@ -39,7 +39,7 @@ names `deal_created`, `accepted`, `funded`, `release_requested`, `released`, `ob
 - **Between the parties (level 1):** each step calls `require_auth` on the party whose consent it
   needs. Cancelling a funded deal stores each party's request in the deal, so internal approvals
   may take days.
-- **Inside each organization (level 2):** an ancora organization has no signer of its own. Its
+- **Inside each organization (level 2):** an akkeri organization has no signer of its own. Its
   `require_auth` is met only when the organization contract itself makes the call, which it does
   once its own rules approved a `DealCall` request (`contracts/organization/src/deals.rs`):
   depositing is weighed like a payment of the total and holds that money back while it waits,
@@ -51,9 +51,9 @@ Any other Stellar account can be a party too; then its own signature is the cons
 
 ## Security assumptions
 
-- **No admin, no upgrade, no freeze.** Nothing in the contract lets ancora (or anyone but the
+- **No admin, no upgrade, no freeze.** Nothing in the contract lets akkeri (or anyone but the
   parties and the arbiter) move funds. A new version is a new deployment, published on the
-  Stellar Registry as `ancora-deal`; running deals stay where they are. Upgrades approved by both
+  Stellar Registry as `akkeri-deal`; running deals stay where they are. Upgrades approved by both
   parties of every deal would be possible but are left out on purpose: with many deals per
   instance, no single pair of parties could approve one.
 - **No double payouts:** a milestone is marked paid before the transfer; `paid_out` never passes
@@ -72,8 +72,8 @@ payout belongs to the licensed partner after the stablecoins reach B.
 
 ## Open points
 
-- Counterparties by ancora name (Stellar Registry) instead of address.
-- A deal with a non-ancora party has no internal rules on that side.
+- Counterparties by akkeri name (Stellar Registry) instead of address.
+- A deal with a non-akkeri party has no internal rules on that side.
 - The documents stay off-chain; only their hash is recorded (see docs/ROADMAP.md for encrypted
   storage).
 - No fee for the arbiter yet.

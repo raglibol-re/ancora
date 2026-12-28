@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { createPass, foundOrganization, readAncoraId, stamp } from "./steps.ts";
+import { createPass, foundOrganization, readAkkeriId, stamp } from "./steps.ts";
 import { addVirtualPasskey } from "./virtualPasskey.ts";
 
 // Lifeline on the real Stellar testnet: the owner of a pass names a guardian, "loses" the pass,
@@ -27,13 +27,13 @@ test("a guardian helps move a lost pass's positions to a new pass", async ({ bro
 
 	const guardianId = await test.step("the guardian creates a pass", async () => {
 		await createPass(guardian, guardianName);
-		return readAncoraId(guardian);
+		return readAkkeriId(guardian);
 	});
 
 	const ownerId = await test.step("the owner creates a pass and an organization", async () => {
 		await createPass(owner, ownerName);
 		await foundOrganization(owner, organization);
-		return readAncoraId(owner);
+		return readAkkeriId(owner);
 	});
 
 	await test.step("the owner names the guardian in a recovery plan", async () => {
@@ -52,7 +52,7 @@ test("a guardian helps move a lost pass's positions to a new pass", async ({ bro
 	const successorId =
 		await test.step("the owner creates a new pass after losing the old one", async () => {
 			await createPass(successor, successorName);
-			return readAncoraId(successor);
+			return readAkkeriId(successor);
 		});
 
 	await test.step("the guardian starts the recovery with the new pass's ID", async () => {

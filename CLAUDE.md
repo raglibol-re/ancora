@@ -1,8 +1,8 @@
-# CLAUDE.md: working rules for ancora
+# CLAUDE.md: working rules for akkeri
 
 ## Product
-- Name: always **ancora**: lowercase, plain "a", no accent, also at sentence start, in UI, README, manifest. Never "Ancora", "ANCORA", "Âncora".
-- ancora is a programmable stablecoin business account for organizations (clubs, companies, NGOs, teams) on Stellar. Neobank UX, Stellar in the background. Orgs set rules; the account enforces them.
+- Name: this branch (`startup`) is **akkeri**: always lowercase, also at sentence start, in UI, README, manifest. The original on `main` is **ancora** and stays unchanged. Internal identifiers that keep "ancora" are listed in `docs/STARTUP_BRANCH.md`; don't rename them in passing.
+- akkeri is a programmable stablecoin business account for organizations (clubs, companies, NGOs, teams) on Stellar. Neobank UX, Stellar in the background. Orgs set rules; the account enforces them.
 - HackMeridian 2026, Genesis path, both tracks. **Hard deadline: Mon 26 Oct 2026, 12:00 Lisbon (UTC+0).** Then SCF #46 (8 Nov 2026), so code and docs must be build-on-able.
 - Testnet only. Non-custodial: neither the platform nor the demo admin ever controls org funds. Fiat/KYB is the licensed partner's job.
 - Legal wording: not a bank; no "interest" / "savings account"; balances not deposit-insured. Use "account", "Reserve", "earnings, variable".
@@ -15,11 +15,11 @@
 - `scripts/`: testnet setup and ops. `docs/`: ROADMAP, ARCHITECTURE, DECISIONS. `design/`: Claude Design package (when it arrives).
 - `app/src` layering (strict):
   - `domain/`: pure logic (rules engine, money, request lifecycle). No React, network, or Stellar SDK. Fully unit-tested.
-  - `adapters/`: the only code touching the outside world (RPC, smart-account-kit, DeFindex, ramps, ancora's own API), each behind an interface defined next to the domain. Sample-data and testnet implementations are interchangeable; the sample adapter stays as demo fallback.
+  - `adapters/`: the only code touching the outside world (RPC, smart-account-kit, DeFindex, ramps, akkeri's own API), each behind an interface defined next to the domain. Sample-data and testnet implementations are interchangeable; the sample adapter stays as demo fallback.
   - `features/<name>/`: UI per feature with its components, hooks, styles.
   - `ui/`: shared presentational components only.
   - `styles/tokens.css`: the **only** place for colors, fonts, radii, spacing, shadows (light + dark via `light-dark()`). Components use tokens only.
-  - Brand assets only in `app/public/brand/`: final exports from `design/brand/` (see its README). Use them as they are; below 40 px use the small cut (`favicon.svg`), never scale the master. Colour pairs only: brass shield + starlight star on dark, night shield + brass star on light.
+  - Brand assets only in `app/public/brand/`: a plain wordmark and placeholder icons until akkeri has a logo. Don't use the ancora mark from `design/brand/`.
   - `design/` holds the Claude Design package (source of record, not shipped). Brass text uses `--color-accent-text`; `--color-accent` is for lines and marks.
 - No barrel files, no `utils` dumping ground; name modules by what they do.
 

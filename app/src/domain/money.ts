@@ -4,7 +4,7 @@
  */
 export type Cents = number;
 
-/** The fiat currencies the stablecoins ancora holds stand for. */
+/** The fiat currencies the stablecoins akkeri holds stand for. */
 export type Currency = "EUR" | "USD";
 
 export const CURRENCIES: readonly Currency[] = ["EUR", "USD"];

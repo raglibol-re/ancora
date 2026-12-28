@@ -14,7 +14,7 @@ import {
 import { buildRegister, buildTransfer, buildWithdraw } from "./potWitness.ts";
 
 // The circuits the app ships, against the keys the verifier holds on-chain, and proofs built
-// from ancora's own witnesses checked the way the chain checks them.
+// from akkeri's own witnesses checked the way the chain checks them.
 
 const fromDisk: ArtifactSource = async (name) =>
 	JSON.parse(readFileSync(`public/circuits/${name}.json`, "utf8")) as Artifact;

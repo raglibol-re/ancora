@@ -10,7 +10,7 @@ import { useWorkspace } from "../workspace/WorkspaceContext.ts";
 import styles from "./SettingsPage.module.css";
 
 /**
- * The code the organization's contract runs, next to the latest ancora release on the Stellar
+ * The code the organization's contract runs, next to the latest akkeri release on the Stellar
  * Registry. Moving to a new release is a change like any other: the members approve it under
  * the organization's rules, and the contract only accepts the release the registry names.
  */
@@ -59,7 +59,7 @@ export function OrgCodeCard({ account }: { account: OrgAccount }) {
 		<Card title={t("Organization code")}>
 			<p className={styles.muted}>
 				{t(
-					"ancora publishes every version of the organization's code on the Stellar Registry, where anyone can compare it with what this contract runs. Nobody can change the code for you: a move to a new release is a change the members approve under your rules.",
+					"akkeri publishes every version of the organization's code on the Stellar Registry, where anyone can compare it with what this contract runs. Nobody can change the code for you: a move to a new release is a change the members approve under your rules.",
 				)}
 			</p>
 			{error && <p className={styles.warn}>{t(error)}</p>}
@@ -69,7 +69,7 @@ export function OrgCodeCard({ account }: { account: OrgAccount }) {
 						<dt>{t("Runs")}</dt>
 						<dd>
 							{upToDate
-								? t("ancora release {version}, the latest", { version: release.version })
+								? t("akkeri release {version}, the latest", { version: release.version })
 								: t("Code")}
 							<code className={styles.code}>{status.running}</code>
 						</dd>
@@ -79,7 +79,7 @@ export function OrgCodeCard({ account }: { account: OrgAccount }) {
 						<dd>
 							{release ? (
 								<>
-									{t("ancora-startup-organization")} {release.version}
+									{t("akkeri-organization")} {release.version}
 									<code className={styles.code}>{release.wasmHash}</code>
 								</>
 							) : (
