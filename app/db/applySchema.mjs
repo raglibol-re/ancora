@@ -26,10 +26,6 @@ const ORIGINAL_NEON_PROJECT = "twilight-breeze-67785613";
 
 const sql = neon(url);
 const [database] = await sql.query("select current_setting('neon.project_id', true) as project");
-const seen = await sql.query(
-	"select current_setting('neon.branch_id', true) as branch, (select string_agg(tablename, ',' order by tablename) from pg_tables where schemaname = 'public') as tables",
-);
-process.stdout.write(`${JSON.stringify(seen)}\n`);
 if (!database?.project) {
 	process.stderr.write("The database doesn't name its Neon project, so it can't be told apart.\n");
 	process.exit(1);
