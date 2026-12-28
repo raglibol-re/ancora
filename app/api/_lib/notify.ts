@@ -52,7 +52,7 @@ const variant = (value: unknown): string =>
 	Array.isArray(value) ? String(value[0]) : String(value);
 const short = (address: string) => `${address.slice(0, 4)}…${address.slice(-4)}`;
 
-function amountText(config: ServerConfig, token: string, stroops: unknown): string {
+export function amountText(config: ServerConfig, token: string, stroops: unknown): string {
 	const symbol = config.orgAssets.get(token)?.symbol ?? "";
 	const units = Number(BigInt(stroops as bigint)) / 10_000_000;
 	return `${units.toLocaleString("en-GB", { maximumFractionDigits: 2 })} ${symbol}`.trim();

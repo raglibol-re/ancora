@@ -426,6 +426,12 @@ export interface DataSource {
 	readonly releases: ReleaseSupport | null;
 	/** Deals with other parties; null where there is no deal contract (sample data). */
 	readonly deals: DealSupport | null;
+	/**
+	 * Address of the account this device pays network fees with, where it sends its transactions
+	 * itself; what is due then goes out only while a member has the app open. Null where a server
+	 * sends (or nothing is sent, on sample data).
+	 */
+	readonly feeAccount: (() => Promise<string>) | null;
 	/** The SEP-40 oracle organizations may adopt for exchange rates; null where there is none. */
 	readonly fxOracle: string | null;
 	/** Succession claims and seal keys; null for sample data. */

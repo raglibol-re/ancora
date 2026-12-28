@@ -1,6 +1,7 @@
 import { startAuthentication, startRegistration } from "@simplewebauthn/browser";
 import { IndexedDBStorage, SmartAccountErrorCode, SmartAccountKit } from "smart-account-kit";
 import { withRpcGuards } from "../../../shared/rpcServer.ts";
+import { deviceSubmission, sendFromDevice } from "./deviceSubmission.ts";
 import { askAgainForFreshTransactions } from "./freshTransactions.ts";
 import type { TestnetConfig } from "./testnetConfig.ts";
 
@@ -14,7 +15,8 @@ const ASK_PRF = { prf: {} };
  * relying party), so a passkey created on the production domain only works there.
  */
 export function passkeyKit(config: TestnetConfig): SmartAccountKit {
-	kit ??= new SmartAccountKit({
+	if (kit) return kit;
+	kit = new SmartAccountKit({
 		rpcUrl: config.rpcUrl,
 		networkPassphrase: config.networkPassphrase,
 		accountWasmHash: config.accountWasmHash,
@@ -38,6 +40,8 @@ export function passkeyKit(config: TestnetConfig): SmartAccountKit {
 		},
 	});
 	askAgainForFreshTransactions(withRpcGuards(kit.rpc));
+	const device = deviceSubmission(config);
+	if (device) sendFromDevice(kit, device);
 	return kit;
 }
 

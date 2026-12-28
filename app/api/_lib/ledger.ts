@@ -60,6 +60,15 @@ export function invokeAsServer(
 	);
 }
 
+/** The same for a classic operation (creating or funding an account), which needs no simulation. */
+export function sendClassicAsServer(
+	config: ServerConfig,
+	signer: Keypair,
+	operation: xdr.Operation,
+): Promise<string> {
+	return sendOnChannel(config, signer, operation, async (tx) => tx);
+}
+
 async function sendOnChannel(
 	config: ServerConfig,
 	signer: Keypair,

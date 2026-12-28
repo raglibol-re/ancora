@@ -25,6 +25,7 @@ flowchart LR
 - **Operator key** (`DEPLOYER_SECRET`). Sponsors fees, deploys organization contracts and sends work that is already decided (due requests, standing orders, deal payouts). It is never a member, admin or signer of any organization or person.
 - **Source of truth.** The Stellar testnet holds identities, organizations, rules, requests and balances.
 - **Off-chain records.** The few records that can't or shouldn't live on-chain are in one Neon Postgres database, reached only through `app/api/_lib/database.ts`. See [Off-chain data](#off-chain-data).
+- **Who sends transactions.** The server by default; each device itself with `VITE_SUBMIT_FROM=device`. See [Sending from the device](#sending-from-the-device).
 - **Scheduled work.** A daily Vercel cron calls `/api/due`. See [Scheduled jobs](#scheduled-jobs).
 
 ## App layering
@@ -235,6 +236,8 @@ Related actions share one function, split by HTTP method. The Pro plan sets no l
 | Function | Purpose | Auth |
 |----------|---------|------|
 | `relay` | Sponsors fees for smart-account calls | [Validation](#relayer-validation) |
+| `fee-key` | Gives a device's fee key XLM for network fees | Only with `VITE_SUBMIT_FROM=device`; [daily limits](#sending-from-the-device) |
+| `submitted` | Sends the notifications for a transaction a device sent itself | Only with `VITE_SUBMIT_FROM=device`; the transaction is read from the ledger |
 | `create-organization` | Deploys and registers an organization with the founder as only member | Assets only from `ORG_ASSETS` |
 | `due` | Runs what is due; executes one request or standing order; indexes an organization | See [Scheduled jobs](#scheduled-jobs) |
 | `finish-recovery` | Submits `finish_claim` for a person | None needed: the recovery contract checks guardians and time |
@@ -269,6 +272,24 @@ Every call the operator makes goes through `invokeAsServer` (`api/_lib/ledger.ts
 - The transaction comes from one of eight channel accounts derived from the operator's secret (`api/_lib/channels.ts`, created on first use); the operator pays through a fee bump.
 - A sequence clash on a channel is retried on another. A dropped transaction is resent only after its 20-second validity window.
 
+### Sending from the device
+
+One setting, `VITE_SUBMIT_FROM`, decides who sends members' transactions. The client reads it at build time and the functions at run time, so changing it takes a redeploy.
+
+- **`server`** (default): the kit posts to `/api/relay`, as described above.
+- **`device`**: the device signs and sends to the Stellar RPC itself. `/api/relay` and `/api/finish-recovery` refuse with 409, and `/api/due` sends nothing.
+
+In device mode:
+
+- Each device has a **fee key**, an ordinary Stellar account kept in its IndexedDB (`adapters/testnet/feeKey.ts`). It pays the fee and carries the sequence number. It holds no role anywhere: the passkey still authorizes every action, and the fee key alone can't move an organization's money.
+- `adapters/testnet/deviceSubmission.ts` takes the place of the kit's relayer client and sends one transaction after the other. It shares the send-and-wait loop with the server (`shared/sendTransaction.ts`).
+- `/api/fee-key` creates or refills the account from the operator's XLM: up to 150 XLM, when it holds less than 100. The amounts are sized for the testnet's rent. Limits: five grants per key and day, 6,000 XLM per day for everyone (`api/_lib/feeKeyGrants.ts`).
+- After sending, the device reports the hash to `/api/submitted`. The server reads that transaction from the ledger, checks it with the relayer's rules and sends each notification once.
+- What needs no passkey (due standing orders, requests past their objection window, completing a Lifeline recovery) is sent by the device of the person who opens ancora. The daily job only reminds people.
+- The server still creates organizations and hands out test money, both from the operator's own account.
+
+Before switching a deployment to `device`: apply the schema (`pnpm db:schema`), set the variable, redeploy.
+
 ### Notifications
 
 - After a successful relay, `notify.ts` reads what the person's `execute(target, fn, args)` did: a new request notifies the other members; approve, seal or decline notifies the requester with the outcome; a Lifeline `start_claim` notifies the person.
@@ -286,6 +307,8 @@ smart-account-kit connects a passkey to its account only after verifying the acc
 
 `api/due.ts` handles all work that is already decided and only needs someone to submit it. The contracts allow anyone to do this; the operator only pays the fee.
 
+With `VITE_SUBMIT_FROM=device` the daily run submits nothing. It reminds the people concerned of what falls due before the next run (`api/_lib/dueReminders.ts`), and the first member to open ancora sends it. The two POST calls that submit something are refused.
+
 - **GET** (daily Vercel cron at 07:00 UTC with the `CRON_SECRET` bearer, or the demo admin with the passphrase): for every organization in the scheduler's list (`api/_lib/organizationIndex.ts`), runs due standing orders (`run_standing_order`), executes requests past their objection window (`execute`) and triggers due deal payouts. Returns a report the admin panel shows (`api/_lib/dueOrders.ts`, `dueDeals.ts`).
 - **POST `{ organization, requestId }`**: executes one ready request ("Send now").
 - **POST `{ organization, orderId }`**: runs one due standing order. The app does this for the person's own organizations when it sees one due.
@@ -301,13 +324,15 @@ One Neon Postgres database; schema in `app/db/schema.sql`, access only through `
 | `registry_names` | Name per organization on the Stellar Registry | The registry resolves name → contract only |
 | `discussion_entries`, `discussion_reactions` | Discussion on requests | Conversation, not account state |
 | `push_subscriptions` | Web push endpoints per person and device | Device-specific, not account state |
+| `fee_key_grants` | XLM given to devices' fee keys, for the daily limits | Operating data of ancora's server; not backed up |
+| `announced_transactions` | Hashes whose notifications went out, for a day | Keeps a message from being repeated; not backed up |
 | `images` | Profile pictures and logos, by SHA-256 | Too large for contract storage; the URL is written on-chain |
 
 ## Backups
 
 The off-chain records in Neon are copied every night by `.github/workflows/backup.yml` (03:15 UTC, or started by hand):
 
-- `app/db/backup.mjs` exports every table of `db/schema.sql` to JSON (rows only; the table list is `db/tables.mjs`).
+- `app/db/backup.mjs` exports the tables listed in `db/tables.mjs` to JSON (rows only).
 - The workflow compresses the export, encrypts it with `BACKUP_PASSPHRASE` (AES-256-CBC, PBKDF2 with 200,000 rounds) and keeps it as a workflow artifact for 90 days.
 - The repository is public and its artifacts can be downloaded by any GitHub user, hence the encryption.
 - Needs the GitHub secrets `DATABASE_URL` and `BACKUP_PASSPHRASE`.

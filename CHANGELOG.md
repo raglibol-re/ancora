@@ -2,6 +2,12 @@
 
 Notable changes to ancora, newest first. The project is in public preview on the Stellar testnet and has no versioned app releases yet; contract releases are named where they matter.
 
+## 2026-12-28
+
+### Added
+
+- Members' devices can send their transactions to Stellar themselves instead of through ancora's server. Off by default; `VITE_SUBMIT_FROM=device` switches a deployment over. The device pays network fees from its own small account, which ancora tops up, and standing orders run when a member opens ancora, with a reminder on the day. See `docs/ARCHITECTURE.md`, *Sending from the device*.
+
 ## 2026-12-24
 
 ### Removed

@@ -59,3 +59,20 @@ create table if not exists images (
 	data text not null,
 	created_at timestamptz not null default now()
 );
+
+-- XLM given to devices' fee keys, to limit it per key and per day (api/_lib/feeKeyGrants.ts).
+-- Short-lived like the table below, so neither is part of the backup.
+create table if not exists fee_key_grants (
+	id bigint generated always as identity primary key,
+	account text not null,
+	stroops bigint not null,
+	granted_at timestamptz not null default now()
+);
+
+create index if not exists fee_key_grants_time on fee_key_grants (granted_at);
+
+-- Transactions devices reported for notifications, so each is announced once (api/submitted.ts).
+create table if not exists announced_transactions (
+	hash text primary key,
+	announced_at timestamptz not null default now()
+);

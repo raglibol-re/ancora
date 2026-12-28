@@ -1,9 +1,10 @@
 import { Keypair, Operation } from "@stellar/stellar-sdk";
 import { waitUntil } from "@vercel/functions";
-import { isOrganization, isSmartAccount } from "./_lib/contracts.js";
+import { refuseIfDevicesSubmit } from "./_lib/deviceSubmission.js";
 import { apiHandler, RequestError, readJsonObject } from "./_lib/http.js";
 import { invokeAsServer, simulatedResourceFee } from "./_lib/ledger.js";
 import { notifyAfterRelay } from "./_lib/notify.js";
+import { relayContext } from "./_lib/relayContext.js";
 import { parseSubmission, validateSubmission } from "./_lib/relayRules.js";
 import { required, serverConfig } from "./_lib/serverConfig.js";
 
@@ -22,24 +23,10 @@ const MAX_RESOURCE_FEE_STROOPS = 3_000_000_000n;
 export const config = { maxDuration: 120 };
 
 export default apiHandler("POST", async (request) => {
+	refuseIfDevicesSubmit();
 	const settings = serverConfig();
 	const submission = parseSubmission(await readJsonObject(request));
-	await validateSubmission(
-		{
-			accountWasmHash: settings.accountWasmHash,
-			isSmartAccount: (contractId) => isSmartAccount(settings, contractId),
-			isTrustedTarget: async (contractId) =>
-				(settings.registryContract !== "" && contractId === settings.registryContract) ||
-				(settings.recoveryContract !== "" && contractId === settings.recoveryContract) ||
-				(settings.dealContract !== "" && contractId === settings.dealContract) ||
-				(settings.keyringContract !== "" && contractId === settings.keyringContract) ||
-				(settings.potAuditors !== "" && contractId === settings.potAuditors) ||
-				(settings.stellarRegistryContract !== "" &&
-					contractId === settings.stellarRegistryContract) ||
-				(settings.orgWasmHash !== "" && (await isOrganization(settings, contractId))),
-		},
-		submission,
-	);
+	await validateSubmission(relayContext(settings), submission);
 	const fee = await simulatedResourceFee(settings, submission.func, submission.auth);
 	if (fee > MAX_RESOURCE_FEE_STROOPS) {
 		throw new RequestError(

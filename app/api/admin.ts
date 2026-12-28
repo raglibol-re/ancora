@@ -2,6 +2,7 @@ import { Keypair, Operation, TransactionBuilder } from "@stellar/stellar-sdk";
 import { rpcServer } from "../shared/rpcServer.js";
 import { tokenBalance } from "../shared/tokenBalance.js";
 import { requireAdmin } from "./_lib/adminAuth.js";
+import { devicesSubmit, refuseIfDevicesSubmit } from "./_lib/deviceSubmission.js";
 import { runDueOrders, runDueRequests } from "./_lib/dueOrders.js";
 import { contractsHealth, operatorHealth, rentHealth, rpcHealth } from "./_lib/health.js";
 import { apiHandler, RequestError, readJsonObject } from "./_lib/http.js";
@@ -74,7 +75,11 @@ export default apiHandler("POST", async (request) => {
 				rent,
 				contracts,
 				operator,
-				relayer: { allowedOrigins: [...settings.allowedOrigins], rpcUrl: settings.rpcUrl },
+				relayer: {
+					allowedOrigins: [...settings.allowedOrigins],
+					rpcUrl: settings.rpcUrl,
+					submitFrom: devicesSubmit() ? "device" : "server",
+				},
 			};
 		}
 		case "refill-xlm": {
@@ -87,6 +92,7 @@ export default apiHandler("POST", async (request) => {
 			return { hash, xlmStroops };
 		}
 		case "run-due-orders": {
+			refuseIfDevicesSubmit();
 			const operator = Keypair.fromSecret(required("DEPLOYER_SECRET"));
 			const orders = await runDueOrders(settings, operator);
 			return { ...orders, requests: await runDueRequests(settings, operator) };
