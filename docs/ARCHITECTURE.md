@@ -132,7 +132,7 @@ One instance per organization. Holds roles, policy, accepted assets and requests
 - **Who may call what.**
   - Members propose: `propose_payment`, `propose_batch`, `propose_change`, `propose_deal`, `propose_pot`, `set_standing_order`, `create_link`, `set_payee`.
   - Members decide: `approve`, `seal` / `seal_with_key`, `decline`.
-  - The founder acts directly during the setup phase (`change_directly`, `deal_directly`, `pot_directly`): while nobody else can satisfy the strictest tier. The phase ends for good (`SetupOver`): it doesn't come back when members leave. From then on a change that would leave nobody able to get a request approved is refused (`WouldLockAccount`). The one exception is `finish_succession`: if the quiet member's departure leaves too few people to decide anything, the founder may set the organization up again.
+  - The founder acts directly during the setup phase (`change_directly`, `deal_directly`, `pot_directly`): while nobody else can satisfy the strictest tier.
   - Treasury rights (the top role, or a role that could approve the strictest tier): `move_to_reserve`, `withdraw_from_reserve`.
   - Anyone: `execute` (once a request is ready), `run_standing_order` (once due), `finish_succession` (after the wait).
   - The recovery contract named at deployment: `recover_member`.
@@ -344,4 +344,4 @@ Measurements that change with the network. Each states when it was taken.
 
 - **Rent** (measured 25 Oct 2026). Testnet's live Soroban state was above its 4 GB rent target (4.10 GB and rising), so rent was 2,271,304 stroops/KB (mainnet: 1,000). The OZ smart account extends every persistent entry to a 30-day TTL on each read (`SMART_ACCOUNT_EXTEND_AMOUNT`). Together: deploying an account cost 22 XLM, a first deposit 22 XLM, a first passkey payment 46 XLM; the same on mainnet is well under 1 XLM. This is why the relayer sponsors from a Friendbot-refilled operator key instead of OpenZeppelin Relayer Channels (100 XLM/day cap), and why its fee cap is 300 XLM.
 - **RPC event window.** RPC keeps about a week of events (120,960 ledgers) and scans at most 10,000 ledgers per `getEvents` request. Hence the 8,000-ledger chunks and the on-device history cache described under [What the testnet adapter reads](#what-the-testnet-adapter-reads).
-- **Organization Wasm size** (measured 3 Nov 2026, local release build). 122,626 bytes (about 120 KiB) of the network's 128 KiB contract size limit. Ending the setup phase for good (28 Dec 2026) adds 757 bytes to the plain cargo release build. New features may need to move into separate contracts.
+- **Organization Wasm size** (measured 3 Nov 2026, local release build). 122,626 bytes (about 120 KiB) of the network's 128 KiB contract size limit. New features may need to move into separate contracts.

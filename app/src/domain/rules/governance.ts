@@ -1,6 +1,6 @@
 import type { Cents, Currency } from "../money.ts";
 import { err, ok, type Result } from "../result.ts";
-import { canBeDecided, canBeSatisfied, rankOf } from "./approvals.ts";
+import { canBeSatisfied, rankOf } from "./approvals.ts";
 import { withAllowance } from "./controls.ts";
 import {
 	type Asset,
@@ -96,13 +96,10 @@ export function createOrg(input: NewOrgInput): Result<Org, RuleError> {
 
 /**
  * Setup phase: nobody besides the founder could satisfy the strictest tier, so requests could
- * never complete. Mirrors choosing the initial signers when the account is created. Once over, it
- * stays over: the founder's direct rights don't come back when members leave.
+ * never complete. Mirrors choosing the initial signers when the account is created.
  */
 export function isSetupPhase(org: Org): boolean {
-	return (
-		!org.setupOver && !canBeSatisfied(org, strictestTier(org.policy).approvals, [org.founderId])
-	);
+	return !canBeSatisfied(org, strictestTier(org.policy).approvals, [org.founderId]);
 }
 
 /** During the setup phase the founder changes members and rules directly, without a request. */
@@ -127,12 +124,7 @@ export function applyChange(org: Org, change: GovernanceChange): Result<Org, Rul
 	const next = nextOrg(org, change);
 	if (!next.ok) return next;
 	const strictest = (o: Org) => strictestTier(o.policy).approvals;
-	const setupOver = !isSetupPhase(org);
-	const locks =
-		canBeSatisfied(org, strictest(org)) && !canBeSatisfied(next.value, strictest(next.value));
-	// After the setup phase every change is a request, so someone has to be able to make one the
-	// others can approve.
-	if (locks || (setupOver && !canBeDecided(next.value, strictest(next.value)))) {
+	if (canBeSatisfied(org, strictest(org)) && !canBeSatisfied(next.value, strictest(next.value))) {
 		return err(
 			ruleError(
 				"would-lock-account",
@@ -140,7 +132,7 @@ export function applyChange(org: Org, change: GovernanceChange): Result<Org, Rul
 			),
 		);
 	}
-	return setupOver ? ok({ ...next.value, setupOver }) : next;
+	return next;
 }
 
 function nextOrg(org: Org, change: GovernanceChange): Result<Org, RuleError> {

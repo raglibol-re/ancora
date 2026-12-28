@@ -2,12 +2,6 @@
 
 Notable changes to ancora, newest first. The project is in public preview on the Stellar testnet and has no versioned app releases yet; contract releases are named where they matter.
 
-## 2026-12-28
-
-### Fixed
-
-- The founder's direct rights end for good with the setup phase. Before, they came back when members left and too few approvers remained. A change that would leave nobody able to approve anything is now refused; add a replacement first. Applies to new organizations once the contract is released, and to existing ones after they upgrade.
-
 ## 2026-12-24
 
 ### Removed

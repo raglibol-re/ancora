@@ -302,25 +302,6 @@ pub fn can_be_satisfied(
     approval_progress(e, roles, members, requirements, &everyone, &nobody).satisfied
 }
 
-/// Whether some member could make a request at the strictest tier that the others can approve (a requester never approves
-/// their own). The lowest-ranked member is the one whose approval is missed least.
-pub fn can_be_decided(
-    e: &Env,
-    roles: &Vec<Symbol>,
-    members: &Vec<Ranked>,
-    policy: &Policy,
-) -> bool {
-    match (
-        members.iter().max_by_key(|(_, rank)| *rank),
-        strictest_tier(policy),
-    ) {
-        (Some((lowest, _)), Some(tier)) => {
-            can_be_satisfied(e, roles, members, &tier.approvals, Some(&lowest))
-        }
-        _ => false,
-    }
-}
-
 /// Setup phase: nobody besides the founder could satisfy the strictest tier, so requests could
 /// never complete. Mirrors choosing the initial signers when the account is created.
 pub fn is_setup_phase(

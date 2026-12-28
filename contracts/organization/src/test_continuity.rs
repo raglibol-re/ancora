@@ -58,37 +58,6 @@ fn a_successor_takes_over_a_quiet_members_position_after_the_wait() {
 }
 
 #[test]
-fn a_succession_reopens_the_setup_phase_only_if_nobody_could_decide() {
-    // Bo and Bea are left: neither could get two approvals, so Bo, now founder, sets up again.
-    let (w, bo, _) = club_with_successor();
-    assert!(!w.org.is_setup_phase());
-    later(&w, DAY);
-    w.org.claim_succession(&bo, &w.founder);
-    later(&w, 3_600);
-    w.org.finish_succession(&w.founder);
-    assert!(w.org.is_setup_phase());
-
-    // With Max left to ask, Bo and Bea can still decide, so nobody gets direct rights.
-    let w = club(1_000);
-    let max = Address::generate(&w.e);
-    w.org.change_directly(
-        &w.founder,
-        &Change::AddMember(max, soroban_sdk::symbol_short!("member")),
-    );
-    let bo = board_member(&w);
-    w.org.change_directly(
-        &w.founder,
-        &Change::SetSuccessor(w.founder.clone(), Some(bo.clone()), DAY, 3_600),
-    );
-    board_member(&w);
-    later(&w, DAY);
-    w.org.claim_succession(&bo, &w.founder);
-    later(&w, 3_600);
-    w.org.finish_succession(&w.founder);
-    assert!(!w.org.is_setup_phase());
-}
-
-#[test]
 fn any_action_of_the_member_cancels_the_claim() {
     let (w, bo, _) = club_with_successor();
     later(&w, DAY);

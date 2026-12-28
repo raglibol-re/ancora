@@ -5,17 +5,16 @@
 //! Once the member was inactive that long, the successor claims the position; any action of the
 //! member during the wait (or "I'm still here") cancels the claim. After the wait anyone may
 //! finish it: the successor takes the higher of the two roles and the quiet member leaves. Money
-//! never moves. This keeps rules like "two of two" from deadlocking when someone is gone; if too
-//! few people are left to decide anything, the founder may set the organization up again.
+//! never moves. This keeps rules like "two of two" from deadlocking when someone is gone.
 
 use soroban_sdk::{contractevent, contractimpl, Address, Env, Vec};
 use stellar_access::access_control;
 
 use crate::types::{Error, Succession, SuccessionView};
 use crate::{
-    controls, extend_instance, in_setup_phase, load_info, load_policy, ranked, revoke_current_role,
-    rules, DataKey, Organization, OrganizationArgs, OrganizationClient, RegistryClient,
-    REQUEST_EXTEND, REQUEST_THRESHOLD,
+    controls, extend_instance, load_info, ranked, revoke_current_role, rules, DataKey,
+    Organization, OrganizationArgs, OrganizationClient, RegistryClient, REQUEST_EXTEND,
+    REQUEST_THRESHOLD,
 };
 
 const MIN_PERIOD_SECONDS: u64 = 60;
@@ -85,8 +84,6 @@ impl Organization {
         extend_instance(e);
         let mut info = load_info(e);
         let members = ranked(e, &info.roles);
-        let policy = load_policy(e);
-        let setup_was_over = !in_setup_phase(e, &info, &members, &policy);
         let plan = load_plan(e, &member).ok_or(Error::NoSuccessionClaim)?;
         let ready_at: u64 = e
             .storage()
@@ -116,15 +113,6 @@ impl Organization {
         if info.founder == member {
             info.founder = plan.successor.clone();
             e.storage().instance().set(&DataKey::Info, &info);
-        }
-        // A quiet member can't be brought back to approve. If nobody could decide anything without
-        // them, the founder may set the organization up again; otherwise the phase stays over.
-        let left = ranked(e, &info.roles);
-        let key = DataKey::SetupOver;
-        if setup_was_over && rules::can_be_decided(e, &info.roles, &left, &policy) {
-            e.storage().instance().set(&key, &true);
-        } else {
-            e.storage().instance().remove(&key);
         }
         RegistryClient::new(e, &info.registry).set_membership(&me, &member, &false);
         SuccessionEvent {

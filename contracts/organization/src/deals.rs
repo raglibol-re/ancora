@@ -9,9 +9,9 @@ use soroban_sdk::{contractclient, contractimpl, vec, Address, Env, IntoVal, Symb
 
 use crate::types::{DealAction, DealCall, DealTerms, Error, Evaluation, OrgInfo, RequestKind};
 use crate::{
-    add_committed, available, continuity, controls, extend_instance, find_asset, in_setup_phase,
-    load_assets, load_info, load_policy, new_request, ranked, rules, save_request, settle,
-    Organization, OrganizationArgs, OrganizationClient,
+    add_committed, available, continuity, controls, extend_instance, find_asset, load_assets,
+    load_info, load_policy, new_request, ranked, rules, save_request, settle, Organization,
+    OrganizationArgs, OrganizationClient,
 };
 
 /// The deal contract's interface as the organization uses it (contracts/deal).
@@ -64,7 +64,7 @@ impl Organization {
         }
         let members = ranked(e, &info.roles);
         let policy = load_policy(e);
-        if !in_setup_phase(e, &info, &members, &policy) {
+        if !rules::is_setup_phase(e, &info.roles, &members, &policy, &info.founder) {
             return Err(Error::NotInSetupPhase);
         }
         let (_, call) = weigh(e, &info, call)?;
