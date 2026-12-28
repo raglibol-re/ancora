@@ -8,6 +8,10 @@ Notable changes to ancora, newest first. The project is in public preview on the
 
 - Members' devices can send their transactions to Stellar themselves instead of through ancora's server. Off by default; `VITE_SUBMIT_FROM=device` switches a deployment over. The device pays network fees from its own small account, which ancora tops up, and standing orders run when a member opens ancora, with a reminder on the day. See `docs/ARCHITECTURE.md`, *Sending from the device*.
 
+### Fixed
+
+- The founder's direct rights end for good with the setup phase. Before, they came back when members left and too few approvers remained. A change that would leave nobody able to approve anything is now refused; add a replacement first. Applies to new organizations once the contract is released, and to existing ones after they upgrade.
+
 ## 2026-12-24
 
 ### Removed

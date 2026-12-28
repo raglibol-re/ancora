@@ -9,9 +9,9 @@ use soroban_sdk::{contractclient, contractimpl, vec, Address, Bytes, Env, IntoVa
 
 use crate::types::{Error, Evaluation, OrgInfo, PotAction, PotCall, RequestKind};
 use crate::{
-    add_committed, available, continuity, controls, extend_instance, find_asset, load_assets,
-    load_info, load_policy, new_request, ranked, rules, save_request, settle, Organization,
-    OrganizationArgs, OrganizationClient,
+    add_committed, available, continuity, controls, extend_instance, find_asset, in_setup_phase,
+    load_assets, load_info, load_policy, new_request, ranked, rules, save_request, settle,
+    Organization, OrganizationArgs, OrganizationClient,
 };
 
 /// The pot's interface as the organization uses it (OpenZeppelin's confidential token).
@@ -60,7 +60,7 @@ impl Organization {
             return Err(Error::NotFounder);
         }
         let members = ranked(e, &info.roles);
-        if !rules::is_setup_phase(e, &info.roles, &members, &load_policy(e), &info.founder) {
+        if !in_setup_phase(e, &info, &members, &load_policy(e)) {
             return Err(Error::NotInSetupPhase);
         }
         let (_, call) = weigh(e, &info, call)?;

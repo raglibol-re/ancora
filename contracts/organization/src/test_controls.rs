@@ -206,8 +206,18 @@ fn allowances_are_validated_and_follow_the_member() {
     let new_pass = Address::generate(&w.e);
     w.org.recover_member(&bo, &new_pass);
     assert_eq!(w.org.allowances().get_unchecked(0).member, new_pass);
-    // Removing the member (a request once a third person makes the rules satisfiable) drops it.
+    // Removing the member (a request once the setup phase is over) drops it. A replacement joins
+    // first, so two board approvals stay possible.
     let bea = board_member(&w);
+    let cy = Address::generate(&w.e);
+    let add = w
+        .org
+        .propose_change(&w.founder, &Change::AddMember(cy, symbol_short!("board")));
+    w.org.approve(&new_pass, &add);
+    w.org.approve(&bea, &add);
+    w.e.ledger()
+        .set_timestamp(w.e.ledger().timestamp() + 48 * 3_600);
+    w.org.execute(&add);
     let id = w
         .org
         .propose_change(&w.founder, &Change::RemoveMember(new_pass.clone()));

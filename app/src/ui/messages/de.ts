@@ -1404,8 +1404,6 @@ export const de: Readonly<Record<string, string>> = {
 	"This request can't be declined.": "Diese Anfrage kann nicht abgelehnt werden.",
 	"This change needs approval now that your organization has enough people.":
 		"Diese Änderung braucht eine Freigabe, da Ihre Organisation jetzt genug Mitglieder hat.",
-	"After this change, nobody could approve large payments or changes anymore.":
-		"Nach dieser Änderung könnte niemand mehr große Zahlungen oder Änderungen freigeben.",
 	"There isn't enough money available on the account.":
 		"Auf dem Konto ist nicht genug Geld verfügbar.",
 	"This request doesn't exist.": "Diese Anfrage gibt es nicht.",
