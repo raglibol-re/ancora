@@ -20,7 +20,23 @@ const statements = schema
 	.map((statement) => statement.trim())
 	.filter(Boolean);
 
+// The original on `main` keeps its own database (docs/STARTUP_BRANCH.md). A connection to it, or to
+// a copy branched from it, is refused before anything is written.
+const ORIGINAL_NEON_PROJECT = "twilight-breeze-67785613";
+
 const sql = neon(url);
+const [database] = await sql.query("select current_setting('neon.project_id', true) as project");
+if (!database?.project) {
+	process.stderr.write("The database doesn't name its Neon project, so it can't be told apart.\n");
+	process.exit(1);
+}
+if (database.project === ORIGINAL_NEON_PROJECT) {
+	process.stderr.write(
+		"DATABASE_URL points at the original's Neon project. Connect the startup database instead.\n",
+	);
+	process.exit(1);
+}
+process.stdout.write(`Neon project ${database.project}\n`);
 for (const statement of statements) {
 	await sql.query(statement);
 }
