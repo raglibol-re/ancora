@@ -23,7 +23,7 @@ Passkeys belong to an address, so a pass from one app does not work in the other
 ## How the separation holds
 
 - `app/vercel.json` skips the build unless `ANCORA_STAGE=startup` is set, which only the `ancora-startup` project does. The original project therefore never builds this branch. In `ancora-startup` the project setting skips every branch whose `vercel.json` doesn't opt in, `main` included.
-- The build applies `app/db/schema.sql` when `DATABASE_URL` is set. Every statement there can run again, and previews share the branch's one database, so keep changes additive.
+- The build applies `app/db/schema.sql` when `DATABASE_URL` is set. It stops before writing anything if the connection belongs to the original's Neon project or to a copy branched from it (`app/db/applySchema.mjs`). Every statement there can run again, and previews share the branch's one database, so keep changes additive.
 - `scripts/setup-testnet.sh` ignores contract ids in `app/.env.testnet` that another operator deployed, and names the Vercel project itself.
 
 ## Still to do
