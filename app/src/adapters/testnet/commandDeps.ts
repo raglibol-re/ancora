@@ -2,7 +2,6 @@ import type { xdr } from "@stellar/stellar-sdk";
 import type { OrgAccount } from "../../domain/account.ts";
 import type { Result } from "../../domain/result.ts";
 import type { PersonId, RuleError } from "../../domain/rules/model.ts";
-import type { DecidedCall } from "./decidedCalls.ts";
 import type { AssetOption, TestnetConfig } from "./testnetConfig.ts";
 
 /** What an organization's commands need from the signed-in session they run in. */
@@ -17,8 +16,6 @@ export type CommandDeps = {
 	invoke: (target: string, fn: string, args: xdr.ScVal[]) => Promise<Result<void, RuleError>>;
 	/** Calls one of ancora's own routes. */
 	post: <T = unknown>(path: string, body: Record<string, unknown>) => Promise<Result<T, RuleError>>;
-	/** Sends a call that was decided already and needs no signature. */
-	sendDecided: (call: DecidedCall) => Promise<Result<void, RuleError>>;
 	refresh: () => Promise<void>;
 	/** A note as it is stored: encrypted when the organization keeps references private. */
 	protectNote: (

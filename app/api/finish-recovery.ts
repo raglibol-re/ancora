@@ -1,6 +1,5 @@
 import { Address, Contract, Keypair, StrKey, xdr } from "@stellar/stellar-sdk";
 import { readView } from "./_lib/contracts.js";
-import { refuseIfDevicesSubmit } from "./_lib/deviceSubmission.js";
 import { apiHandler, RequestError, readJsonObject } from "./_lib/http.js";
 import { invokeAsServer } from "./_lib/ledger.js";
 import { required, serverConfig } from "./_lib/serverConfig.js";
@@ -15,7 +14,6 @@ export const config = { maxDuration: 120 };
 type Native = Record<string, unknown>;
 
 export default apiHandler("POST", async (request) => {
-	refuseIfDevicesSubmit();
 	const settings = serverConfig();
 	const recovery = settings.recoveryContract;
 	if (!recovery) throw new RequestError("Server is missing the RECOVERY_CONTRACT setting.", 500);

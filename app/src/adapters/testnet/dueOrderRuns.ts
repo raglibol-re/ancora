@@ -1,12 +1,9 @@
-// Due standing orders run when the organization is opened: the contract lets anyone run them. Where
-// this device sends for itself, requests past their objection window go out the same way, since
-// no server job does it. A run can fail for a moment (the RPC, a page reload in
+// Due standing orders run when the organization is opened: the contract lets anyone run them
+// and the operator pays the fee. A run can fail for a moment (the RPC, a page reload in
 // between), so it is tried again with a later refresh, a few times; a refusal by the rules
 // doesn't change, so not forever.
 
-export type DueOrder = DecidedCall;
-
-import type { DecidedCall } from "./decidedCalls.ts";
+export type DueOrder = { orgId: string; id: string };
 
 /** A due standing order is tried this often per visit. */
 export const ORDER_ATTEMPTS = 3;
@@ -48,4 +45,4 @@ export class DueOrderRuns {
 	}
 }
 
-const keyOf = (order: DueOrder) => `${order.orgId}:${order.kind}:${order.id}`;
+const keyOf = (order: DueOrder) => `${order.orgId}:${order.id}`;

@@ -212,7 +212,7 @@ Production deploys from `main` to one Vercel project (Root Directory `app`). Pas
 - **Sample data** is labelled *Simulated* everywhere it appears, including the account-number (IBAN) card, which is always simulated.
 - **Fees are sponsored** by ancora's operator. Testnet fees are currently far above mainnet's because testnet state exceeds its rent target ([details](docs/ARCHITECTURE.md)).
 - **Test money:** BlendUSDC and Circle USDC refill automatically; Circle EURC depends on a captcha-gated faucet and is often unavailable, which the app shows per asset.
-- **Scheduled runs** (standing orders, requests past their objection window) happen daily (not when devices send for themselves, see [Architecture](docs/ARCHITECTURE.md#sending-from-the-device)), when a member opens the organization, or on demand. Missed runs are skipped, not caught up.
+- **Scheduled runs** (standing orders, requests past their objection window) happen daily, when a member opens the organization, or on demand. Missed runs are skipped, not caught up.
 - **Off-chain records:** discussions, pictures and notification subscriptions are stored by ancora's server, checked against the contracts, and not yet signed by the author's passkey.
 - **Organizations are contract addresses (C…).** A plain Stellar payment can't reach them; use "Add money" or a wallet that can pay contracts.
 - **The confidential pot is a preview:** not audited, and OpenZeppelin's proving setup is provisional.

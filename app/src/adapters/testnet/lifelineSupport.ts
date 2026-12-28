@@ -3,9 +3,7 @@ import type { LifelineSupport } from "../../domain/dataSource.ts";
 import type { RecoveryPlan } from "../../domain/lifeline.ts";
 import { ok, type Result } from "../../domain/result.ts";
 import type { RuleError } from "../../domain/rules/model.ts";
-import { deviceSubmission } from "./deviceSubmission.ts";
 import { readClaimStatus, readOverview, recoveryMessage, setPlanArgs } from "./lifelineContract.ts";
-import { type FinishedClaim, finishClaimFromDevice } from "./lifelineFinish.ts";
 import { address } from "./scv.ts";
 import type { TestnetConfig } from "./testnetConfig.ts";
 
@@ -67,12 +65,11 @@ export function createLifelineSupport(deps: Deps): LifelineSupport {
 			change("approve_claim", [address(person), address(guardian)]),
 		cancelClaim: (person) => change("cancel_claim", [address(person)]),
 		finishClaim: async (person) => {
-			const device = deviceSubmission(config);
-			const result = device
-				? await finishClaimFromDevice(config, device, person).then(ok, (error: unknown) =>
-						deps.failed(error instanceof Error ? error.message : String(error)),
-					)
-				: await deps.post<FinishedClaim>("/api/finish-recovery", { person });
+			const result = await deps.post<{
+				successor: string | null;
+				recovered: string[];
+				skipped: string[];
+			}>("/api/finish-recovery", { person });
 			if (!result.ok) return result;
 			await deps.refresh();
 			return ok({ ...result.value, successor: result.value.successor ?? "" });

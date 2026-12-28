@@ -341,16 +341,6 @@ export const de: Readonly<Record<string, string>> = {
 	"Optional. The payment counts against this budget; beyond it the rules escalate or refuse.":
 		"Optional. Die Zahlung zählt gegen dieses Budget; darüber hinaus verschärfen die Regeln die Freigabe oder lehnen ab.",
 	Repeat: "Wiederholen",
-	"A standing order goes out when a member opens ancora on or after its day; every run follows the rules like a one-off payment. Turn on notifications to be reminded.":
-		"Ein Dauerauftrag geht hinaus, sobald ein Mitglied ancora am Fälligkeitstag oder danach öffnet; jede Ausführung folgt den Regeln wie eine Einzelzahlung. Schalten Sie Mitteilungen ein, um erinnert zu werden.",
-	"Sent from this device": "Von diesem Gerät gesendet",
-	"This device sends your transactions to Stellar itself. It pays the network fees from its own small account, which ancora tops up. That account can't move your organization's money.":
-		"Dieses Gerät sendet Ihre Transaktionen selbst an Stellar. Die Netzwerkgebühren zahlt es aus einem eigenen kleinen Konto, das ancora auffüllt. Dieses Konto kann das Geld Ihrer Organisation nicht bewegen.",
-	"Fee account of this device": "Gebührenkonto dieses Geräts",
-	"ancora's budget for network fees is used up for today. Try again tomorrow.":
-		"Das Budget von ancora für Netzwerkgebühren ist für heute aufgebraucht. Versuchen Sie es morgen wieder.",
-	"This device has too little for the network fee. Try again in a moment.":
-		"Dieses Gerät hat zu wenig für die Netzwerkgebühr. Versuchen Sie es gleich noch einmal.",
 	"A standing order pays again on schedule; every run follows the rules like a one-off payment.":
 		"Ein Dauerauftrag zahlt planmäßig erneut; jede Ausführung folgt den Regeln wie eine Einzelzahlung.",
 	Once: "Einmalig",

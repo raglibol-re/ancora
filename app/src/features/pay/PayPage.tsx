@@ -424,9 +424,7 @@ function PayForm({ account }: { account: OrgAccount }) {
 							label={t("Repeat")}
 							htmlFor="repeat"
 							hint={t(
-								dataSource.feeAccount
-									? "A standing order goes out when a member opens ancora on or after its day; every run follows the rules like a one-off payment. Turn on notifications to be reminded."
-									: "A standing order pays again on schedule; every run follows the rules like a one-off payment.",
+								"A standing order pays again on schedule; every run follows the rules like a one-off payment.",
 							)}
 						>
 							<select

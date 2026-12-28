@@ -47,6 +47,14 @@ type Deps = CommandDeps & {
 export function createOrganizationCommands(deps: Deps): OrganizationCommands {
 	const { config, invoke, failed } = deps;
 
+	/** A call to one of ancora's routes that changes the chain; the workspace is read again. */
+	const sendThroughServer = async (path: string, body: Record<string, unknown>) => {
+		const response = await deps.post(path, body);
+		if (!response.ok) return response;
+		await deps.refresh();
+		return ok(undefined);
+	};
+
 	return {
 		createOrganization: async (input) => {
 			const founder = deps.me();
@@ -182,19 +190,11 @@ export function createOrganizationCommands(deps: Deps): OrganizationCommands {
 		cancelStandingOrder: (orgId, actorId, orderId) =>
 			invoke(orgId, "cancel_standing_order", [address(actorId), u64(Number(orderId))]),
 
-		runStandingOrder: async (orgId, orderId) => {
-			const sent = await deps.sendDecided({ orgId, kind: "order", id: orderId });
-			if (!sent.ok) return sent;
-			await deps.refresh();
-			return ok(undefined);
-		},
+		runStandingOrder: (orgId, orderId) =>
+			sendThroughServer("/api/due", { organization: orgId, orderId: Number(orderId) }),
 
-		addTestMoney: async (orgId, _actorId, token) => {
-			const response = await deps.post("/api/test-money", { contractId: orgId, token });
-			if (!response.ok) return response;
-			await deps.refresh();
-			return ok(undefined);
-		},
+		addTestMoney: (orgId, _actorId, token) =>
+			sendThroughServer("/api/test-money", { contractId: orgId, token }),
 
 		canReceive: (token, recipient) => checkRecipient(config, token, recipient.trim()),
 

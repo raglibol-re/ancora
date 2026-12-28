@@ -16,7 +16,7 @@ export const SIGNING = "Sending to Stellar… confirm with your passkey if asked
 const failed = (message: string) => err(ruleError("not-allowed", message));
 
 /** Turns the kit's "Error(Contract, #6)" into the organization contract's plain-language text. */
-export function contractMessage(message: string): string {
+function contractMessage(message: string): string {
 	const code = /Error\(Contract, #(\d+)\)/.exec(message)?.[1];
 	return (code && CONTRACT_ERROR_MESSAGES[Number(code)]) || `Nothing was changed: ${message}`;
 }
