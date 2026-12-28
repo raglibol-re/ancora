@@ -1005,7 +1005,7 @@
                             "symbol": "tier"
                           },
                           "val": {
-                            "u32": 2
+                            "u32": 1
                           }
                         },
                         {
@@ -1626,34 +1626,6 @@
                             },
                             "val": {
                               "vec": [
-                                {
-                                  "map": [
-                                    {
-                                      "key": {
-                                        "symbol": "approvals"
-                                      },
-                                      "val": {
-                                        "vec": []
-                                      }
-                                    },
-                                    {
-                                      "key": {
-                                        "symbol": "objection_window_hours"
-                                      },
-                                      "val": {
-                                        "u32": 0
-                                      }
-                                    },
-                                    {
-                                      "key": {
-                                        "symbol": "up_to"
-                                      },
-                                      "val": {
-                                        "i128": "2000000000"
-                                      }
-                                    }
-                                  ]
-                                },
                                 {
                                   "map": [
                                     {

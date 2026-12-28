@@ -46,7 +46,6 @@ pub fn template_in_cents(e: &Env, id: &Symbol) -> Option<Template> {
                 tiers: Vec::from_array(
                     e,
                     [
-                        tier(e, Some(euros(200)), &[], 0),
                         tier(e, Some(euros(2_000)), &[req(board.clone(), 1)], 0),
                         tier(e, None, &[req(board, 2)], 48),
                     ],

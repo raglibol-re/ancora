@@ -39,12 +39,24 @@ export async function readAncoraId(page: Page): Promise<string> {
 	return id;
 }
 
-/** Founds an organization with the default template and lands on its rules. */
-export async function foundOrganization(page: Page, name: string): Promise<void> {
+/**
+ * Founds a club and lands on its rules. A new club approves every payment; unless told otherwise
+ * this lets small ones through, so that flows about something else need no second person.
+ */
+export async function foundOrganization(
+	page: Page,
+	name: string,
+	{ smallPaymentsFree = true } = {},
+): Promise<void> {
 	await page.goto("/app/new");
 	await page.getByLabel("Name").fill(name);
 	await page.getByRole("button", { name: "Create organization" }).click();
 	await expect(page).toHaveURL(/\/app\/rules$/);
+	if (!smallPaymentsFree) return;
+	await page.getByRole("button", { name: "Allow small payments without approval" }).click();
+	await page.getByLabel(/^Tier 1 upper limit in /).fill("200");
+	await page.getByRole("button", { name: "Save changes" }).click();
+	await expect(page.getByText("Done. Applied directly during the setup phase.")).toBeVisible();
 }
 
 /** Takes the operator's test BlendUSDC into the current organization. */

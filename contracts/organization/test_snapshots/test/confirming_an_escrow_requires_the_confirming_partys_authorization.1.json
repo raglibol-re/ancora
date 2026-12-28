@@ -600,7 +600,28 @@
                             "symbol": "approvals"
                           },
                           "val": {
-                            "vec": []
+                            "vec": [
+                              {
+                                "map": [
+                                  {
+                                    "key": {
+                                      "symbol": "count"
+                                    },
+                                    "val": {
+                                      "u32": 1
+                                    }
+                                  },
+                                  {
+                                    "key": {
+                                      "symbol": "role"
+                                    },
+                                    "val": {
+                                      "symbol": "board"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
                           }
                         },
                         {
@@ -749,7 +770,7 @@
                     "val": {
                       "vec": [
                         {
-                          "symbol": "Escrowed"
+                          "symbol": "Pending"
                         }
                       ]
                     }
@@ -1136,34 +1157,6 @@
                             },
                             "val": {
                               "vec": [
-                                {
-                                  "map": [
-                                    {
-                                      "key": {
-                                        "symbol": "approvals"
-                                      },
-                                      "val": {
-                                        "vec": []
-                                      }
-                                    },
-                                    {
-                                      "key": {
-                                        "symbol": "objection_window_hours"
-                                      },
-                                      "val": {
-                                        "u32": 0
-                                      }
-                                    },
-                                    {
-                                      "key": {
-                                        "symbol": "up_to"
-                                      },
-                                      "val": {
-                                        "i128": "2000000000"
-                                      }
-                                    }
-                                  ]
-                                },
                                 {
                                   "map": [
                                     {

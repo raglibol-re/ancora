@@ -4,6 +4,10 @@ Notable changes to ancora, newest first. The project is in public preview on the
 
 ## 2026-12-28
 
+### Changed
+
+- In a new club every payment needs an approval from the first cent; small spending goes through personal limits, which are now a real ceiling. The Rules page can allow small payments without approval, or stop allowing them, in every organization. Existing organizations keep their rules. Needs the next contract version.
+
 ### Added
 
 - Daily limits on what one internet connection, and everyone together, can use of ancora's network fees, picture storage and records. Beyond them ancora says so and nothing is sent. `/admin` shows the fees of the last 24 hours. The build creates the table it needs.
@@ -14,6 +18,7 @@ Notable changes to ancora, newest first. The project is in public preview on the
 
 ### Fixed
 
+- Deposits into deals and the confidential pot follow the recipient list and the new-recipient approvals like payments (from the contract release after 0.12.0). An organization that limits who it pays ticks these deposits on the Rules page.
 - The founder's direct rights end for good with the setup phase (contract release 0.12.0). Before, they came back when members left and too few approvers remained. A change that would leave nobody able to approve anything is now refused; add a replacement first. Applies to new organizations once the contract is released, and to existing ones after they upgrade.
 
 ## 2026-12-24

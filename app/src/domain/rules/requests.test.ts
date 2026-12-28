@@ -11,7 +11,7 @@ import {
 	markExecuted,
 	sealRequest,
 } from "./requests.ts";
-import { club, company } from "./testOrgs.ts";
+import { club, company, withSmallPaymentsFree } from "./testOrgs.ts";
 
 const T0 = Date.UTC(2026, 9, 25, 12);
 const HOUR = 3_600_000;
@@ -38,7 +38,7 @@ describe("payment requests", () => {
 			createPaymentRequest(club(), payment("max", euros(50), false, "usdc"), T0),
 		);
 		expect(request.currency).toBe("USD");
-		expect(request.evaluation).toMatchObject({ tierIndex: 2, sealRequired: true });
+		expect(request.evaluation).toMatchObject({ tierIndex: 1, sealRequired: true });
 		expect(request.status).toBe("pending");
 		expect(
 			createPaymentRequest(club(), payment("max", euros(50), false, "nope"), T0),
@@ -46,7 +46,8 @@ describe("payment requests", () => {
 	});
 
 	it("are ready immediately when the tier needs no approval", () => {
-		const request = unwrap(createPaymentRequest(club(), payment("max", euros(50)), T0));
+		const org = withSmallPaymentsFree(club());
+		const request = unwrap(createPaymentRequest(org, payment("max", euros(50)), T0));
 		expect(request.status).toBe("ready");
 	});
 

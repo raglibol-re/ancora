@@ -622,6 +622,33 @@
               "key": {
                 "vec": [
                   {
+                    "symbol": "Paid"
+                  },
+                  {
+                    "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5"
+                  }
+                ]
+              },
+              "durability": "persistent",
+              "val": {
+                "bool": true
+              }
+            }
+          },
+          "ext": "v0"
+        },
+        "live_until": 4095
+      },
+      {
+        "entry": {
+          "last_modified_ledger_seq": 0,
+          "data": {
+            "contract_data": {
+              "ext": "v0",
+              "contract": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM",
+              "key": {
+                "vec": [
+                  {
                     "symbol": "RoleAccounts"
                   },
                   {
@@ -915,34 +942,6 @@
                             },
                             "val": {
                               "vec": [
-                                {
-                                  "map": [
-                                    {
-                                      "key": {
-                                        "symbol": "approvals"
-                                      },
-                                      "val": {
-                                        "vec": []
-                                      }
-                                    },
-                                    {
-                                      "key": {
-                                        "symbol": "objection_window_hours"
-                                      },
-                                      "val": {
-                                        "u32": 0
-                                      }
-                                    },
-                                    {
-                                      "key": {
-                                        "symbol": "up_to"
-                                      },
-                                      "val": {
-                                        "i128": "2000000000"
-                                      }
-                                    }
-                                  ]
-                                },
                                 {
                                   "map": [
                                     {

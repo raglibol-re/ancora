@@ -544,33 +544,6 @@
               "key": {
                 "vec": [
                   {
-                    "symbol": "Paid"
-                  },
-                  {
-                    "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5"
-                  }
-                ]
-              },
-              "durability": "persistent",
-              "val": {
-                "bool": true
-              }
-            }
-          },
-          "ext": "v0"
-        },
-        "live_until": 4095
-      },
-      {
-        "entry": {
-          "last_modified_ledger_seq": 0,
-          "data": {
-            "contract_data": {
-              "ext": "v0",
-              "contract": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOLZM",
-              "key": {
-                "vec": [
-                  {
                     "symbol": "Request"
                   },
                   {
@@ -614,7 +587,28 @@
                             "symbol": "approvals"
                           },
                           "val": {
-                            "vec": []
+                            "vec": [
+                              {
+                                "map": [
+                                  {
+                                    "key": {
+                                      "symbol": "count"
+                                    },
+                                    "val": {
+                                      "u32": 1
+                                    }
+                                  },
+                                  {
+                                    "key": {
+                                      "symbol": "role"
+                                    },
+                                    "val": {
+                                      "symbol": "board"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
                           }
                         },
                         {
@@ -763,7 +757,7 @@
                     "val": {
                       "vec": [
                         {
-                          "symbol": "Executed"
+                          "symbol": "Pending"
                         }
                       ]
                     }
@@ -829,7 +823,28 @@
                             "symbol": "approvals"
                           },
                           "val": {
-                            "vec": []
+                            "vec": [
+                              {
+                                "map": [
+                                  {
+                                    "key": {
+                                      "symbol": "count"
+                                    },
+                                    "val": {
+                                      "u32": 1
+                                    }
+                                  },
+                                  {
+                                    "key": {
+                                      "symbol": "role"
+                                    },
+                                    "val": {
+                                      "symbol": "board"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
                           }
                         },
                         {
@@ -978,7 +993,7 @@
                     "val": {
                       "vec": [
                         {
-                          "symbol": "Executed"
+                          "symbol": "Pending"
                         }
                       ]
                     }
@@ -1044,7 +1059,28 @@
                             "symbol": "approvals"
                           },
                           "val": {
-                            "vec": []
+                            "vec": [
+                              {
+                                "map": [
+                                  {
+                                    "key": {
+                                      "symbol": "count"
+                                    },
+                                    "val": {
+                                      "u32": 1
+                                    }
+                                  },
+                                  {
+                                    "key": {
+                                      "symbol": "role"
+                                    },
+                                    "val": {
+                                      "symbol": "board"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
                           }
                         },
                         {
@@ -1193,7 +1229,7 @@
                     "val": {
                       "vec": [
                         {
-                          "symbol": "Executed"
+                          "symbol": "Pending"
                         }
                       ]
                     }
@@ -1371,7 +1407,7 @@
                         ]
                       },
                       "val": {
-                        "i128": "0"
+                        "i128": "300000000"
                       }
                     },
                     {
@@ -1509,34 +1545,6 @@
                             },
                             "val": {
                               "vec": [
-                                {
-                                  "map": [
-                                    {
-                                      "key": {
-                                        "symbol": "approvals"
-                                      },
-                                      "val": {
-                                        "vec": []
-                                      }
-                                    },
-                                    {
-                                      "key": {
-                                        "symbol": "objection_window_hours"
-                                      },
-                                      "val": {
-                                        "u32": 0
-                                      }
-                                    },
-                                    {
-                                      "key": {
-                                        "symbol": "up_to"
-                                      },
-                                      "val": {
-                                        "i128": "2000000000"
-                                      }
-                                    }
-                                  ]
-                                },
                                 {
                                   "map": [
                                     {
@@ -1709,59 +1717,7 @@
                       "symbol": "amount"
                     },
                     "val": {
-                      "i128": "9700000000"
-                    }
-                  },
-                  {
-                    "key": {
-                      "symbol": "authorized"
-                    },
-                    "val": {
-                      "bool": true
-                    }
-                  },
-                  {
-                    "key": {
-                      "symbol": "clawback"
-                    },
-                    "val": {
-                      "bool": false
-                    }
-                  }
-                ]
-              }
-            }
-          },
-          "ext": "v0"
-        },
-        "live_until": 518400
-      },
-      {
-        "entry": {
-          "last_modified_ledger_seq": 0,
-          "data": {
-            "contract_data": {
-              "ext": "v0",
-              "contract": "CACMVW2KK4H5FZDFF2AUCAKQTEJMZZWJUIZF23XMRVYQBSXYLHZ6BKWN",
-              "key": {
-                "vec": [
-                  {
-                    "symbol": "Balance"
-                  },
-                  {
-                    "address": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARQG5"
-                  }
-                ]
-              },
-              "durability": "persistent",
-              "val": {
-                "map": [
-                  {
-                    "key": {
-                      "symbol": "amount"
-                    },
-                    "val": {
-                      "i128": "300000000"
+                      "i128": "10000000000"
                     }
                   },
                   {

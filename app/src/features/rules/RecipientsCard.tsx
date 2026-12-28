@@ -8,7 +8,9 @@ import { controlClass, Field } from "../../ui/Field.tsx";
 import { msg } from "../../ui/i18n.ts";
 import { Segmented } from "../../ui/Segmented.tsx";
 import { useT } from "../../ui/useLanguage.ts";
+import { useWorkspace } from "../workspace/WorkspaceContext.ts";
 import styles from "./Controls.module.css";
+import { depositTargets } from "./depositTargets.ts";
 import { useProposeChange } from "./useProposeChange.ts";
 
 const MODES: { value: RecipientRule["mode"]; label: string }[] = [
@@ -20,6 +22,7 @@ const MODES: { value: RecipientRule["mode"]; label: string }[] = [
 /** Who the organization pays; saved as one rule change under the usual approvals. */
 export function RecipientsCard({ account }: { account: OrgAccount }) {
 	const t = useT();
+	const { dataSource } = useWorkspace();
 	const { propose, busy } = useProposeChange(account);
 	const current: RecipientRule = account.org.recipients ?? { mode: "open", allowed: [] };
 	const [mode, setMode] = useState(current.mode);
@@ -27,9 +30,15 @@ export function RecipientsCard({ account }: { account: OrgAccount }) {
 	const [extra, setExtra] = useState("");
 	const [error, setError] = useState<string | null>(null);
 	const saved = account.payees.filter((p) => p.saved);
-	const nameOf = (address: string) =>
-		account.payees.find((p) => p.account === address)?.name ?? shortAddress(address);
-	const candidates = [...new Set([...saved.map((p) => p.account), ...allowed])];
+	const deposits = depositTargets(dataSource);
+	const nameOf = (address: string) => {
+		const deposit = deposits.find((d) => d.address === address);
+		if (deposit) return t(deposit.name);
+		return account.payees.find((p) => p.account === address)?.name ?? shortAddress(address);
+	};
+	const candidates = [
+		...new Set([...saved.map((p) => p.account), ...deposits.map((d) => d.address), ...allowed]),
+	];
 
 	const toggle = (address: string) =>
 		setAllowed(

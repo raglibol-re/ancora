@@ -993,6 +993,12 @@ export const de: Readonly<Record<string, string>> = {
 	"Add an address": "Adresse hinzufügen",
 	"G… or C…": "G… oder C…",
 	"Add to the list": "Zur Liste hinzufügen",
+	"Deposits into deals": "Einzahlungen in Vereinbarungen",
+	"Deposits into the confidential pot": "Einzahlungen in die vertrauliche Kasse",
+	"Your organization only pays recipients on its list, and these deposits aren't on it. Tick them on the Rules page under “Who you pay”.":
+		"Ihre Organisation zahlt nur an Empfänger auf ihrer Liste, und diese Einzahlungen stehen nicht darauf. Haken Sie sie auf der Regeln-Seite unter „Wen Sie bezahlen“ an.",
+	"These deposits aren't on your organization's list of recipients, so they need the strictest approvals.":
+		"Diese Einzahlungen stehen nicht auf der Empfängerliste Ihrer Organisation und brauchen deshalb die strengsten Freigaben.",
 	"Save who you pay": "Empfängerliste speichern",
 	Roles: "Rollen",
 	". This organization was created before custom roles existed; organizations created from 28 Oct 2026 can add, reorder and remove their own roles.":
@@ -1031,6 +1037,10 @@ export const de: Readonly<Record<string, string>> = {
 	"Changing the rules": "Regeln ändern",
 	"Nobody else could approve yet, so you can add people and change the rules directly. Once others can approve, changes need their approval.":
 		"Noch kann niemand sonst freigeben, daher können Sie Personen hinzufügen und die Regeln direkt ändern. Sobald andere freigeben können, brauchen Änderungen deren Freigabe.",
+	"Until a second person can approve, payments wait. Add someone, or give yourself a spending limit under People.":
+		"Bis eine zweite Person freigeben kann, warten Zahlungen. Fügen Sie jemanden hinzu, oder geben Sie sich unter Personen ein Ausgabelimit.",
+	"Require approval for every payment": "Freigabe für jede Zahlung verlangen",
+	"Allow small payments without approval": "Kleine Zahlungen ohne Freigabe erlauben",
 	"The founder is still setting up this organization and can make changes directly.":
 		"Der Gründer richtet diese Organisation noch ein und kann Änderungen direkt vornehmen.",
 	"Pick someone else as the successor.": "Wählen Sie eine andere Person als Nachfolge.",
@@ -1778,8 +1788,8 @@ export const de: Readonly<Record<string, string>> = {
 		"Kein Ausgabelimit: Jede Zahlung folgt den Regeln.",
 	"These rules ask for no approval on any payment, so a spending limit doesn't cap what a member can pay.":
 		"Diese Regeln verlangen für keine Zahlung eine Freigabe. Ein Ausgabelimit begrenzt deshalb nicht, was ein Mitglied zahlen kann.",
-	"Every single payment up to {amount} needs no approval, even beyond a member's spending limit. To make limits a ceiling, have the approval tiers start at the smallest amount.":
-		"Jede einzelne Zahlung bis {amount} braucht keine Freigabe, auch über das Ausgabelimit eines Mitglieds hinaus. Damit Limits eine echte Obergrenze sind, lassen Sie die Freigabestufen beim kleinsten Betrag beginnen.",
+	"Every single payment up to {amount} needs no approval, even beyond a member's spending limit. To make limits a ceiling, require approval for every payment under Approval tiers.":
+		"Jede einzelne Zahlung bis {amount} braucht keine Freigabe, auch über das Ausgabelimit eines Mitglieds hinaus. Damit Limits eine echte Obergrenze sind, verlangen Sie unter Freigabestufen für jede Zahlung eine Freigabe.",
 	"Moved in": "Eingezahlt",
 	"Taken out": "Entnommen",
 	Received: "Erhalten",

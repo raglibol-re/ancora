@@ -1,7 +1,7 @@
 import { type FormEvent, useState } from "react";
 import type { OrgAccount } from "../../domain/account.ts";
 import { parseAmountInput } from "../../domain/money.ts";
-import type { Policy } from "../../domain/rules/model.ts";
+import type { Policy, Tier } from "../../domain/rules/model.ts";
 import { validatePolicy } from "../../domain/rules/policy.ts";
 import { buttonClass } from "../../ui/buttonClass.ts";
 import { Card } from "../../ui/Card.tsx";
@@ -14,32 +14,43 @@ import { useProposeChange } from "./useProposeChange.ts";
 
 const toInput = (cents: number) => String(cents / 100);
 
-/** Edit tier limits, objection windows and the seal threshold; saving proposes a rule change. */
+/** A tier as it stands in the form: its approvals, and what is typed for the rest. */
+type Draft = { id: string; approvals: Tier["approvals"]; upTo: string | null; window: string };
+
+const toDraft = (tier: Tier): Draft => ({
+	id: String(tier.upTo),
+	approvals: tier.approvals,
+	upTo: tier.upTo === null ? null : toInput(tier.upTo),
+	window: String(tier.objectionWindowHours),
+});
+
+const FREE_TIER: Draft = { id: "free", approvals: [], upTo: "", window: "0" };
+
+/**
+ * Edit tier limits, objection windows and the seal threshold, and choose whether small payments
+ * go out without an approval; saving proposes a rule change.
+ */
 export function TiersCard({ account }: { account: OrgAccount }) {
 	const t = useT();
 	const { policy, baseCurrency } = account.org;
 	const unit = currencySymbol(baseCurrency);
 	const { propose, busy } = useProposeChange(account);
-	const [limits, setLimits] = useState(() =>
-		policy.tiers.map((t) => (t.upTo === null ? "" : toInput(t.upTo))),
-	);
-	const [windows, setWindows] = useState(() =>
-		policy.tiers.map((t) => String(t.objectionWindowHours)),
-	);
+	const [tiers, setTiers] = useState(() => policy.tiers.map(toDraft));
 	const [seal, setSeal] = useState(() => toInput(policy.sealThreshold));
 	const [error, setError] = useState<string | null>(null);
 
-	const set = (list: string[], index: number, value: string) =>
-		list.map((v, i) => (i === index ? value : v));
+	const edit = (id: string, change: Partial<Draft>) =>
+		setTiers((current) => current.map((tier) => (tier.id === id ? { ...tier, ...change } : tier)));
+	const smallPaymentsFree = tiers[0]?.approvals.length === 0;
 
 	const submit = async (event: FormEvent) => {
 		event.preventDefault();
 		const next: Policy = {
 			...policy,
-			tiers: policy.tiers.map((tier, i) => ({
-				...tier,
-				upTo: tier.upTo === null ? null : (parseAmountInput(limits[i] ?? "") ?? Number.NaN),
-				objectionWindowHours: Number(windows[i]),
+			tiers: tiers.map((tier) => ({
+				upTo: tier.upTo === null ? null : (parseAmountInput(tier.upTo) ?? Number.NaN),
+				approvals: tier.approvals,
+				objectionWindowHours: Number(tier.window),
 			})),
 			sealThreshold: parseAmountInput(seal) ?? Number.NaN,
 		};
@@ -56,14 +67,14 @@ export function TiersCard({ account }: { account: OrgAccount }) {
 		<Card title={t("Approval tiers")}>
 			<form className={styles.form} onSubmit={submit}>
 				<ol className={styles.tiers}>
-					{policy.tiers.map((tier, i) => {
-						const previous = policy.tiers[i - 1];
+					{tiers.map((tier, i) => {
+						const below = parseAmountInput(tiers[i - 1]?.upTo ?? "");
 						return (
-							<li key={tier.upTo ?? "unbounded"} className={styles.tier}>
+							<li key={tier.id} className={styles.tier}>
 								<div className={styles.range}>
 									{tier.upTo === null ? (
 										<span>
-											{t("Above")} {formatMoney(previous?.upTo ?? 0, baseCurrency)}
+											{t("Above")} {formatMoney(below ?? 0, baseCurrency)}
 										</span>
 									) : (
 										<label>
@@ -75,8 +86,8 @@ export function TiersCard({ account }: { account: OrgAccount }) {
 													number: i + 1,
 													currency: baseCurrency,
 												})}
-												value={limits[i] ?? ""}
-												onChange={(e) => setLimits(set(limits, i, e.target.value))}
+												value={tier.upTo}
+												onChange={(e) => edit(tier.id, { upTo: e.target.value })}
 											/>
 										</label>
 									)}
@@ -90,8 +101,8 @@ export function TiersCard({ account }: { account: OrgAccount }) {
 										className={`${controlClass} ${styles.tiny}`}
 										inputMode="numeric"
 										aria-label={t("Tier {number} objection window in hours", { number: i + 1 })}
-										value={windows[i] ?? ""}
-										onChange={(e) => setWindows(set(windows, i, e.target.value))}
+										value={tier.window}
+										onChange={(e) => edit(tier.id, { window: e.target.value })}
 									/>
 									{t("hours")}
 								</label>
@@ -99,6 +110,25 @@ export function TiersCard({ account }: { account: OrgAccount }) {
 						);
 					})}
 				</ol>
+				{smallPaymentsFree ? (
+					tiers.length > 1 && (
+						<button
+							type="button"
+							className={buttonClass("secondary")}
+							onClick={() => setTiers((current) => current.slice(1))}
+						>
+							{t("Require approval for every payment")}
+						</button>
+					)
+				) : (
+					<button
+						type="button"
+						className={buttonClass("secondary")}
+						onClick={() => setTiers((current) => [FREE_TIER, ...current])}
+					>
+						{t("Allow small payments without approval")}
+					</button>
+				)}
 				<label className={styles.seal}>
 					{t("Security seal from")} {unit}
 					<input

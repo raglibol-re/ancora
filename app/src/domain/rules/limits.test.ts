@@ -8,8 +8,9 @@ const board = [{ roleId: "board", count: 1 }];
 const withTiers = (tiers: readonly Tier[]): Policy => ({ ...templates.club.policy, tiers });
 
 describe("approvalFreeUpTo", () => {
-	it("is the bound of the club template's first tier", () => {
-		expect(approvalFreeUpTo(templates.club.policy)).toBe(euros(200));
+	it("is zero in a new club and the first tier's bound in a new company", () => {
+		expect(approvalFreeUpTo(templates.club.policy)).toBe(0);
+		expect(approvalFreeUpTo(templates.company.policy)).toBe(euros(1_000));
 	});
 
 	it("is the highest bound when several tiers in a row need no approval", () => {

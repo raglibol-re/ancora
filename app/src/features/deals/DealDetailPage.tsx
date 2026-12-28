@@ -16,6 +16,7 @@ import { formatDateTime, formatMoney, formatRelative } from "../../ui/format.ts"
 import { Page } from "../../ui/Page.tsx";
 import { useT } from "../../ui/useLanguage.ts";
 import { requestTitle } from "../requests/describe.ts";
+import { DepositNote } from "../rules/DepositNote.tsx";
 import { OrgRequired } from "../shell/OrgRequired.tsx";
 import { useCommand } from "../workspace/useCommand.ts";
 import { useWorkspace } from "../workspace/WorkspaceContext.ts";
@@ -195,6 +196,9 @@ function Detail({ account, dealId }: { account: OrgAccount; dealId: number }) {
 			)}
 
 			<Card title={t("What you can do")}>
+				{side === "a" && deal.status === "accepted" && (
+					<DepositNote account={account} contract={support.contract()} />
+				)}
 				{stepsFor(deal, side, now).length === 0 ? (
 					<p className={styles.muted}>{t("Nothing for you to do right now.")}</p>
 				) : (

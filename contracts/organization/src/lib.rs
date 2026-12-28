@@ -1411,9 +1411,14 @@ fn pay_out(e: &Env, payment: &Payment) {
         &payment.amount,
     );
     add_committed(e, &payment.token, -payment.amount);
+    remember_paid(e, &payment.to);
+}
+
+/// From now on `to` is no new recipient.
+fn remember_paid(e: &Env, to: &Address) {
     e.storage()
         .persistent()
-        .set(&DataKey::Paid(payment.to.clone()), &true);
+        .set(&DataKey::Paid(to.clone()), &true);
 }
 
 fn load_escrow(e: &Env, id: u64) -> EscrowState {
@@ -2077,6 +2082,8 @@ mod test_continuity;
 mod test_controls;
 #[cfg(test)]
 mod test_deals;
+#[cfg(test)]
+mod test_deposits;
 #[cfg(test)]
 mod test_pot;
 #[cfg(test)]
