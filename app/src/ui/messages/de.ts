@@ -1094,7 +1094,7 @@ export const de: Readonly<Record<string, string>> = {
 		"ancora veröffentlicht jede Version des Codes der Organisation in der Stellar Registry, wo jede Person sie mit dem vergleichen kann, was dieser Vertrag ausführt. Niemand kann den Code für Sie ändern: Der Wechsel zu einer neuen Version ist eine Änderung, die die Mitglieder nach Ihren Regeln freigeben.",
 	Runs: "Läuft mit",
 	"Latest release": "Neueste Version",
-	"ancora-organization": "ancora-organization",
+	"ancora-startup-organization": "ancora-startup-organization",
 	"Registry on Stellar": "Registry auf Stellar",
 	"During the setup phase the founder moves to it directly.":
 		"In der Einrichtungsphase wechselt der Gründer direkt.",

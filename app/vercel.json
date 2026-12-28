@@ -2,7 +2,8 @@
 	"$schema": "https://openapi.vercel.sh/vercel.json",
 	"framework": "vite",
 	"installCommand": "pnpm install --frozen-lockfile",
-	"buildCommand": "pnpm build",
+	"ignoreCommand": "[ \"$ANCORA_STAGE\" != \"startup\" ]",
+	"buildCommand": "{ [ -z \"$DATABASE_URL\" ] || node db/applySchema.mjs; } && pnpm build",
 	"outputDirectory": "dist",
 	"crons": [
 		{
@@ -25,30 +26,6 @@
 					"value": "public, max-age=0, must-revalidate"
 				}
 			]
-		}
-	],
-	"redirects": [
-		{
-			"source": "/:path*",
-			"has": [
-				{
-					"type": "host",
-					"value": "ancora-(?<deployment>.*)-raglibol\\.vercel\\.app"
-				}
-			],
-			"destination": "https://ancora-gray.vercel.app/:path*",
-			"permanent": false
-		},
-		{
-			"source": "/:path*",
-			"has": [
-				{
-					"type": "host",
-					"value": "ancora-raglibol\\.vercel\\.app"
-				}
-			],
-			"destination": "https://ancora-gray.vercel.app/:path*",
-			"permanent": false
 		}
 	]
 }

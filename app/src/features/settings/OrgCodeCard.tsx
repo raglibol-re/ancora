@@ -79,7 +79,7 @@ export function OrgCodeCard({ account }: { account: OrgAccount }) {
 						<dd>
 							{release ? (
 								<>
-									{t("ancora-organization")} {release.version}
+									{t("ancora-startup-organization")} {release.version}
 									<code className={styles.code}>{release.wasmHash}</code>
 								</>
 							) : (

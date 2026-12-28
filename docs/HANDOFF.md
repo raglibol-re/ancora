@@ -4,6 +4,8 @@ What someone taking over ancora needs beyond the code: where it runs, how it is 
 
 State as of 24 Dec 2026.
 
+**On the `startup` branch, read [STARTUP_BRANCH.md](STARTUP_BRANCH.md) first:** it has its own app, database, operator and contracts, and the tables below describe the original on `main`.
+
 ## Current state
 
 - **Live:** https://ancora-gray.vercel.app, public preview on the Stellar testnet (protocol 30). Every feature in the README table marked *Real on testnet* runs on ancora's contracts with test money; sample data is the labelled fallback when the testnet or ancora's server doesn't answer.

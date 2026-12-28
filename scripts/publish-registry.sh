@@ -2,7 +2,7 @@
 # Publishes ancora's contract Wasm files to the Stellar Registry (stellar-registry/contracts), so
 # anyone can verify a deployed organization against a named, versioned release, and organizations
 # can move to a new release of their code through their own rules (`Change::Upgrade` accepts only
-# the latest `ancora-organization` hash the registry names).
+# the latest `ancora-startup-organization` hash the registry names).
 #
 # Usage:
 #   scripts/publish-registry.sh            dry run (simulates every publish, changes nothing)
@@ -18,7 +18,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WASM_DIR="$ROOT/contracts/target/wasm32v1-none/release"
 ENV_FILE="$ROOT/app/.env.testnet"
-DEPLOYER="${DEPLOYER:-ancora-deployer}"
+DEPLOYER="${DEPLOYER:-ancora-startup}"
 NETWORK="${STELLAR_NETWORK:-testnet}"
 # The network refuses larger contract code; the organization contract is close to it.
 MAX_WASM_BYTES=131072
@@ -44,15 +44,15 @@ registry() {
 
 # Name on the registry and Wasm file.
 releases=(
-	"ancora-organization ancora_organization"
-	"ancora-registry ancora_registry"
-	"ancora-recovery ancora_recovery"
-	"ancora-seal-verifier ancora_seal_verifier"
-	"ancora-deal ancora_deal"
-	"ancora-keyring ancora_keyring"
-	"ancora-pot ancora_pot"
-	"ancora-pot-verifier ancora_pot_verifier"
-	"ancora-pot-auditors ancora_pot_auditors"
+	"ancora-startup-organization ancora_organization"
+	"ancora-startup-registry ancora_registry"
+	"ancora-startup-recovery ancora_recovery"
+	"ancora-startup-seal-verifier ancora_seal_verifier"
+	"ancora-startup-deal ancora_deal"
+	"ancora-startup-keyring ancora_keyring"
+	"ancora-startup-pot ancora_pot"
+	"ancora-startup-pot-verifier ancora_pot_verifier"
+	"ancora-startup-pot-auditors ancora_pot_auditors"
 )
 
 echo "Registry channel $REGISTRY, author $AUTHOR, version $VERSION"

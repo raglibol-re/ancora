@@ -10,7 +10,7 @@
 // below MIN_XLM. Warns only on: sample-data mode (the deployment's DEFAULT_DATA_SOURCE), Circle
 // USDC and EURC floats empty (refilled by hand at faucet.circle.com, see docs/ROADMAP.md).
 
-const BASE_URL = process.env.ANCORA_URL ?? "https://ancora-gray.vercel.app";
+const BASE_URL = process.env.ANCORA_URL ?? "https://ancora-startup.vercel.app";
 const HORIZON = "https://horizon-testnet.stellar.org";
 // The operator pays every sponsored fee; one passkey creation can cost up to 300 XLM of rent.
 // Same floor as the health panel in /admin.
