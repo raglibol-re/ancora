@@ -25,7 +25,7 @@ export async function sendToPerson(person: string, notice: Notice): Promise<numb
 	const keys = vapid();
 	if (!keys) return 0;
 	webpush.setVapidDetails(
-		process.env.VAPID_SUBJECT ?? "https://ancora-gray.vercel.app",
+		process.env.VAPID_SUBJECT ?? "https://ancora-startup.vercel.app",
 		keys.publicKey,
 		keys.privateKey,
 	);

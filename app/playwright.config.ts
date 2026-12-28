@@ -19,7 +19,7 @@ export default defineConfig({
 		? [["list"], ["html", { open: "never" }], ["json", { outputFile: "e2e-results.json" }]]
 		: "list",
 	use: {
-		baseURL: process.env.E2E_BASE_URL ?? "https://ancora-gray.vercel.app",
+		baseURL: process.env.E2E_BASE_URL ?? "https://ancora-startup.vercel.app",
 		channel: process.env.E2E_CHANNEL ?? (process.env.CI ? undefined : "msedge"),
 		headless: true,
 		viewport: { width: 1280, height: 800 },

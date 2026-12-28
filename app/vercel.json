@@ -2,7 +2,8 @@
 	"$schema": "https://openapi.vercel.sh/vercel.json",
 	"framework": "vite",
 	"installCommand": "pnpm install --frozen-lockfile",
-	"buildCommand": "pnpm build",
+	"ignoreCommand": "[ \"$ANCORA_STAGE\" != \"startup\" ]",
+	"buildCommand": "{ [ -z \"$DATABASE_URL\" ] || node db/applySchema.mjs; } && pnpm build",
 	"outputDirectory": "dist",
 	"crons": [
 		{
@@ -22,7 +23,7 @@
 			"headers": [
 				{
 					"key": "Content-Security-Policy",
-					"value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ancora-gray.vercel.app https://stellar.creit.tech; connect-src 'self' data: blob: https://soroban-testnet.stellar.org https://horizon-testnet.stellar.org https://testanchor.stellar.org https://api.frankfurter.dev https://crs.aztec.network; worker-src 'self' blob:; frame-src https://albedo.link; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+					"value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ancora-startup.vercel.app https://stellar.creit.tech; connect-src 'self' data: blob: https://soroban-testnet.stellar.org https://horizon-testnet.stellar.org https://testanchor.stellar.org https://api.frankfurter.dev https://crs.aztec.network; worker-src 'self' blob:; frame-src https://albedo.link; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
 				},
 				{
 					"key": "X-Content-Type-Options",
@@ -46,30 +47,6 @@
 					"value": "public, max-age=0, must-revalidate"
 				}
 			]
-		}
-	],
-	"redirects": [
-		{
-			"source": "/:path*",
-			"has": [
-				{
-					"type": "host",
-					"value": "ancora-(?<deployment>.*)-raglibol\\.vercel\\.app"
-				}
-			],
-			"destination": "https://ancora-gray.vercel.app/:path*",
-			"permanent": false
-		},
-		{
-			"source": "/:path*",
-			"has": [
-				{
-					"type": "host",
-					"value": "ancora-raglibol\\.vercel\\.app"
-				}
-			],
-			"destination": "https://ancora-gray.vercel.app/:path*",
-			"permanent": false
 		}
 	]
 }

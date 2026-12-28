@@ -10,9 +10,10 @@ Notable changes to ancora, newest first. The project is in public preview on the
 
 ### Added
 
-- Daily limits on what one internet connection, and everyone together, can use of ancora's network fees, picture storage and records. Beyond them ancora says so and nothing is sent. `/admin` shows the fees of the last 24 hours. Needs `pnpm db:schema` once.
+- Daily limits on what one internet connection, and everyone together, can use of ancora's network fees, picture storage and records. Beyond them ancora says so and nothing is sent. `/admin` shows the fees of the last 24 hours. The build creates the table it needs.
 - A Content Security Policy and related headers: the browser runs only ancora's own scripts and connects only to the services the app uses.
 - The Rules page says next to spending limits up to which amount payments need no approval anyway.
+- The `startup` branch has its own environment, separate from the original on `main`: `docs/STARTUP_BRANCH.md`.
 - Members' devices can send their transactions to Stellar themselves instead of through ancora's server. Off by default; `VITE_SUBMIT_FROM=device` switches a deployment over. The device pays network fees from its own small account, which ancora tops up, and standing orders run when a member opens ancora, with a reminder on the day. See `docs/ARCHITECTURE.md`, *Sending from the device*.
 
 ### Fixed
