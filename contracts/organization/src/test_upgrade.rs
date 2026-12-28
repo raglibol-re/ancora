@@ -1,4 +1,4 @@
-//! Upgrades to the latest `ancora-organization` release on the Stellar Registry.
+//! Upgrades to the latest `ancora-startup-organization` release on the Stellar Registry.
 
 use soroban_sdk::testutils::{Address as _, Ledger, MockAuth, MockAuthInvoke};
 use soroban_sdk::{Address, Bytes, BytesN, Env, IntoVal};
@@ -23,7 +23,10 @@ pub(crate) mod mock_releases {
         }
 
         pub fn fetch_hash(e: Env, wasm_name: String, version: Option<String>) -> BytesN<32> {
-            assert_eq!(wasm_name, String::from_str(&e, "ancora-organization"));
+            assert_eq!(
+                wasm_name,
+                String::from_str(&e, "ancora-startup-organization")
+            );
             assert!(version.is_none(), "organizations only ask for the latest");
             e.storage()
                 .instance()

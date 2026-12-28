@@ -90,7 +90,7 @@ export default apiHandler("POST", async (request) => {
 	const constructorArgs = [
 		new Address(settings.registryContract).toScVal(),
 		new Address(settings.recoveryContract).toScVal(),
-		// The Stellar Registry whose ancora-organization releases it may later move to.
+		// The Stellar Registry whose ancora-startup-organization releases it may later move to.
 		new Address(settings.stellarRegistryContract).toScVal(),
 		symbol(baseCurrency),
 		xdr.ScVal.scvVec(accepted.map(assetSpec)),

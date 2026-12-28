@@ -4,6 +4,8 @@ What someone taking over ancora needs beyond the code: where it runs, how it is 
 
 State as of 24 Dec 2026.
 
+**On the `startup` branch, read [STARTUP_BRANCH.md](STARTUP_BRANCH.md) first:** it has its own app, database, operator and contracts, and the tables below describe the original on `main`.
+
 ## Current state
 
 - **Live:** https://ancora-gray.vercel.app, public preview on the Stellar testnet (protocol 30). Every feature in the README table marked *Real on testnet* runs on ancora's contracts with test money; sample data is the labelled fallback when the testnet or ancora's server doesn't answer.
@@ -49,7 +51,7 @@ All documented in `app/.env.example`; local values live in the gitignored `app/.
 
 **Who sends transactions.** `VITE_SUBMIT_FROM` (Vercel, production and preview): empty or `server` for the relayer, `device` for the members' devices (ARCHITECTURE, *Sending from the device*). Run `cd app && pnpm db:schema` before the first switch to `device`, then redeploy. To go back, set `server` and redeploy; fee keys keep their XLM. The current mode shows in `/admin`. Not yet tried on the public testnet or on real phones.
 
-**Daily limits.** Fees, pictures and records are limited per connection and in total (ARCHITECTURE, *Daily limits*). They work once `cd app && pnpm db:schema` has created the table `daily_usage`; until then `/admin` shows "No limits" on the Relayer card and everything goes through. The nightly end-to-end run uses up part of one connection's share; if it starts failing with 429, raise `DAILY_LIMITS` in `api/_lib/usageLimits.ts`.
+**Daily limits.** Fees, pictures and records are limited per connection and in total (ARCHITECTURE, *Daily limits*). They need a database with the table `daily_usage`, which the build creates; without one `/admin` shows "No limits" on the Relayer card and everything goes through. The nightly end-to-end run uses up part of one connection's share; if it starts failing with 429, raise `DAILY_LIMITS` in `api/_lib/usageLimits.ts`.
 
 **Fee float.** New passes, organizations and payments cost the operator roughly 100 test XLM per new visitor (testnet rent is high; ARCHITECTURE, *Testnet rent*). The XLM float does not refill on its own: top it up from Friendbot with the button in `/admin` when it runs low. It held about 34,000 XLM on 15 Nov.
 
