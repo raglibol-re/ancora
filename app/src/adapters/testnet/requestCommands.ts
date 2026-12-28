@@ -158,8 +158,11 @@ export function createRequestCommands(deps: CommandDeps): RequestCommands {
 		},
 
 		executeRequest: async (orgId, requestId) => {
-			const sent = await deps.sendDecided({ orgId, kind: "request", id: requestId });
-			if (!sent.ok) return sent;
+			const response = await deps.post("/api/due", {
+				organization: orgId,
+				requestId: Number(requestId),
+			});
+			if (!response.ok) return response;
 			await deps.refresh();
 			return ok(undefined);
 		},

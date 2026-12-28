@@ -47,8 +47,6 @@ All documented in `app/.env.example`; local values live in the gitignored `app/.
 
 **Health.** `/api/health` reports the RPC (ledger, protocol, latency, error text) and which test stablecoins can be handed out. `/admin` (passphrase) shows the same plus contract presence, the operator's XLM and stablecoin floats and the relayer's allowed origins.
 
-**Who sends transactions.** `VITE_SUBMIT_FROM` (Vercel, production and preview): empty or `server` for the relayer, `device` for the members' devices (ARCHITECTURE, *Sending from the device*). Run `cd app && pnpm db:schema` before the first switch to `device`, then redeploy. To go back, set `server` and redeploy; fee keys keep their XLM. The current mode shows in `/admin`. Not yet tried on the public testnet or on real phones.
-
 **Fee float.** New passes, organizations and payments cost the operator roughly 100 test XLM per new visitor (testnet rent is high; ARCHITECTURE, *Testnet rent*). The XLM float does not refill on its own: top it up from Friendbot with the button in `/admin` when it runs low. It held about 34,000 XLM on 15 Nov.
 
 **Test money.** Grants come from the operator's float of each accepted stablecoin (`api/test-money.ts`, `api/_lib/testMoney.ts`). Below 500 a grant shrinks to a tenth of the float, and a refill starts in the background:

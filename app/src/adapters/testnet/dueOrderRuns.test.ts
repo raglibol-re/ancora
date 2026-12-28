@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { type DueOrder, DueOrderRuns, ORDER_ATTEMPTS } from "./dueOrderRuns.ts";
 
-const order: DueOrder = { orgId: "CORG", kind: "order", id: "1" };
+const order: DueOrder = { orgId: "CORG", id: "1" };
 const refused = async () => ({ ok: false as const, message: "The RPC didn't answer." });
 const done = async () => ({ ok: true as const });
 
@@ -51,7 +51,7 @@ describe("running due standing orders", () => {
 
 	it("keeps count per order", async () => {
 		const runs = new DueOrderRuns();
-		const other: DueOrder = { orgId: "CORG", kind: "order", id: "2" };
+		const other: DueOrder = { orgId: "CORG", id: "2" };
 		for (let i = 0; i < ORDER_ATTEMPTS; i++) await runs.run([order], refused, () => undefined);
 		const ran: string[] = [];
 		await runs.run(

@@ -1,4 +1,3 @@
-import type { SubmitFrom } from "../../../shared/submitFrom.ts";
 import { listDeployments, testnetConfig } from "../../adapters/testnet/testnetConfig.ts";
 import type { DemoMode } from "../workspace/resolveDataSource.ts";
 
@@ -19,7 +18,7 @@ export type AdminHealth = {
 		floats: { symbol: string; token: string; stroops: string }[];
 		channels: { ready: number; total: number };
 	} | null;
-	relayer: { allowedOrigins: string[]; rpcUrl: string; submitFrom: SubmitFrom };
+	relayer: { allowedOrigins: string[]; rpcUrl: string };
 };
 
 export class AdminError extends Error {

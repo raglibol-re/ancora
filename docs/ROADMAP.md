@@ -39,7 +39,6 @@ The first version was built for HackMeridian 2026 (submitted 26 Oct 2026). Every
 | Platform and operations | Contract releases on the Stellar Registry, governed upgrades | Real on testnet (organizations from 1 Nov 2026) |
 | | Organization names on the Stellar Registry | Real on testnet |
 | | Channel accounts for server transactions | Real on testnet |
-| | Members' devices send their own transactions (`VITE_SUBMIT_FROM=device`) | Built, off by default; tested on a local network only |
 | | Hourly live check, eleven end-to-end flows nightly, nightly encrypted backup | Real |
 | | English and German | Real |
 | | Sample data as fallback | Simulated |

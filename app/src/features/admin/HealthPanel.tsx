@@ -172,11 +172,7 @@ export function HealthPanel({ health, busy, passphrase, onRefresh }: HealthPanel
 				<Card title="Relayer">
 					<dl className={styles.list}>
 						<dt>Endpoint</dt>
-						<dd>
-							{relayer.submitFrom === "device"
-								? "Off: members' devices send themselves and get fee money from /api/fee-key"
-								: "/api/relay (sponsored by the operator)"}
-						</dd>
+						<dd>/api/relay (sponsored by the operator)</dd>
 						<dt>Allowed origins</dt>
 						<dd>{relayer.allowedOrigins.join(", ")}</dd>
 					</dl>
