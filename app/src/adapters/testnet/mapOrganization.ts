@@ -140,7 +140,7 @@ export const CONTRACT_ERROR_MESSAGES: Record<number, string> = {
 	13: "This request can't be declined.",
 	14: "This request can't be executed yet.",
 	15: "This change needs approval now that your organization has enough people.",
-	16: "After this change, nobody could approve large payments or changes anymore.",
+	16: "After this change, nobody could approve large payments or changes anymore. Add someone with the required role first.",
 	17: "There isn't enough money available on the account.",
 	18: "This request doesn't exist.",
 	19: "Only the founder can do this during setup.",
@@ -531,6 +531,7 @@ export function mapOrganization(
 		}),
 		policy: mapPolicy(snapshot.policy),
 		founderId: str(info.founder),
+		setupOver: !snapshot.setupPhase,
 		baseCurrency: currency(info.base_currency),
 		assets,
 		...(snapshot.controls

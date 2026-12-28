@@ -133,6 +133,8 @@ enum DataKey {
     /// The ML-DSA verifier and each member's public key for seals (seal_key.rs).
     SealVerifier,
     SealKey(Address),
+    /// Present once the setup phase is over: the founder's direct rights don't come back.
+    SetupOver,
 }
 
 /// Emitted when the organization starts running a new release.
@@ -406,13 +408,14 @@ impl Organization {
     }
 
     /// Whether only the founder could act: nobody else can satisfy the strictest tier yet, so
-    /// the founder changes members and rules directly, like choosing initial signers.
+    /// the founder changes members and rules directly, like choosing initial signers. Once over,
+    /// it stays over when members leave.
     ///
     /// Auth: none (read).
     pub fn is_setup_phase(e: &Env) -> bool {
         let info = load_info(e);
         let members = ranked(e, &info.roles);
-        rules::is_setup_phase(e, &info.roles, &members, &load_policy(e), &info.founder)
+        in_setup_phase(e, &info, &members, &load_policy(e))
     }
 
     /// Number of requests ever created; ids run from 1 to this number.
@@ -1019,7 +1022,7 @@ impl Organization {
         }
         let members = ranked(e, &info.roles);
         let policy = load_policy(e);
-        if !rules::is_setup_phase(e, &info.roles, &members, &policy, &info.founder) {
+        if !in_setup_phase(e, &info, &members, &policy) {
             return Err(Error::NotInSetupPhase);
         }
         apply_change(e, &info, &change)
@@ -1774,7 +1777,12 @@ fn plan_change(
         rules::can_be_satisfied(e, &info.roles, members, &strictest(policy), None);
     let satisfiable_after =
         rules::can_be_satisfied(e, &roles_after, &after, &strictest(&next_policy), None);
-    if satisfiable_now && !satisfiable_after {
+    // After the setup phase every change is a request, so someone has to be able to make one the
+    // others can approve. Before it, the founder acts directly and needs nobody.
+    let decidable_after = rules::can_be_decided(e, &roles_after, &after, &next_policy);
+    if (satisfiable_now && !satisfiable_after)
+        || (!in_setup_phase(e, info, members, policy) && !decidable_after)
+    {
         return Err(Error::WouldLockAccount);
     }
     Ok((after, next_policy))
@@ -1801,10 +1809,26 @@ fn plan_roles(e: &Env, info: &OrgInfo, roles: &Vec<Symbol>, policy: &Policy) -> 
     rules::validate_policy(policy, roles)
 }
 
+/// Whether the founder may still act alone. Every change to members or rules first records that
+/// the phase is over if it is (`apply_change`), so a later removal can't bring it back.
+pub(crate) fn in_setup_phase(
+    e: &Env,
+    info: &OrgInfo,
+    members: &Vec<rules::Ranked>,
+    policy: &Policy,
+) -> bool {
+    !e.storage().instance().has(&DataKey::SetupOver)
+        && rules::is_setup_phase(e, &info.roles, members, policy, &info.founder)
+}
+
 fn apply_change(e: &Env, info: &OrgInfo, change: &Change) -> Result<(), Error> {
     let members = ranked(e, &info.roles);
     let policy = load_policy(e);
     let (_, next_policy) = plan_change(e, info, &members, &policy, change)?;
+    // Recorded before the change, so organizations from before this flag are covered as well.
+    if !in_setup_phase(e, info, &members, &policy) {
+        e.storage().instance().set(&DataKey::SetupOver, &true);
+    }
     let registry = RegistryClient::new(e, &info.registry);
     let me = e.current_contract_address();
     match change {
