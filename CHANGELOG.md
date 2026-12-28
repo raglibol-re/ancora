@@ -10,7 +10,7 @@ Notable changes to ancora, newest first. The project is in public preview on the
 
 ### Fixed
 
-- The founder's direct rights end for good with the setup phase (contract release 0.12.0). Before, they came back when members left and too few approvers remained. A change that would leave nobody able to approve anything is now refused; add a replacement first. Applies to new organizations once the contract is released, and to existing ones after they upgrade.
+- The founder's direct rights end for good with the setup phase. Before, they came back when members left and too few approvers remained. A change that would leave nobody able to approve anything is now refused; add a replacement first. Applies to new organizations once the contract is released, and to existing ones after they upgrade.
 
 ## 2026-12-24
 

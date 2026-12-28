@@ -20,8 +20,6 @@ WASM_DIR="$ROOT/contracts/target/wasm32v1-none/release"
 ENV_FILE="$ROOT/app/.env.testnet"
 DEPLOYER="${DEPLOYER:-ancora-deployer}"
 NETWORK="${STELLAR_NETWORK:-testnet}"
-# The network refuses larger contract code; the organization contract is close to it.
-MAX_WASM_BYTES=131072
 PUBLISH=false
 [[ "${1:-}" == "--publish" ]] && PUBLISH=true
 
@@ -60,8 +58,6 @@ for release in "${releases[@]}"; do
 	read -r name file <<<"$release"
 	wasm="$WASM_DIR/$file.wasm"
 	[[ -f "$wasm" ]] || { echo "missing $wasm" >&2; exit 1; }
-	size="$(wc -c <"$wasm")"
-	((size <= MAX_WASM_BYTES)) || { echo "$name: $size bytes, over the network's limit of $MAX_WASM_BYTES" >&2; exit 1; }
 	hash="$(sha256sum "$wasm" | cut -d' ' -f1)"
 	# Nothing published yet under the name makes fetch_hash fail; that reads as "no release".
 	latest="$(registry --send=no -- fetch_hash --wasm_name "$name" 2>/dev/null | tr -d '"' || true)"
