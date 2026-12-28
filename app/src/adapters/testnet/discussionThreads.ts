@@ -1,6 +1,6 @@
 import type { DiscussionEntry } from "../../domain/discussion.ts";
 
-// Discussion threads live on ancora's server, not on Stellar. They are read when a screen that
+// Discussion threads live on akkeri's server, not on Stellar. They are read when a screen that
 // shows requests opens, not with every refresh, and kept here per organization meanwhile.
 
 export type Threads = Readonly<Record<string, readonly DiscussionEntry[]>>;
@@ -18,7 +18,7 @@ export function byRequest(entries: readonly DiscussionEntry[]): Threads {
 	return threads;
 }
 
-/** An organization's entries from ancora's server; null when it didn't answer with them. */
+/** An organization's entries from akkeri's server; null when it didn't answer with them. */
 export async function fetchDiscussionEntries(orgId: string): Promise<DiscussionEntry[] | null> {
 	const response = await fetch(`/api/discussions?org=${encodeURIComponent(orgId)}`).catch(
 		() => null,

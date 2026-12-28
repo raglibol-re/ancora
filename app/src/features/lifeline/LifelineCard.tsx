@@ -255,9 +255,9 @@ function PlanForm({ initial, people, allowTyping, busy, onCancel, onSave }: Plan
 				{allowTyping && (
 					<div className={styles.row}>
 						<Field
-							label={t("Add a guardian by ancora ID")}
+							label={t("Add a guardian by akkeri ID")}
 							htmlFor="guardian-id"
-							hint={t("Anyone with an ancora pass, also outside your organizations.")}
+							hint={t("Anyone with an akkeri pass, also outside your organizations.")}
 						>
 							<input
 								id="guardian-id"

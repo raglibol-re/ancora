@@ -5,7 +5,7 @@ import type { PersonId, RuleError } from "../../domain/rules/model.ts";
 import type { DiscussionThreads } from "./discussionThreads.ts";
 import { postToServer } from "./serverRoutes.ts";
 
-// Discussions on requests, kept on ancora's server (they are not on-chain).
+// Discussions on requests, kept on akkeri's server (they are not on-chain).
 
 type Deps = {
 	threads: DiscussionThreads;
@@ -44,7 +44,7 @@ export function createDiscussionSupport(deps: Deps): DiscussionSupport {
 			if (changed) deps.show();
 			return complete
 				? ok(undefined)
-				: deps.failed("The discussion couldn't be loaded from ancora's server. Try again shortly.");
+				: deps.failed("The discussion couldn't be loaded from akkeri's server. Try again shortly.");
 		},
 		post: async (orgId, requestId, actorId, entry) => {
 			const text = await deps.protectNote(orgId, actorId, entry.text, false);

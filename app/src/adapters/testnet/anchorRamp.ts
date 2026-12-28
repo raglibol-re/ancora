@@ -7,7 +7,7 @@ import { assetName, signWithWallet } from "./walletFunding.ts";
 
 // A Stellar anchor is the bridge between a bank and Stellar. It publishes its endpoints in
 // stellar.toml (SEP-1), signs people in with their wallet key (SEP-10) and hosts its own
-// deposit and withdrawal forms (SEP-24). ancora never sees bank details: the anchor's form
+// deposit and withdrawal forms (SEP-24). akkeri never sees bank details: the anchor's form
 // opens in its own window and the wallet only signs a sign-in challenge. On testnet the SDF
 // test anchor pays out test USDC; a licensed anchor would do the same with euros.
 
@@ -142,7 +142,7 @@ async function interactive(
 		}
 		const body = (await response.json()) as { type?: string; url?: string; id?: string };
 		if (body.type !== "interactive_customer_info_needed" || !body.url || !body.id) {
-			return failed("The anchor answered in a way ancora doesn't understand.");
+			return failed("The anchor answered in a way akkeri doesn't understand.");
 		}
 		return ok({ id: body.id, url: body.url });
 	} catch (error) {

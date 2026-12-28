@@ -1,6 +1,6 @@
 name: Backup
 
-# Nightly copy of ancora's off-chain records (Neon Postgres; money, rules and requests are on
+# Nightly copy of akkeri's off-chain records (Neon Postgres; money, rules and requests are on
 # Stellar). The rows are exported to JSON, compressed and encrypted with BACKUP_PASSPHRASE, since
 # workflow artifacts of a public repository can be downloaded by any GitHub user. Restore steps:
 # docs/ARCHITECTURE.md#backups. See docs/DECISIONS.md (2026-11-15).

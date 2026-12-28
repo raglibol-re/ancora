@@ -74,5 +74,5 @@ export const utilityItems: readonly NavItem[] = [
 		inTabBar: false,
 	},
 	{ to: "/app/audit", label: msg("Audit"), icon: <ApprovalsIcon />, inTabBar: false },
-	{ to: "/", label: msg("About ancora"), icon: <CompassIcon />, inTabBar: false },
+	{ to: "/", label: msg("About akkeri"), icon: <CompassIcon />, inTabBar: false },
 ];

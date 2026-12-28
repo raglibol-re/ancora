@@ -1,9 +1,9 @@
-//! ancora confidential pot verifier.
+//! akkeri confidential pot verifier.
 //!
 //! OpenZeppelin's UltraHonk verifier registry (stellar-confidential 0.8.0) with its keys fixed
 //! at deployment: the constructor registers the verification keys of the five core circuits,
 //! built into this Wasm from the circuits OpenZeppelin pinned (nargo 1.0.0-beta.11, bb 0.87.0),
-//! and nothing can register or replace a key afterwards. No admin, so nobody (ancora included)
+//! and nothing can register or replace a key afterwards. No admin, so nobody (akkeri included)
 //! can swap in a key that would accept forged proofs; a new circuit release is a new deployment.
 #![no_std]
 

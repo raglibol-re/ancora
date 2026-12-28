@@ -115,7 +115,7 @@ function WardRow({ ward, onChanged }: { ward: Protected; onChanged: () => void }
 			) : starting ? (
 				<form className={styles.form} onSubmit={start}>
 					<Field
-						label={t("{name}'s new ancora ID", { name: person.name })}
+						label={t("{name}'s new akkeri ID", { name: person.name })}
 						htmlFor={`successor-${ward.personId}`}
 						hint={t(
 							"Ask them to read it from their new pass (starts with C). Check it's really them.",

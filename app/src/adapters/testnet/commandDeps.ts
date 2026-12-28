@@ -15,7 +15,7 @@ export type CommandDeps = {
 	account: (orgId: string) => OrgAccount | undefined;
 	/** Calls a contract through the person's account, then reads the chain again. */
 	invoke: (target: string, fn: string, args: xdr.ScVal[]) => Promise<Result<void, RuleError>>;
-	/** Calls one of ancora's own routes. */
+	/** Calls one of akkeri's own routes. */
 	post: <T = unknown>(path: string, body: Record<string, unknown>) => Promise<Result<T, RuleError>>;
 	/** Sends a call that was decided already and needs no signature. */
 	sendDecided: (call: DecidedCall) => Promise<Result<void, RuleError>>;

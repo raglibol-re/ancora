@@ -10,15 +10,11 @@ export default defineConfig({
 		react(),
 		VitePWA({
 			registerType: "autoUpdate",
-			includeAssets: [
-				"brand/favicon.svg",
-				"brand/mark-on-dark.svg",
-				"brand/apple-touch-icon-180.png",
-			],
+			includeAssets: ["brand/favicon.svg", "brand/apple-touch-icon-180.png"],
 			manifest: {
 				id: "/app",
-				name: "ancora",
-				short_name: "ancora",
+				name: "akkeri",
+				short_name: "akkeri",
 				description: "The business account your organization controls.",
 				lang: "en",
 				dir: "ltr",
@@ -28,7 +24,7 @@ export default defineConfig({
 				display: "standalone",
 				background_color: nightBlue,
 				theme_color: nightBlue,
-				// Final brand exports from /design/brand (see its README for the size cuts).
+				// Placeholder tiles (the wordmark's "a") until akkeri has a mark of its own.
 				icons: [
 					{ src: "/brand/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
 					{ src: "/brand/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

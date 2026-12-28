@@ -31,7 +31,7 @@ export function LandingPage() {
 	// Set again in the new language after a switch.
 	useEffect(() => {
 		document.documentElement.lang = language;
-		document.title = t("ancora: the business account your organization controls");
+		document.title = t("akkeri: the business account your organization controls");
 	}, [language, t]);
 
 	return (
@@ -58,7 +58,7 @@ export function LandingPage() {
 					<span className={sections.previewTag}>{t("Preview")}</span>
 					<span>
 						{t(
-							"ancora runs on the Stellar test network with test money while we prepare for launch.",
+							"akkeri runs on the Stellar test network with test money while we prepare for launch.",
 						)}
 					</span>
 					<a href="#launch">{t("Path to launch")}</a>
@@ -164,7 +164,7 @@ export function LandingPage() {
 							<h3>{t("OpenZeppelin smart accounts")}</h3>
 							<p>
 								{t(
-									"Your passkey signs through an audited smart account; the private key never leaves your device. ancora's operator sponsors fees and holds no role anywhere.",
+									"Your passkey signs through an audited smart account; the private key never leaves your device. akkeri's operator sponsors fees and holds no role anywhere.",
 								)}
 							</p>
 						</article>
@@ -180,7 +180,7 @@ export function LandingPage() {
 							<h3>{t("Non-custodial by design")}</h3>
 							<p>
 								{t(
-									"Nobody but the organization controls its money: ancora holds no key to any account. ancora runs on the Stellar test network today; mainnet follows an external security review.",
+									"Nobody but the organization controls its money: akkeri holds no key to any account. akkeri runs on the Stellar test network today; mainnet follows an external security review.",
 								)}
 							</p>
 						</article>
@@ -219,7 +219,7 @@ export function LandingPage() {
 				</nav>
 				<p className={styles.legal}>
 					{t(
-						"© 2026 ancora. ancora is not a bank; balances are not deposit-insured. Currently on the Stellar test network with test money. Licensed payment partners handle bank transfers.",
+						"© 2026 akkeri. akkeri is not a bank; balances are not deposit-insured. Currently on the Stellar test network with test money. Licensed payment partners handle bank transfers.",
 					)}
 				</p>
 			</footer>

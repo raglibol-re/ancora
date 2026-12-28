@@ -4,7 +4,7 @@ import { address, text } from "./scv.ts";
 
 // The Stellar Registry (stellar-registry/contracts): `register_contract(name, address, owner)`
 // names an existing contract, `fetch_contract_id(name)` resolves a name and fails when it is
-// free. ancora registers organizations in the registry's open ("unverified") channel, whose
+// free. akkeri registers organizations in the registry's open ("unverified") channel, whose
 // contract id comes from config; the verified root channel needs the registry's manager.
 
 /** Where `name` points, or null when it is free. */

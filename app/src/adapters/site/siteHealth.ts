@@ -30,7 +30,7 @@ export function saveCachedHealth(storage: KeyValueStorage | null, health: SiteHe
 	}
 }
 
-/** Asks ancora's own server for the site demo mode and whether the Stellar RPC answers. */
+/** Asks akkeri's own server for the site demo mode and whether the Stellar RPC answers. */
 export async function fetchSiteHealth(): Promise<SiteHealth> {
 	try {
 		const response = await fetch("/api/health", {

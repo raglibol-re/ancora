@@ -3,7 +3,7 @@ import { createPass, foundOrganization, stamp } from "./steps.ts";
 import { addVirtualPasskey } from "./virtualPasskey.ts";
 
 // A name for the treasury on the real Stellar Registry: the founder checks a name, registers it
-// with their passkey, and ancora's server remembers it (the registry only resolves names to
+// with their passkey, and akkeri's server remembers it (the registry only resolves names to
 // contracts), so it is still there after a reload and verified against the registry.
 
 const founderName = `E2E registry founder ${stamp}`;

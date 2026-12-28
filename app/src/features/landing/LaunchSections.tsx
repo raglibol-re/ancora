@@ -4,7 +4,7 @@ import page from "./LandingPage.module.css";
 import styles from "./LandingSections.module.css";
 import { faqs, milestones, PILOT_EMAIL, PILOT_REQUEST, ROADMAP } from "./landingContent.ts";
 
-/** Where ancora stands today and what has to happen before real money. */
+/** Where akkeri stands today and what has to happen before real money. */
 export function LaunchPathSection() {
 	const t = useT();
 	return (

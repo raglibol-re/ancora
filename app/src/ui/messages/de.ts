@@ -1,9 +1,9 @@
 // German for every English text passed to t() (ui/i18n.ts), addressing people with "Sie".
-// ancora stays lowercase, as in English. i18n.test.ts checks nothing used in the code is missing.
+// akkeri stays lowercase, as in English. i18n.test.ts checks nothing used in the code is missing.
 
 export const de: Readonly<Record<string, string>> = {
 	Language: "Sprache",
-	"Welcome to ancora": "Willkommen bei ancora",
+	"Welcome to akkeri": "Willkommen bei akkeri",
 	"Your passkey is your login. It creates your own account on Stellar, which represents you in every organization you join. No seed phrase, no password, fees are sponsored.":
 		"Ihr Passkey ist Ihr Login. Er legt Ihr eigenes Konto auf Stellar an, das Sie in jeder Organisation vertritt, der Sie beitreten. Keine Seed-Phrase, kein Passwort, die Gebühren werden übernommen.",
 	"Your name": "Ihr Name",
@@ -20,8 +20,8 @@ export const de: Readonly<Record<string, string>> = {
 		"Pass verloren? Erstellen Sie oben einen neuen und öffnen Sie dann Ihr Pass → „Alten Pass wiederherstellen“: Die von Ihnen benannten Vertrauenspersonen bestätigen den neuen Pass, und Ihre Positionen gehen auf ihn über.",
 	"Look around with sample data instead": "Stattdessen mit Beispieldaten umsehen",
 	"Your passkey is your account": "Ihr Passkey ist Ihr Konto",
-	"Face ID or a fingerprint creates your own account on Stellar. Its address is your ancora ID: one identity for every organization you belong to, no seed phrase to lose.":
-		"Face ID oder ein Fingerabdruck legt Ihr eigenes Konto auf Stellar an. Seine Adresse ist Ihre ancora-ID: eine Identität für jede Organisation, zu der Sie gehören, ohne Seed-Phrase, die verloren gehen kann.",
+	"Face ID or a fingerprint creates your own account on Stellar. Its address is your akkeri ID: one identity for every organization you belong to, no seed phrase to lose.":
+		"Face ID oder ein Fingerabdruck legt Ihr eigenes Konto auf Stellar an. Seine Adresse ist Ihre akkeri-ID: eine Identität für jede Organisation, zu der Sie gehören, ohne Seed-Phrase, die verloren gehen kann.",
 	"Rules the organization enforces itself": "Regeln, die die Organisation selbst durchsetzt",
 	"Each organization is its own contract. Approval tiers, four-eyes, objection windows and new-recipient checks run on-chain, and the rules are one readable document whose fingerprint the contract stores.":
 		"Jede Organisation ist ein eigener Vertrag. Freigabestufen, Vier-Augen-Prinzip, Einspruchsfristen und Prüfungen neuer Empfänger laufen on-chain, und die Regeln sind ein lesbares Dokument, dessen Fingerabdruck der Vertrag speichert.",
@@ -38,11 +38,11 @@ export const de: Readonly<Record<string, string>> = {
 	"Reasons for and against, questions and comments on every request, with thumbs up and down. Approvers see what the group thinks before they sign.":
 		"Gründe dafür und dagegen, Fragen und Kommentare zu jeder Anfrage, mit Daumen hoch und runter. Wer freigibt, sieht vor der Unterschrift, was die Gruppe denkt.",
 	"Create your passkey": "Passkey erstellen",
-	"Thirty seconds, no app store, no seed phrase. Your pass shows your ancora ID and a QR code others use to invite you.":
-		"Dreißig Sekunden, kein App Store, keine Seed-Phrase. Ihr Pass zeigt Ihre ancora-ID und einen QR-Code, mit dem andere Sie einladen.",
+	"Thirty seconds, no app store, no seed phrase. Your pass shows your akkeri ID and a QR code others use to invite you.":
+		"Dreißig Sekunden, kein App Store, keine Seed-Phrase. Ihr Pass zeigt Ihre akkeri-ID und einen QR-Code, mit dem andere Sie einladen.",
 	"Create or join an organization": "Organisation gründen oder beitreten",
-	"Pick a template (club, company, team), the currency of the rules and the stablecoins you accept. Invite people by their ancora ID.":
-		"Wählen Sie eine Vorlage (Verein, Unternehmen, Team), die Währung der Regeln und die Stablecoins, die Sie annehmen. Laden Sie Personen über ihre ancora-ID ein.",
+	"Pick a template (club, company, team), the currency of the rules and the stablecoins you accept. Invite people by their akkeri ID.":
+		"Wählen Sie eine Vorlage (Verein, Unternehmen, Team), die Währung der Regeln und die Stablecoins, die Sie annehmen. Laden Sie Personen über ihre akkeri-ID ein.",
 	"Pay, approve, earn": "Zahlen, freigeben, Erträge erzielen",
 	"Send money from your wallet or any Stellar wallet, approve on the go, keep the rest in the Reserve. Fees are sponsored.":
 		"Senden Sie Geld aus Ihrer Wallet oder jeder Stellar-Wallet, geben Sie unterwegs frei, und halten Sie den Rest in der Reserve. Die Gebühren werden übernommen.",
@@ -50,8 +50,8 @@ export const de: Readonly<Record<string, string>> = {
 	"$ USDC": "$ USDC",
 	"Rules on-chain": "Regeln on-chain",
 	"⚓ Stellar": "⚓ Stellar",
-	"ancora: the business account your organization controls":
-		"ancora: das Geschäftskonto, das Ihre Organisation selbst steuert",
+	"akkeri: the business account your organization controls":
+		"akkeri: das Geschäftskonto, das Ihre Organisation selbst steuert",
 	Sections: "Abschnitte",
 	Features: "Funktionen",
 	"How it works": "So funktioniert es",
@@ -70,8 +70,8 @@ export const de: Readonly<Record<string, string>> = {
 		"Alles, was eine Organisation von ihrem Konto braucht",
 	"Built on what Stellar already has": "Gebaut auf dem, was Stellar schon bietet",
 	"OpenZeppelin smart accounts": "OpenZeppelin Smart Accounts",
-	"Your passkey signs through an audited smart account; the private key never leaves your device. ancora's operator sponsors fees and holds no role anywhere.":
-		"Ihr Passkey signiert über einen geprüften Smart Account; der private Schlüssel verlässt Ihr Gerät nie. Der Betreiber von ancora übernimmt die Gebühren und hat nirgends eine Rolle.",
+	"Your passkey signs through an audited smart account; the private key never leaves your device. akkeri's operator sponsors fees and holds no role anywhere.":
+		"Ihr Passkey signiert über einen geprüften Smart Account; der private Schlüssel verlässt Ihr Gerät nie. Der Betreiber von akkeri übernimmt die Gebühren und hat nirgends eine Rolle.",
 	"Verifiable rules": "Überprüfbare Regeln",
 	"Approval rules are a canonical document. The organization contract stores its SHA-256, so anyone can check that what you read is what it enforces.":
 		"Freigaberegeln sind ein kanonisches Dokument. Der Vertrag der Organisation speichert seinen SHA-256-Wert, sodass jede Person prüfen kann, dass das, was Sie lesen, auch durchgesetzt wird.",
@@ -112,11 +112,11 @@ export const de: Readonly<Record<string, string>> = {
 	Rules: "Regeln",
 	"Network & data": "Netzwerk & Daten",
 	Audit: "Prüfung",
-	"About ancora": "Über ancora",
+	"About akkeri": "Über akkeri",
 	"This page doesn't exist.": "Diese Seite gibt es nicht.",
 	"Check the address, or go back to your account.":
 		"Prüfen Sie die Adresse oder kehren Sie zu Ihrem Konto zurück.",
-	"Open ancora": "ancora öffnen",
+	"Open akkeri": "akkeri öffnen",
 	"No organization yet": "Noch keine Organisation",
 	"Create an organization to get an account, set your rules and invite your people.":
 		"Gründen Sie eine Organisation, um ein Konto zu erhalten, Ihre Regeln festzulegen und Ihre Leute einzuladen.",
@@ -165,8 +165,8 @@ export const de: Readonly<Record<string, string>> = {
 	Description: "Beschreibung",
 	Reference: "Verwendungszweck",
 	Amount: "Betrag",
-	"ancora is not a bank; balances are not deposit-insured. Amounts are in each asset's own currency. Reserve moves stay inside the organization and count in neither direction.":
-		"ancora ist keine Bank; Guthaben unterliegen keiner Einlagensicherung. Beträge stehen in der Währung des jeweiligen Stablecoins. Bewegungen der Reserve bleiben in der Organisation und zählen in keine Richtung.",
+	"akkeri is not a bank; balances are not deposit-insured. Amounts are in each asset's own currency. Reserve moves stay inside the organization and count in neither direction.":
+		"akkeri ist keine Bank; Guthaben unterliegen keiner Einlagensicherung. Beträge stehen in der Währung des jeweiligen Stablecoins. Bewegungen der Reserve bleiben in der Organisation und zählen in keine Richtung.",
 	"Payments and changes in {organization}.": "Zahlungen und Änderungen in {organization}.",
 	"Show requests": "Anfragen anzeigen",
 	Open: "Offen",
@@ -233,8 +233,8 @@ export const de: Readonly<Record<string, string>> = {
 		"Kopieren fehlgeschlagen. Markieren Sie die Adresse und kopieren Sie sie von Hand.",
 	"Add {asset}": "{asset} hinzufügen",
 	"From your wallet": "Aus Ihrer Wallet",
-	"Freighter, Hana, xBull or Albedo on testnet. ancora prepares the transfer to the organization's contract; your wallet only signs it.":
-		"Freighter, Hana, xBull oder Albedo im Testnet. ancora bereitet die Überweisung an den Vertrag der Organisation vor; Ihre Wallet signiert sie nur.",
+	"Freighter, Hana, xBull or Albedo on testnet. akkeri prepares the transfer to the organization's contract; your wallet only signs it.":
+		"Freighter, Hana, xBull oder Albedo im Testnet. akkeri bereitet die Überweisung an den Vertrag der Organisation vor; Ihre Wallet signiert sie nur.",
 	Disconnect: "Trennen",
 	"Amount ({currency})": "Betrag ({currency})",
 	"Waiting for your wallet…": "Warte auf Ihre Wallet…",
@@ -341,18 +341,18 @@ export const de: Readonly<Record<string, string>> = {
 	"Optional. The payment counts against this budget; beyond it the rules escalate or refuse.":
 		"Optional. Die Zahlung zählt gegen dieses Budget; darüber hinaus verschärfen die Regeln die Freigabe oder lehnen ab.",
 	Repeat: "Wiederholen",
-	"A standing order goes out when a member opens ancora on or after its day; every run follows the rules like a one-off payment. Turn on notifications to be reminded.":
-		"Ein Dauerauftrag geht hinaus, sobald ein Mitglied ancora am Fälligkeitstag oder danach öffnet; jede Ausführung folgt den Regeln wie eine Einzelzahlung. Schalten Sie Mitteilungen ein, um erinnert zu werden.",
+	"A standing order goes out when a member opens akkeri on or after its day; every run follows the rules like a one-off payment. Turn on notifications to be reminded.":
+		"Ein Dauerauftrag geht hinaus, sobald ein Mitglied akkeri am Fälligkeitstag oder danach öffnet; jede Ausführung folgt den Regeln wie eine Einzelzahlung. Schalten Sie Mitteilungen ein, um erinnert zu werden.",
 	"Sent from this device": "Von diesem Gerät gesendet",
-	"This device sends your transactions to Stellar itself. It pays the network fees from its own small account, which ancora tops up. That account can't move your organization's money.":
-		"Dieses Gerät sendet Ihre Transaktionen selbst an Stellar. Die Netzwerkgebühren zahlt es aus einem eigenen kleinen Konto, das ancora auffüllt. Dieses Konto kann das Geld Ihrer Organisation nicht bewegen.",
+	"This device sends your transactions to Stellar itself. It pays the network fees from its own small account, which akkeri tops up. That account can't move your organization's money.":
+		"Dieses Gerät sendet Ihre Transaktionen selbst an Stellar. Die Netzwerkgebühren zahlt es aus einem eigenen kleinen Konto, das akkeri auffüllt. Dieses Konto kann das Geld Ihrer Organisation nicht bewegen.",
 	"Fee account of this device": "Gebührenkonto dieses Geräts",
 	"Too many pictures were uploaded today, so this one wasn't stored. Try again tomorrow.":
 		"Heute wurden zu viele Bilder hochgeladen, deshalb wurde dieses nicht gespeichert. Versuchen Sie es morgen wieder.",
 	"Too many entries were saved today, so this one wasn't. Try again tomorrow.":
 		"Heute wurden zu viele Einträge gespeichert, deshalb wurde dieser nicht gespeichert. Versuchen Sie es morgen wieder.",
-	"ancora's budget for network fees is used up for today. Try again tomorrow.":
-		"Das Budget von ancora für Netzwerkgebühren ist für heute aufgebraucht. Versuchen Sie es morgen wieder.",
+	"akkeri's budget for network fees is used up for today. Try again tomorrow.":
+		"Das Budget von akkeri für Netzwerkgebühren ist für heute aufgebraucht. Versuchen Sie es morgen wieder.",
 	"This device has too little for the network fee. Try again in a moment.":
 		"Dieses Gerät hat zu wenig für die Netzwerkgebühr. Versuchen Sie es gleich noch einmal.",
 	"A standing order pays again on schedule; every run follows the rules like a one-off payment.":
@@ -473,7 +473,7 @@ export const de: Readonly<Record<string, string>> = {
 	"Read an organization's requests and recipients as its auditor. Its members add you and share access; you can't change anything.":
 		"Lesen Sie als Prüfer die Anfragen und Empfänger einer Organisation. Ihre Mitglieder fügen Sie hinzu und teilen den Zugang; Sie können nichts ändern.",
 	"Your part": "Ihr Teil",
-	"Give the organization your ancora ID,": "Geben Sie der Organisation Ihre ancora-ID,",
+	"Give the organization your akkeri ID,": "Geben Sie der Organisation Ihre akkeri-ID,",
 	", and set up this device so they can share their key with you.":
 		", und richten Sie dieses Gerät ein, damit sie ihren Schlüssel mit Ihnen teilen kann.",
 	"Set up private details on this device": "Vertrauliche Angaben auf diesem Gerät einrichten",
@@ -538,8 +538,8 @@ export const de: Readonly<Record<string, string>> = {
 		"Freigabe angefragt: Die Vereinbarung geht raus, sobald Ihre Regeln erfüllt sind.",
 	"Propose a deal": "Vereinbarung vorschlagen",
 	"Other organization": "Andere Organisation",
-	"Their account address, from their Settings. ancora names come later.":
-		"Ihre Kontoadresse, aus ihren Einstellungen. ancora-Namen kommen später.",
+	"Their account address, from their Settings. akkeri names come later.":
+		"Ihre Kontoadresse, aus ihren Einstellungen. akkeri-Namen kommen später.",
 	"Paid in": "Bezahlt in",
 	"Milestone {number}": "Meilenstein {number}",
 	"Design delivered": "Entwurf geliefert",
@@ -613,7 +613,7 @@ export const de: Readonly<Record<string, string>> = {
 		"Wiederherstellung des Passes von {name} begonnen; Ihre Bestätigung zählt.",
 	"You confirmed {name}'s new pass.": "Sie haben den neuen Pass von {name} bestätigt.",
 	"Confirm this new pass": "Diesen neuen Pass bestätigen",
-	"{name}'s new ancora ID": "Neue ancora-ID von {name}",
+	"{name}'s new akkeri ID": "Neue akkeri-ID von {name}",
 	"Ask them to read it from their new pass (starts with C). Check it's really them.":
 		"Lassen Sie sie von ihrem neuen Pass vorlesen (beginnt mit C). Prüfen Sie, dass es wirklich die Person ist.",
 	"Start recovery": "Wiederherstellung beginnen",
@@ -633,9 +633,9 @@ export const de: Readonly<Record<string, string>> = {
 	"Remove plan": "Plan entfernen",
 	"Your recovery plan is saved.": "Ihr Wiederherstellungsplan ist gespeichert.",
 	Remove: "Entfernen",
-	"Add a guardian by ancora ID": "Vertrauensperson per ancora-ID hinzufügen",
-	"Anyone with an ancora pass, also outside your organizations.":
-		"Jede Person mit einem ancora-Pass, auch außerhalb Ihrer Organisationen.",
+	"Add a guardian by akkeri ID": "Vertrauensperson per akkeri-ID hinzufügen",
+	"Anyone with an akkeri pass, also outside your organizations.":
+		"Jede Person mit einem akkeri-Pass, auch außerhalb Ihrer Organisationen.",
 	"Confirmations needed": "Nötige Bestätigungen",
 	"Waiting period": "Wartezeit",
 	"Time you have to cancel a claim that isn't yours.":
@@ -643,11 +643,11 @@ export const de: Readonly<Record<string, string>> = {
 	"Save plan": "Plan speichern",
 	"Your positions moved to this pass.": "Ihre Positionen sind auf diesen Pass übergegangen.",
 	"Recover an old pass": "Alten Pass wiederherstellen",
-	"Lost your previous pass? Give its ancora ID to the guardians you had named; they confirm this new pass (":
-		"Ihren bisherigen Pass verloren? Nennen Sie seine ancora-ID den Vertrauenspersonen, die Sie benannt hatten; sie bestätigen diesen neuen Pass (",
+	"Lost your previous pass? Give its akkeri ID to the guardians you had named; they confirm this new pass (":
+		"Ihren bisherigen Pass verloren? Nennen Sie seine akkeri-ID den Vertrauenspersonen, die Sie benannt hatten; sie bestätigen diesen neuen Pass (",
 	"). Once enough have confirmed and the waiting period is over, complete the recovery here: your positions in every organization move to this pass.":
 		"). Sobald genug bestätigt haben und die Wartezeit vorbei ist, schließen Sie die Wiederherstellung hier ab: Ihre Positionen in jeder Organisation gehen auf diesen Pass über.",
-	"Old ancora ID": "Alte ancora-ID",
+	"Old akkeri ID": "Alte akkeri-ID",
 	"Check status": "Status prüfen",
 	"Hand over remaining positions": "Restliche Positionen übergeben",
 	"Complete recovery": "Wiederherstellung abschließen",
@@ -703,8 +703,8 @@ export const de: Readonly<Record<string, string>> = {
 	"Pick at least one asset the organization accepts.":
 		"Wählen Sie mindestens eine Währung, die die Organisation annimmt.",
 	"Create {name}": "{name} gründen",
-	"Organization created on Stellar. Invite your people by their ancora ID next.":
-		"Organisation auf Stellar gegründet. Laden Sie als Nächstes Ihre Leute über ihre ancora-ID ein.",
+	"Organization created on Stellar. Invite your people by their akkeri ID next.":
+		"Organisation auf Stellar gegründet. Laden Sie als Nächstes Ihre Leute über ihre akkeri-ID ein.",
 	"Organization created. Add your people next.":
 		"Organisation gegründet. Fügen Sie als Nächstes Ihre Leute hinzu.",
 	"Deploys the organization's own contract on Stellar testnet with you as its founder. Fees are sponsored; no signature needed for this step.":
@@ -815,7 +815,7 @@ export const de: Readonly<Record<string, string>> = {
 	"Copy backup code": "Sicherungscode kopieren",
 	"Show backup code": "Sicherungscode anzeigen",
 	"Restore from a backup code": "Aus einem Sicherungscode wiederherstellen",
-	"ancora-keys-1.…": "ancora-keys-1.…",
+	"akkeri-keys-1.…": "akkeri-keys-1.…",
 	"Restore keys": "Schlüssel wiederherstellen",
 	"Private details read again on this device.":
 		"Vertrauliche Angaben sind auf diesem Gerät wieder lesbar.",
@@ -850,22 +850,22 @@ export const de: Readonly<Record<string, string>> = {
 	"Notifications are off.": "Benachrichtigungen sind aus.",
 	"Notifications are on.": "Benachrichtigungen sind an.",
 	Notifications: "Benachrichtigungen",
-	"ancora tells this device when a payment or change waits for your approval, when your request went through or was declined, and when a guardian starts recovering your pass.":
-		"ancora benachrichtigt dieses Gerät, wenn eine Zahlung oder Änderung auf Ihre Freigabe wartet, wenn Ihre Anfrage durchging oder abgelehnt wurde und wenn eine Vertrauensperson beginnt, Ihren Pass wiederherzustellen.",
+	"akkeri tells this device when a payment or change waits for your approval, when your request went through or was declined, and when a guardian starts recovering your pass.":
+		"akkeri benachrichtigt dieses Gerät, wenn eine Zahlung oder Änderung auf Ihre Freigabe wartet, wenn Ihre Anfrage durchging oder abgelehnt wurde und wenn eine Vertrauensperson beginnt, Ihren Pass wiederherzustellen.",
 	"Turn off on this device": "Auf diesem Gerät ausschalten",
 	"Turn on for this device": "Für dieses Gerät einschalten",
-	"Your ancora ID is copied. Share it to get invited.":
-		"Ihre ancora-ID ist kopiert. Teilen Sie sie, um eingeladen zu werden.",
+	"Your akkeri ID is copied. Share it to get invited.":
+		"Ihre akkeri-ID ist kopiert. Teilen Sie sie, um eingeladen zu werden.",
 	"Couldn't copy. Select the ID and copy it by hand.":
 		"Kopieren fehlgeschlagen. Markieren Sie die ID und kopieren Sie sie von Hand.",
-	"Your ancora pass": "Ihr ancora-Pass",
-	"ancora pass": "ancora-Pass",
+	"Your akkeri pass": "Ihr akkeri-Pass",
+	"akkeri pass": "akkeri-Pass",
 	"Account on Stellar, secured by your passkey": "Konto auf Stellar, gesichert durch Ihren Passkey",
 	"Sample person": "Beispielperson",
-	"ancora ID": "ancora-ID",
+	"akkeri ID": "akkeri-ID",
 	"Copy ID": "ID kopieren",
 	"View on Stellar": "Auf Stellar ansehen",
-	"QR code of the ancora ID {id}": "QR-Code der ancora-ID {id}",
+	"QR code of the akkeri ID {id}": "QR-Code der akkeri-ID {id}",
 	"Scan to invite": "Zum Einladen scannen",
 	Positions: "Positionen",
 	Login: "Anmeldung",
@@ -883,8 +883,8 @@ export const de: Readonly<Record<string, string>> = {
 	"Your positions": "Ihre Positionen",
 	"No positions yet.": "Noch keine Positionen.",
 	"Create an organization": "Organisation gründen",
-	"or share your ancora ID with one that wants to invite you.":
-		"oder teilen Sie Ihre ancora-ID mit einer Organisation, die Sie einladen möchte.",
+	"or share your akkeri ID with one that wants to invite you.":
+		"oder teilen Sie Ihre akkeri-ID mit einer Organisation, die Sie einladen möchte.",
 	" · founder": " · Gründer",
 	"Sign-in and recovery": "Anmeldung und Wiederherstellung",
 	"Your passkey on this device. It signs every approval through your own account on Stellar; the private key never leaves the device.":
@@ -906,8 +906,8 @@ export const de: Readonly<Record<string, string>> = {
 	"Expert mode": "Expertenmodus",
 	"Show technical references (request IDs, rule tiers, on-chain links, the rules document).":
 		"Technische Angaben anzeigen (Anfrage-IDs, Regelstufen, On-chain-Links, das Regeldokument).",
-	"ancora works in any phone browser and can be added to your home screen. No app store needed.":
-		"ancora funktioniert in jedem Browser auf dem Telefon und lässt sich zum Home-Bildschirm hinzufügen. Kein App Store nötig.",
+	"akkeri works in any phone browser and can be added to your home screen. No app store needed.":
+		"akkeri funktioniert in jedem Browser auf dem Telefon und lässt sich zum Home-Bildschirm hinzufügen. Kein App Store nötig.",
 	"an asset": "eine Währung",
 	"Pick an asset or a budget category; the general allowance is under People & limits.":
 		"Wählen Sie eine Währung oder eine Budgetkategorie; das allgemeine Kontingent finden Sie unter Personen & Limits.",
@@ -969,7 +969,7 @@ export const de: Readonly<Record<string, string>> = {
 	"Role of {name}": "Rolle von {name}",
 	"The organization needs at least one member who can approve its rules; the contract refuses this too.":
 		"Die Organisation braucht mindestens ein Mitglied, das ihre Regeln freigeben kann; auch der Vertrag lehnt das ab.",
-	"Invite by ancora ID": "Per ancora-ID einladen",
+	"Invite by akkeri ID": "Per akkeri-ID einladen",
 	"Ask the person for the ID on their pass (starts with C). An agent's key works the same way: add it as a member and give it a spending limit.":
 		"Fragen Sie die Person nach der ID auf ihrem Pass (beginnt mit C). Der Schlüssel eines Agenten funktioniert genauso: Fügen Sie ihn als Mitglied hinzu und geben Sie ihm ein Ausgabelimit.",
 	Invite: "Einladen",
@@ -1077,17 +1077,17 @@ export const de: Readonly<Record<string, string>> = {
 		"Erledigt. Während der Einrichtungsphase direkt angewendet.",
 	"Change requested. It takes effect once approved.":
 		"Änderung angefragt. Sie gilt, sobald sie freigegeben ist.",
-	"Enter the auditor's ancora ID or Stellar address (starts with C or G).":
-		"Geben Sie die ancora-ID oder Stellar-Adresse des Prüfers ein (beginnt mit C oder G).",
+	"Enter the auditor's akkeri ID or Stellar address (starts with C or G).":
+		"Geben Sie die akkeri-ID oder Stellar-Adresse des Prüfers ein (beginnt mit C oder G).",
 	"Add an auditor": "Prüfer hinzufügen",
 	"Auditor added. Once they set up their device, share access with them.":
 		"Prüfer hinzugefügt. Sobald das Gerät eingerichtet ist, teilen Sie den Zugang.",
 	"Remove an auditor": "Prüfer entfernen",
 	"Auditor removed. Renew the key so they can't read what comes next.":
 		"Prüfer entfernt. Erneuern Sie den Schlüssel, damit Künftiges nicht mehr lesbar ist.",
-	"Auditors read your private details on their own audit page (ancora → Audit) once access is shared with them. They can't change anything.":
-		"Prüfer lesen Ihre vertraulichen Angaben auf ihrer eigenen Prüfseite (ancora → Prüfung), sobald der Zugang mit ihnen geteilt ist. Sie können nichts ändern.",
-	"Their ancora ID (C…)": "Ihre ancora-ID (C…)",
+	"Auditors read your private details on their own audit page (akkeri → Audit) once access is shared with them. They can't change anything.":
+		"Prüfer lesen Ihre vertraulichen Angaben auf ihrer eigenen Prüfseite (akkeri → Prüfung), sobald der Zugang mit ihnen geteilt ist. Sie können nichts ändern.",
+	"Their akkeri ID (C…)": "Ihre akkeri-ID (C…)",
 	"Add auditor": "Prüfer hinzufügen",
 	"sample data": "Beispieldaten",
 	"Data source": "Datenquelle",
@@ -1104,11 +1104,11 @@ export const de: Readonly<Record<string, string>> = {
 	"Only the organization's highest role can change the logo.":
 		"Nur die höchste Rolle der Organisation kann das Logo ändern.",
 	"Organization code": "Code der Organisation",
-	"ancora publishes every version of the organization's code on the Stellar Registry, where anyone can compare it with what this contract runs. Nobody can change the code for you: a move to a new release is a change the members approve under your rules.":
-		"ancora veröffentlicht jede Version des Codes der Organisation in der Stellar Registry, wo jede Person sie mit dem vergleichen kann, was dieser Vertrag ausführt. Niemand kann den Code für Sie ändern: Der Wechsel zu einer neuen Version ist eine Änderung, die die Mitglieder nach Ihren Regeln freigeben.",
+	"akkeri publishes every version of the organization's code on the Stellar Registry, where anyone can compare it with what this contract runs. Nobody can change the code for you: a move to a new release is a change the members approve under your rules.":
+		"akkeri veröffentlicht jede Version des Codes der Organisation in der Stellar Registry, wo jede Person sie mit dem vergleichen kann, was dieser Vertrag ausführt. Niemand kann den Code für Sie ändern: Der Wechsel zu einer neuen Version ist eine Änderung, die die Mitglieder nach Ihren Regeln freigeben.",
 	Runs: "Läuft mit",
 	"Latest release": "Neueste Version",
-	"ancora-startup-organization": "ancora-startup-organization",
+	"akkeri-organization": "akkeri-organization",
 	"Registry on Stellar": "Registry auf Stellar",
 	"During the setup phase the founder moves to it directly.":
 		"In der Einrichtungsphase wechselt der Gründer direkt.",
@@ -1180,8 +1180,8 @@ export const de: Readonly<Record<string, string>> = {
 	"Over: changes to people and rules need approval like any request.":
 		"Vorbei: Änderungen an Personen und Regeln brauchen wie jede Anfrage eine Freigabe.",
 	"Verify on the Rules page": "Auf der Seite Regeln prüfen",
-	"The contract holds the money, knows its members by their ancora ID and enforces the rules itself. ancora's operator deploys it and sponsors fees, but holds no role in it.":
-		"Der Vertrag hält das Geld, kennt seine Mitglieder über ihre ancora-ID und setzt die Regeln selbst durch. Der Betreiber von ancora legt ihn an und übernimmt die Gebühren, hat darin aber keine Rolle.",
+	"The contract holds the money, knows its members by their akkeri ID and enforces the rules itself. akkeri's operator deploys it and sponsors fees, but holds no role in it.":
+		"Der Vertrag hält das Geld, kennt seine Mitglieder über ihre akkeri-ID und setzt die Regeln selbst durch. Der Betreiber von akkeri legt ihn an und übernimmt die Gebühren, hat darin aber keine Rolle.",
 	"Testnet deployments": "Testnet-Bereitstellungen",
 	"Not configured in this build. Run scripts/setup-testnet.sh to generate app/.env.testnet.":
 		"In diesem Build nicht konfiguriert. Führen Sie scripts/setup-testnet.sh aus, um app/.env.testnet zu erzeugen.",
@@ -1221,15 +1221,15 @@ export const de: Readonly<Record<string, string>> = {
 	"Agree milestones with a supplier or partner, deposit up front and release each payment when the work is delivered. Both sides decide under their own approval rules.":
 		"Vereinbaren Sie Meilensteine mit einem Lieferanten oder Partner, hinterlegen Sie den Betrag vorab und geben Sie jede Zahlung frei, wenn die Arbeit geliefert ist. Beide Seiten entscheiden nach ihren eigenen Freigaberegeln.",
 	"Open source": "Open Source",
-	"Nobody but the organization controls its money: ancora holds no key to any account. ancora runs on the Stellar test network today; mainnet follows an external security review.":
-		"Niemand außer der Organisation verfügt über ihr Geld: ancora hat keinen Schlüssel zu irgendeinem Konto. ancora läuft heute im Stellar-Testnetz; das Hauptnetz folgt nach einer externen Sicherheitsprüfung.",
+	"Nobody but the organization controls its money: akkeri holds no key to any account. akkeri runs on the Stellar test network today; mainnet follows an external security review.":
+		"Niemand außer der Organisation verfügt über ihr Geld: akkeri hat keinen Schlüssel zu irgendeinem Konto. akkeri läuft heute im Stellar-Testnetz; das Hauptnetz folgt nach einer externen Sicherheitsprüfung.",
 	"The business account your organization controls.":
 		"Das Geschäftskonto, das Ihre Organisation selbst steuert.",
 	Footer: "Fußzeile",
 	Product: "Produkt",
 	Roadmap: "Roadmap",
-	"© 2026 ancora. ancora is not a bank; balances are not deposit-insured. Currently on the Stellar test network with test money. Licensed payment partners handle bank transfers.":
-		"© 2026 ancora. ancora ist keine Bank; Guthaben unterliegen keiner Einlagensicherung. Derzeit im Stellar-Testnetz mit Testgeld. Banküberweisungen übernehmen lizenzierte Zahlungspartner.",
+	"© 2026 akkeri. akkeri is not a bank; balances are not deposit-insured. Currently on the Stellar test network with test money. Licensed payment partners handle bank transfers.":
+		"© 2026 akkeri. akkeri ist keine Bank; Guthaben unterliegen keiner Einlagensicherung. Derzeit im Stellar-Testnetz mit Testgeld. Banküberweisungen übernehmen lizenzierte Zahlungspartner.",
 	"Non-custodial by design": "Ohne Verwahrung, von Grund auf",
 	Treasurer: "Kassenwart",
 	"Board member": "Vorstandsmitglied",
@@ -1257,7 +1257,7 @@ export const de: Readonly<Record<string, string>> = {
 	"Accept {asset}": "{asset} annehmen",
 	"Stop accepting {asset}": "{asset} nicht mehr annehmen",
 	"Set the roles to {roles}": "Rollen festlegen: {roles}",
-	"Move to ancora release {version}": "Auf ancora-Version {version} wechseln",
+	"Move to akkeri release {version}": "Auf akkeri-Version {version} wechseln",
 	"in {asset}": "in {asset}",
 	"for #{category}": "für #{category}",
 	"Remove the allowance of {name} {scope}": "Kontingent von {name} {scope} entfernen",
@@ -1450,10 +1450,10 @@ export const de: Readonly<Record<string, string>> = {
 	"This payment link is closed or fully paid.":
 		"Dieser Zahlungslink ist geschlossen oder vollständig bezahlt.",
 	"This wallet has already paid this link.": "Diese Wallet hat diesen Link schon bezahlt.",
-	"A newer ancora release was published after this upgrade was proposed. Propose the upgrade to the newest release.":
-		"Nach dem Vorschlag dieses Upgrades ist eine neuere ancora-Version erschienen. Schlagen Sie das Upgrade auf die neueste Version vor.",
-	"The Stellar Registry didn't confirm an ancora release. Try again in a moment.":
-		"Die Stellar Registry hat keine ancora-Version bestätigt. Versuchen Sie es gleich noch einmal.",
+	"A newer akkeri release was published after this upgrade was proposed. Propose the upgrade to the newest release.":
+		"Nach dem Vorschlag dieses Upgrades ist eine neuere akkeri-Version erschienen. Schlagen Sie das Upgrade auf die neueste Version vor.",
+	"The Stellar Registry didn't confirm an akkeri release. Try again in a moment.":
+		"Die Stellar Registry hat keine akkeri-Version bestätigt. Versuchen Sie es gleich noch einmal.",
 	"That exchange-rate service didn't answer. Try again later.":
 		"Dieser Wechselkursdienst hat nicht geantwortet. Versuchen Sie es später erneut.",
 	"Only the successor named for this person can claim their position.":
@@ -1538,28 +1538,28 @@ export const de: Readonly<Record<string, string>> = {
 		"Nur Organisationen, die die Registry kennt, nehmen teil.",
 	"This organization or request doesn't exist anymore. Reload the page.":
 		"Diese Organisation oder Anfrage gibt es nicht mehr. Laden Sie die Seite neu.",
-	"This browser can't receive notifications. On an iPhone, add ancora to the home screen first.":
-		"Dieser Browser kann keine Benachrichtigungen empfangen. Fügen Sie ancora auf dem iPhone zuerst zum Home-Bildschirm hinzu.",
-	"Notifications are blocked for ancora. Allow them in the browser's site settings.":
-		"Benachrichtigungen für ancora sind blockiert. Erlauben Sie sie in den Website-Einstellungen des Browsers.",
-	"Notifications aren't set up on ancora's server yet.":
-		"Benachrichtigungen sind auf dem Server von ancora noch nicht eingerichtet.",
+	"This browser can't receive notifications. On an iPhone, add akkeri to the home screen first.":
+		"Dieser Browser kann keine Benachrichtigungen empfangen. Fügen Sie akkeri auf dem iPhone zuerst zum Home-Bildschirm hinzu.",
+	"Notifications are blocked for akkeri. Allow them in the browser's site settings.":
+		"Benachrichtigungen für akkeri sind blockiert. Erlauben Sie sie in den Website-Einstellungen des Browsers.",
+	"Notifications aren't set up on akkeri's server yet.":
+		"Benachrichtigungen sind auf dem Server von akkeri noch nicht eingerichtet.",
 	"The anchor sent no sign-in challenge.": "Der Anchor hat keine Anmeldeaufforderung gesendet.",
 	"The anchor's sign-in challenge is for another network.":
 		"Die Anmeldeaufforderung des Anchors gilt für ein anderes Netzwerk.",
 	"The anchor's sign-in challenge was for another account.":
 		"Die Anmeldeaufforderung des Anchors galt einem anderen Konto.",
 	"The anchor returned no session token.": "Der Anchor hat kein Sitzungstoken zurückgegeben.",
-	"The anchor answered in a way ancora doesn't understand.":
-		"Der Anchor hat auf eine Weise geantwortet, die ancora nicht versteht.",
+	"The anchor answered in a way akkeri doesn't understand.":
+		"Der Anchor hat auf eine Weise geantwortet, die akkeri nicht versteht.",
 	"The anchor couldn't be reached.": "Der Anchor war nicht erreichbar.",
 	"The anchor session ended. Start again to sign in once more.":
 		"Die Sitzung beim Anchor ist beendet. Beginnen Sie erneut, um sich wieder anzumelden.",
 	"The anchor has no record of this transaction.": "Der Anchor kennt diese Transaktion nicht.",
 	"This organization seals with quantum-safe keys, and this device has none for you. Create one under Settings → Security seal, or seal from the device that has it.":
 		"Diese Organisation versiegelt mit quantensicheren Schlüsseln, und dieses Gerät hat keinen für Sie. Erstellen Sie einen unter Einstellungen → Sicherheitssiegel oder versiegeln Sie auf dem Gerät, das ihn hat.",
-	"This isn't an ancora backup code (it starts with ancora-keys-1.).":
-		"Das ist kein ancora-Sicherungscode (er beginnt mit ancora-keys-1.).",
+	"This isn't an akkeri backup code (it starts with akkeri-keys-1.).":
+		"Das ist kein akkeri-Sicherungscode (er beginnt mit akkeri-keys-1.).",
 	"The backup code is damaged. Copy it again, in full.":
 		"Der Sicherungscode ist beschädigt. Kopieren Sie ihn erneut und vollständig.",
 	"This browser can't store keys (private window?).":
@@ -1601,8 +1601,8 @@ export const de: Readonly<Record<string, string>> = {
 		"Das Bild konnte gerade nicht gespeichert werden. Versuchen Sie es in Kürze erneut.",
 	"This organization doesn't exist anymore. Reload the page.":
 		"Diese Organisation gibt es nicht mehr. Laden Sie die Seite neu.",
-	"Enter the person's ancora ID (their account address, starts with C).":
-		"Geben Sie die ancora-ID der Person ein (ihre Kontoadresse, beginnt mit C).",
+	"Enter the person's akkeri ID (their account address, starts with C).":
+		"Geben Sie die akkeri-ID der Person ein (ihre Kontoadresse, beginnt mit C).",
 	"Switching templates isn't available on Stellar yet.":
 		"Der Wechsel der Vorlage ist auf Stellar noch nicht verfügbar.",
 	"This request isn't a held handover. Check the link.":
@@ -1618,8 +1618,8 @@ export const de: Readonly<Record<string, string>> = {
 		"Wird an Stellar gesendet … bestätigen Sie mit Ihrem Passkey, falls gefragt.",
 	"Your passkey session on this device has ended, so nothing was done. Sign out and sign in again with your passkey.":
 		"Ihre Passkey-Sitzung auf diesem Gerät ist beendet, daher ist nichts passiert. Melden Sie sich ab und mit Ihrem Passkey wieder an.",
-	"ancora's server is unreachable right now. Try again shortly.":
-		"Der Server von ancora ist gerade nicht erreichbar. Versuchen Sie es in Kürze erneut.",
+	"akkeri's server is unreachable right now. Try again shortly.":
+		"Der Server von akkeri ist gerade nicht erreichbar. Versuchen Sie es in Kürze erneut.",
 	"No wallet was connected.": "Es wurde keine Wallet verbunden.",
 	"Your wallet account isn't active on testnet yet. Fund it with Friendbot first.":
 		"Ihr Wallet-Konto ist im Testnetz noch nicht aktiv. Laden Sie es zuerst mit Friendbot auf.",
@@ -1659,12 +1659,12 @@ export const de: Readonly<Record<string, string>> = {
 	"Not a Stellar address.": "Keine Stellar-Adresse.",
 	"A successor is another member; the quiet period and the wait run from one minute to two years.":
 		"Die Nachfolge ist ein anderes Mitglied; die inaktive Zeit und die Wartezeit liegen zwischen einer Minute und zwei Jahren.",
-	"Pay with ancora": "Mit ancora bezahlen",
+	"Pay with akkeri": "Mit akkeri bezahlen",
 	"The rules are written in {currency}; payments in {asset} take the strictest tier until a live exchange rate is connected.":
 		"Die Regeln sind in {currency} geschrieben; Zahlungen in {asset} nehmen die strengste Stufe, bis ein aktueller Wechselkurs verbunden ist.",
 	"Send {asset}": "{asset} senden",
-	"ancora's demo operator sends test {asset} from its float. Not real money.":
-		"Der Demo-Betreiber von ancora sendet Test-{asset} aus seinem Bestand. Kein echtes Geld.",
+	"akkeri's demo operator sends test {asset} from its float. Not real money.":
+		"Der Demo-Betreiber von akkeri sendet Test-{asset} aus seinem Bestand. Kein echtes Geld.",
 	"The operator's float of {asset} is empty right now: the issuer's testnet faucet isn't handing any out. Pick another asset for test money, or send {asset} from your own wallet.":
 		"Der Bestand des Betreibers an {asset} ist gerade leer: Die Testnetz-Quelle des Ausgebers gibt nichts aus. Wählen Sie eine andere Währung für Testgeld oder senden Sie {asset} aus Ihrer eigenen Wallet.",
 	"Add test {asset}": "Test-{asset} hinzufügen",
@@ -1673,7 +1673,7 @@ export const de: Readonly<Record<string, string>> = {
 	"{asset} (issuer {issuer})": "{asset} (Ausgeber {issuer})",
 	"Statement · {month}": "Kontoauszug · {month}",
 	"Account on Stellar testnet: {address}": "Konto im Stellar-Testnetz: {address}",
-	"Created {date} by ancora": "Erstellt am {date} von ancora",
+	"Created {date} by akkeri": "Erstellt am {date} von akkeri",
 	"No movements in {month}.": "Keine Bewegungen im {month}.",
 	"Approved by {name}": "Freigegeben von {name}",
 	"Confidential pot: 1 private payment is in the statement, read with the pot key shared with you.":
@@ -1720,7 +1720,7 @@ export const de: Readonly<Record<string, string>> = {
 		"Anspruch für {pass} (dieser Pass): {confirmed} von {needed} Vertrauenspersonen haben bestätigt.",
 	"Claim for {pass} (not this pass): {confirmed} of {needed} guardians confirmed.":
 		"Anspruch für {pass} (nicht dieser Pass): {confirmed} von {needed} Vertrauenspersonen haben bestätigt.",
-	"{name} (organization on ancora)": "{name} (Organisation auf ancora)",
+	"{name} (organization on akkeri)": "{name} (Organisation auf akkeri)",
 	"Everyone in {organization} then sees this name for the address.":
 		"Alle in {organization} sehen dann diesen Namen für die Adresse.",
 	"This address can receive {asset}.": "Diese Adresse kann {asset} empfangen.",
@@ -1766,8 +1766,8 @@ export const de: Readonly<Record<string, string>> = {
 	"From {wallet}": "Von {wallet}",
 	"holds {amount} {asset}": "hält {amount} {asset}",
 	"Pay {amount}": "{amount} bezahlen",
-	"Payments go straight to the account of {organization} on Stellar. ancora is not a bank and never holds the money.":
-		"Zahlungen gehen direkt auf das Konto von {organization} auf Stellar. ancora ist keine Bank und verwahrt das Geld nie.",
+	"Payments go straight to the account of {organization} on Stellar. akkeri is not a bank and never holds the money.":
+		"Zahlungen gehen direkt auf das Konto von {organization} auf Stellar. akkeri ist keine Bank und verwahrt das Geld nie.",
 	"Handed over in 1 organization.": "In 1 Organisation übergeben.",
 	"Handed over in {count} organizations.": "In {count} Organisationen übergeben.",
 	"{count} older organizations can't hand over positions; ask them to invite this pass.":
@@ -1800,10 +1800,10 @@ export const de: Readonly<Record<string, string>> = {
 		"Bezahlt. Nur Ihre beiden Organisationen können den Betrag lesen.",
 	"On for this device.": "Auf diesem Gerät an.",
 	"Off for this device.": "Auf diesem Gerät aus.",
-	"Blocked in this browser's site settings. Allow notifications for ancora there first.":
-		"In den Website-Einstellungen dieses Browsers blockiert. Erlauben Sie dort zuerst Benachrichtigungen für ancora.",
-	"This browser can't receive notifications. On an iPhone, add ancora to the home screen and open it from there.":
-		"Dieser Browser kann keine Benachrichtigungen empfangen. Fügen Sie ancora auf dem iPhone zum Home-Bildschirm hinzu und öffnen Sie es von dort.",
+	"Blocked in this browser's site settings. Allow notifications for akkeri there first.":
+		"In den Website-Einstellungen dieses Browsers blockiert. Erlauben Sie dort zuerst Benachrichtigungen für akkeri.",
+	"This browser can't receive notifications. On an iPhone, add akkeri to the home screen and open it from there.":
+		"Dieser Browser kann keine Benachrichtigungen empfangen. Fügen Sie akkeri auf dem iPhone zum Home-Bildschirm hinzu und öffnen Sie es von dort.",
 	"Choose your wallet…": "Wählen Sie Ihre Wallet …",
 	"Confirm in your wallet, then the payment goes to Stellar…":
 		"Bestätigen Sie in Ihrer Wallet, dann geht die Zahlung an Stellar …",
@@ -1816,8 +1816,8 @@ export const de: Readonly<Record<string, string>> = {
 	"Tier {number} of {count}": "Stufe {number} von {count}",
 	"automatic payout on {date} ({when})": "automatische Auszahlung am {date} ({when})",
 	"Send {asset} to {organization}": "{asset} an {organization} senden",
-	"Through the Stellar anchor {anchor} (testnet: a test bank, no real money). Your wallet signs in, the anchor's form takes the amount and the bank details, then ancora creates a payment request from {organization} to the anchor with the anchor's reference. It needs the same approvals as any payment of that size. Settlement by the test anchor after the organization pays is still being tested.":
-		"Über den Stellar-Anchor {anchor} (Testnetz: eine Testbank, kein echtes Geld). Ihre Wallet meldet sich an, das Formular des Anchors nimmt Betrag und Bankdaten auf, dann erstellt ancora eine Zahlungsanfrage von {organization} an den Anchor mit dessen Verwendungszweck. Sie braucht dieselben Freigaben wie jede Zahlung dieser Höhe. Die Auszahlung durch den Test-Anchor, nachdem die Organisation bezahlt hat, wird noch getestet.",
+	"Through the Stellar anchor {anchor} (testnet: a test bank, no real money). Your wallet signs in, the anchor's form takes the amount and the bank details, then akkeri creates a payment request from {organization} to the anchor with the anchor's reference. It needs the same approvals as any payment of that size. Settlement by the test anchor after the organization pays is still being tested.":
+		"Über den Stellar-Anchor {anchor} (Testnetz: eine Testbank, kein echtes Geld). Ihre Wallet meldet sich an, das Formular des Anchors nimmt Betrag und Bankdaten auf, dann erstellt akkeri eine Zahlungsanfrage von {organization} an den Anchor mit dessen Verwendungszweck. Sie braucht dieselben Freigaben wie jede Zahlung dieser Höhe. Die Auszahlung durch den Test-Anchor, nachdem die Organisation bezahlt hat, wird noch getestet.",
 	"Changes to people and rules are requests too.":
 		"Änderungen an Personen und Regeln sind ebenfalls Anfragen.",
 	"Claimed; handover on {date} unless {name} acts first.":
@@ -1832,7 +1832,7 @@ export const de: Readonly<Record<string, string>> = {
 	"No current rate for {currency}: strictest approvals.":
 		"Kein aktueller Kurs für {currency}: strengste Freigaben.",
 	"Active: v{version} (matches the contract)": "Aktiv: v{version} (stimmt mit dem Vertrag überein)",
-	"ancora release {version}, the latest": "ancora-Version {version}, die neueste",
+	"akkeri release {version}, the latest": "akkeri-Version {version}, die neueste",
 	Code: "Code",
 	"Claim the position of {name}": "Position von {name} übernehmen",
 	"{spent} of {total}": "{spent} von {total}",
@@ -1849,12 +1849,12 @@ export const de: Readonly<Record<string, string>> = {
 		"Ein Ruderclub, ein Designstudio und eine Hilfsorganisation führen ihr Geld mit den Kontrollen eines großen Unternehmens: ohne Backoffice und ohne es jemandem zu überlassen.",
 	"What we hold ourselves to": "Woran wir uns halten",
 	"Use cases": "Anwendungsfälle",
-	"How organizations run on ancora": "Wie Organisationen mit ancora arbeiten",
-	"Illustrative scenarios with fictional organizations. ancora is in preview, so these show how the account is designed to work, not results from customers.":
-		"Beispielszenarien mit fiktiven Organisationen. ancora ist in der Vorschau; sie zeigen also, wie das Konto arbeiten soll, nicht Ergebnisse von Kunden.",
+	"How organizations run on akkeri": "Wie Organisationen mit akkeri arbeiten",
+	"Illustrative scenarios with fictional organizations. akkeri is in preview, so these show how the account is designed to work, not results from customers.":
+		"Beispielszenarien mit fiktiven Organisationen. akkeri ist in der Vorschau; sie zeigen also, wie das Konto arbeiten soll, nicht Ergebnisse von Kunden.",
 	Illustrative: "Beispiel",
 	"The challenge": "Die Herausforderung",
-	"With ancora": "Mit ancora",
+	"With akkeri": "Mit akkeri",
 	"What changes": "Was sich ändert",
 	"Non-custodial": "Ohne Verwahrung",
 	"We never hold an organization's money or a key to it. The organization does.":
@@ -1863,8 +1863,8 @@ export const de: Readonly<Record<string, string>> = {
 	"Every rule is written in plain language, and anyone can check it is the one the account enforces.":
 		"Jede Regel ist in verständlicher Sprache geschrieben, und jeder kann prüfen, dass es die ist, die das Konto durchsetzt.",
 	"Honest about money": "Ehrlich beim Geld",
-	"ancora is not a bank. We say what is insured (nothing), what earnings depend on, and what is still a preview.":
-		"ancora ist keine Bank. Wir sagen, was versichert ist (nichts), wovon Erträge abhängen und was noch eine Vorschau ist.",
+	"akkeri is not a bank. We say what is insured (nothing), what earnings depend on, and what is still a preview.":
+		"akkeri ist keine Bank. Wir sagen, was versichert ist (nichts), wovon Erträge abhängen und was noch eine Vorschau ist.",
 	"Open by default": "Grundsätzlich offen",
 	"The code is open source under Apache-2.0, so any organization or reviewer can see how it works.":
 		"Der Code ist Open Source unter Apache-2.0, sodass jede Organisation und jeder Prüfer sehen kann, wie er funktioniert.",
@@ -1902,23 +1902,23 @@ export const de: Readonly<Record<string, string>> = {
 	"Ready for mainnet": "Bereit für das Mainnet",
 	"An external security review of every contract, a licensed partner for euro bank transfers, and the first pilot organizations with real money.":
 		"Eine externe Sicherheitsprüfung jedes Vertrags, ein lizenzierter Partner für Euro-Banküberweisungen und die ersten Pilotorganisationen mit echtem Geld.",
-	"Can my organization use ancora today?": "Kann meine Organisation ancora heute nutzen?",
+	"Can my organization use akkeri today?": "Kann meine Organisation akkeri heute nutzen?",
 	"You can try every feature now on the Stellar test network. Its money is test money with no value. Real money comes with mainnet, after the external security review.":
 		"Sie können jede Funktion jetzt im Stellar-Testnetz ausprobieren. Das Geld dort ist Testgeld ohne Wert. Echtes Geld kommt mit dem Mainnet, nach der externen Sicherheitsprüfung.",
-	"Is ancora a bank?": "Ist ancora eine Bank?",
-	"No. ancora is software for an account your organization controls on Stellar. Balances are not deposit-insured. Bank transfers and business verification are handled by licensed payment partners.":
-		"Nein. ancora ist Software für ein Konto, das Ihre Organisation auf Stellar kontrolliert. Guthaben sind nicht durch eine Einlagensicherung geschützt. Banküberweisungen und Unternehmensprüfung übernehmen lizenzierte Zahlungspartner.",
+	"Is akkeri a bank?": "Ist akkeri eine Bank?",
+	"No. akkeri is software for an account your organization controls on Stellar. Balances are not deposit-insured. Bank transfers and business verification are handled by licensed payment partners.":
+		"Nein. akkeri ist Software für ein Konto, das Ihre Organisation auf Stellar kontrolliert. Guthaben sind nicht durch eine Einlagensicherung geschützt. Banküberweisungen und Unternehmensprüfung übernehmen lizenzierte Zahlungspartner.",
 	"Who can move our money?": "Wer kann unser Geld bewegen?",
-	"Only your organization, under its own rules. ancora holds no key to any organization's account, and the operator that pays network fees has no role in it.":
-		"Nur Ihre Organisation, nach ihren eigenen Regeln. ancora hält keinen Schlüssel zum Konto einer Organisation, und der Betreiber, der die Netzwerkgebühren zahlt, hat darin keine Rolle.",
+	"Only your organization, under its own rules. akkeri holds no key to any organization's account, and the operator that pays network fees has no role in it.":
+		"Nur Ihre Organisation, nach ihren eigenen Regeln. akkeri hält keinen Schlüssel zum Konto einer Organisation, und der Betreiber, der die Netzwerkgebühren zahlt, hat darin keine Rolle.",
 	"What does it cost?": "Was kostet es?",
 	"Nothing during the preview, and network fees are sponsored. Pricing will be published before the mainnet launch.":
 		"Während der Vorschau nichts, und die Netzwerkgebühren werden übernommen. Die Preise veröffentlichen wir vor dem Start im Mainnet.",
 	"How do we join the pilot?": "Wie nehmen wir am Pilotprogramm teil?",
 	"Write to us by email about your organization. We are looking for clubs, NGOs and small companies that want to run real payments under their own rules once mainnet opens.":
 		"Schreiben Sie uns per E-Mail über Ihre Organisation. Wir suchen Vereine, NGOs und kleine Unternehmen, die echte Zahlungen nach ihren eigenen Regeln abwickeln möchten, sobald das Mainnet startet.",
-	"ancora runs on the Stellar test network with test money while we prepare for launch.":
-		"ancora läuft im Stellar-Testnetz mit Testgeld, während wir den Start vorbereiten.",
+	"akkeri runs on the Stellar test network with test money while we prepare for launch.":
+		"akkeri läuft im Stellar-Testnetz mit Testgeld, während wir den Start vorbereiten.",
 	"Path to launch": "Weg zum Start",
 	"Mission and vision": "Mission und Vision",
 	"Pilot program": "Pilotprogramm",

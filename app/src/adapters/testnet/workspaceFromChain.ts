@@ -15,7 +15,7 @@ type Context = {
 	profiles: ReadonlyMap<string, Profile | null>;
 	/** The operator's asset list, whose symbols win over what a token calls itself. */
 	assets: readonly AssetOption[];
-	/** The asset of ancora's confidential pot; null where there is none. */
+	/** The asset of akkeri's confidential pot; null where there is none. */
 	potAsset: string | null;
 };
 

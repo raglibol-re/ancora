@@ -35,7 +35,7 @@ describe("the content security policy", () => {
 		}
 	});
 
-	it("runs only ancora's own scripts and lets nobody frame the app", () => {
+	it("runs only akkeri's own scripts and lets nobody frame the app", () => {
 		expect(policy.get("script-src")).toEqual(["'self'", "'wasm-unsafe-eval'"]);
 		expect(policy.get("frame-ancestors")).toEqual(["'none'"]);
 		expect(policy.get("default-src")).toEqual(["'self'"]);

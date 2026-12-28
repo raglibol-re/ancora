@@ -5,7 +5,7 @@ import { sql } from "./database.js";
 import { RequestError } from "./http.js";
 import { required } from "./serverConfig.js";
 
-// What strangers can use up at ancora's expense in a day. A new pass needs no login, so nothing
+// What strangers can use up at akkeri's expense in a day. A new pass needs no login, so nothing
 // proves who is calling; what bounds the cost is a share per internet connection and a total for
 // everyone. Shares are generous: a club meeting behind one router stays far below them.
 
@@ -20,7 +20,7 @@ export const DAILY_LIMITS: Readonly<Record<Resource, Limit>> = {
 	fees: {
 		perCaller: 6_000n * XLM,
 		everyone: 20_000n * XLM,
-		refusal: "ancora's budget for network fees is used up for today. Try again tomorrow.",
+		refusal: "akkeri's budget for network fees is used up for today. Try again tomorrow.",
 	},
 	/** Uploaded pictures, in bytes. */
 	pictures: {
@@ -72,7 +72,7 @@ function callerKey(request: Request): string {
 /**
  * Books `amount` of a resource for the caller, or refuses when today's share or the total is
  * used up. When the database doesn't answer, the step goes ahead and the log says so: payments
- * must not depend on ancora's own records, and the operator's float stays the last bound.
+ * must not depend on akkeri's own records, and the operator's float stays the last bound.
  */
 export async function takeShare(
 	request: Request,

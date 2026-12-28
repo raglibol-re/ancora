@@ -1,6 +1,6 @@
 # Demo script (SCF #46 video, about 4 minutes)
 
-Recorded on https://ancora-gray.vercel.app with two browser profiles: **Ana** (founder, treasurer of a
+Recorded with the original ancora, before this version was named akkeri, on https://ancora-gray.vercel.app with two browser profiles: **Ana** (founder, treasurer of a
 club) and **Rui** (board member). Your pass → Network & data must say "Stellar testnet". Everything
 shown is real on the testnet; say so once at the start.
 

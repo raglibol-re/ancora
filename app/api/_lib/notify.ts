@@ -86,7 +86,7 @@ export async function notifyAfterRelay(config: ServerConfig, func: xdr.HostFunct
 	if (target === config.recoveryContract && fn === "start_claim") {
 		const person = String(args[0]);
 		await sendToPerson(person, {
-			title: "ancora Lifeline",
+			title: "akkeri Lifeline",
 			body: "A guardian started recovering your pass. If this wasn't you, cancel it on your pass page now.",
 			url: "/app/me",
 			tag: `claim-${person}`,

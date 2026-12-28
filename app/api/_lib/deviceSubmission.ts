@@ -10,6 +10,6 @@ export const devicesSubmit = (): boolean => submitFrom(process.env.VITE_SUBMIT_F
  */
 export function refuseIfDevicesSubmit(): void {
 	if (devicesSubmit()) {
-		throw new RequestError("ancora now sends from your own device. Reload the page.", 409);
+		throw new RequestError("akkeri now sends from your own device. Reload the page.", 409);
 	}
 }

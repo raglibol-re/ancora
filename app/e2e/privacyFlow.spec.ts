@@ -10,7 +10,7 @@ import {
 import {
 	createPass,
 	foundOrganization,
-	readAncoraId,
+	readAkkeriId,
 	readOrganizationId,
 	requestPayment,
 	stamp,
@@ -63,7 +63,7 @@ test("members read a private reference that is stored encrypted", async ({ brows
 
 	const memberId = await test.step("the member creates a pass", async () => {
 		await createPass(member, memberName);
-		return readAncoraId(member);
+		return readAkkeriId(member);
 	});
 
 	await test.step("the founder creates the organization and adds the member", async () => {
@@ -105,8 +105,8 @@ test("members read a private reference that is stored encrypted", async ({ brows
 		await member.goto("/app/me");
 		await member.getByRole("button", { name: "Show backup code" }).click();
 		const code =
-			(await member.locator("code").filter({ hasText: "ancora-keys-1." }).textContent()) ?? "";
-		expect(code.startsWith("ancora-keys-1.")).toBe(true);
+			(await member.locator("code").filter({ hasText: "akkeri-keys-1." }).textContent()) ?? "";
+		expect(code.startsWith("akkeri-keys-1.")).toBe(true);
 		// Losing the device's keys: the reference can no longer be read here.
 		await member.evaluate(
 			"new Promise((done) => { const r = indexedDB.deleteDatabase('ancora-private'); r.onsuccess = r.onerror = () => done(); })",
@@ -139,7 +139,7 @@ test("members read a private reference that is stored encrypted", async ({ brows
 
 	await test.step("an auditor reads the private details on their own page", async () => {
 		await createPass(auditor, auditorName);
-		const auditorId = await readAncoraId(auditor);
+		const auditorId = await readAkkeriId(auditor);
 		await auditor.goto("/app/audit");
 		await auditor.getByRole("button", { name: "Set up this device" }).click();
 		await expect(auditor.getByText("This device is set up.")).toBeVisible();

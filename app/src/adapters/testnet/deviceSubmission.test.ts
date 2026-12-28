@@ -70,7 +70,7 @@ describe("sending from the device", () => {
 		}
 	});
 
-	it("sends nothing and says why when ancora gives no fee money", async () => {
+	it("sends nothing and says why when akkeri gives no fee money", async () => {
 		const { state, deps } = network(null);
 		const device = new DeviceSubmission({ ...deps, refill: async () => "Used up for today." });
 		await expect(device.send(operation())).rejects.toThrow("Used up for today.");

@@ -10,7 +10,7 @@ type PageProps = {
 /** Standard screen layout: heading, optional lead text, stacked content; names the browser tab. */
 export function Page({ title, lead, children }: PageProps) {
 	useEffect(() => {
-		document.title = `${title} · ancora`;
+		document.title = `${title} · akkeri`;
 	}, [title]);
 	return (
 		<div className={styles.page}>

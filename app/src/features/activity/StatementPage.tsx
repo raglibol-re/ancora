@@ -78,7 +78,7 @@ function Statement({ account }: { account: OrgAccount }) {
 						</p>
 					</div>
 					<p className={styles.small}>
-						{t("Created {date} by ancora", { date: formatDateTime(Date.now()) })}
+						{t("Created {date} by akkeri", { date: formatDateTime(Date.now()) })}
 					</p>
 				</header>
 
@@ -151,7 +151,7 @@ function Statement({ account }: { account: OrgAccount }) {
 
 				<footer className={styles.foot}>
 					{t(
-						"ancora is not a bank; balances are not deposit-insured. Amounts are in each asset's own currency. Reserve moves stay inside the organization and count in neither direction.",
+						"akkeri is not a bank; balances are not deposit-insured. Amounts are in each asset's own currency. Reserve moves stay inside the organization and count in neither direction.",
 					)}
 					{account.onchain &&
 						t(

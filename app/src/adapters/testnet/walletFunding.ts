@@ -13,7 +13,7 @@ import { address, i128, toCents, toStroops, u64 } from "./scv.ts";
 
 // Money from the person's own Stellar wallet (Freighter, Hana, xBull, Albedo) into the
 // organization. Wallets' plain "send" builds a classic payment, which can't target a contract
-// address, so ancora builds the token `transfer(wallet → organization)` invocation and the
+// address, so akkeri builds the token `transfer(wallet → organization)` invocation and the
 // wallet only signs it. Connection and signing go through Stellar Wallets Kit; this module is
 // loaded on demand so the kit never weighs on people who don't use it.
 

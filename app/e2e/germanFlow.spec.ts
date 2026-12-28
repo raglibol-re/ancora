@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { BLEND_USDC, RECIPIENT, stamp } from "./steps.ts";
 import { addVirtualPasskey } from "./virtualPasskey.ts";
 
-// A German-speaking browser gets ancora in German, on the real Stellar testnet: the pass, a new
+// A German-speaking browser gets akkeri in German, on the real Stellar testnet: the pass, a new
 // organization, test money and a payment, with the engine's texts (request title, status) in
 // German too; the language switch then turns everything back to English.
 
@@ -10,7 +10,7 @@ test.use({ locale: "de-DE" });
 
 const name = `E2E DE ${stamp}`;
 
-test("ancora speaks German from the first screen to the first payment", async ({ page }) => {
+test("akkeri speaks German from the first screen to the first payment", async ({ page }) => {
 	await addVirtualPasskey(page);
 	const failures: string[] = [];
 	let request = "";
@@ -19,13 +19,13 @@ test("ancora speaks German from the first screen to the first payment", async ({
 	await test.step("the landing page follows the browser's language", async () => {
 		await page.goto("/");
 		await expect(page.locator("html")).toHaveAttribute("lang", "de");
-		await expect(page).toHaveTitle(/ancora/);
+		await expect(page).toHaveTitle(/akkeri/);
 		await expect(page.getByRole("link", { name: "Anmelden" }).first()).toBeVisible();
 	});
 
 	await test.step("create a pass", async () => {
 		await page.goto("/app");
-		await expect(page.getByRole("heading", { name: "Willkommen bei ancora" })).toBeVisible();
+		await expect(page.getByRole("heading", { name: "Willkommen bei akkeri" })).toBeVisible();
 		await page.getByLabel("Ihr Name").fill(name);
 		await page.getByRole("button", { name: "Meinen Passkey erstellen" }).click();
 		await expect(page.getByText(name).first()).toBeVisible();

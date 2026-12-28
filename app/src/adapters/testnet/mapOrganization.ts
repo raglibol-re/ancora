@@ -169,8 +169,8 @@ export const CONTRACT_ERROR_MESSAGES: Record<number, string> = {
 	44: "This payment link doesn't exist.",
 	45: "This payment link is closed or fully paid.",
 	46: "This wallet has already paid this link.",
-	47: "A newer ancora release was published after this upgrade was proposed. Propose the upgrade to the newest release.",
-	48: "The Stellar Registry didn't confirm an ancora release. Try again in a moment.",
+	47: "A newer akkeri release was published after this upgrade was proposed. Propose the upgrade to the newest release.",
+	48: "The Stellar Registry didn't confirm an akkeri release. Try again in a moment.",
 	49: "The organization only pays recipients on its allowlist. Ask for this recipient to be added on the Rules page.",
 	50: "An allowlist holds up to 100 different addresses.",
 	51: "That exchange-rate service didn't answer. Try again later.",
@@ -505,7 +505,7 @@ export function mapOrganization(
 	nameOf: NameLookup,
 	now: number = Date.now(),
 	symbolOf?: SymbolLookup,
-	/** The asset of ancora's confidential pot, which pot requests are counted in. */
+	/** The asset of akkeri's confidential pot, which pot requests are counted in. */
 	potAsset: string | null = null,
 ): OrgAccount {
 	const info = snapshot.info;

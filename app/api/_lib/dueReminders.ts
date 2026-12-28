@@ -7,7 +7,7 @@ import { listOrganizations } from "./organizationIndex.js";
 import type { ServerConfig } from "./serverConfig.js";
 
 // Where devices send for themselves, the daily job sends nothing to Stellar. It reminds the people
-// concerned to open ancora: their device then runs what is due.
+// concerned to open akkeri: their device then runs what is due.
 
 /** The job runs once a day, so what falls due before the next run is announced as well. */
 const DAY_SECONDS = 86_400;
@@ -44,11 +44,11 @@ export async function remindOfDue(
 		);
 		if (dueOrders.length + dueRequests.length + releases.length === 0) continue;
 		const info = (await readView(config, organization, "info").catch(() => null)) as Native | null;
-		const title = String(info?.name ?? "ancora");
+		const title = String(info?.name ?? "akkeri");
 		for (const order of dueOrders) {
 			await remind([String(order.by)], {
 				title,
-				body: `A standing order over ${amountText(config, String(order.token), order.amount)} is due today. Open ancora to send it.`,
+				body: `A standing order over ${amountText(config, String(order.token), order.amount)} is due today. Open akkeri to send it.`,
 				url: "/app",
 				tag: `order-${organization}-${order.id}`,
 			});
@@ -56,7 +56,7 @@ export async function remindOfDue(
 		for (const request of dueRequests) {
 			await remind([String(request.requester), ...(request.approvals as unknown[]).map(String)], {
 				title,
-				body: "An approved request can go ahead today. Open ancora to send it.",
+				body: "An approved request can go ahead today. Open akkeri to send it.",
 				url: `/app/approvals/${request.id}`,
 				tag: `request-${organization}-${request.id}`,
 			});
@@ -68,7 +68,7 @@ export async function remindOfDue(
 					members.map((member) => String(member.address)),
 					{
 						title,
-						body: "A deal payout can be released today. Open the deal in ancora to release it.",
+						body: "A deal payout can be released today. Open the deal in akkeri to release it.",
 						url: `/app/deals/${deal}`,
 						tag: `deal-${deal}-${milestone}`,
 					},

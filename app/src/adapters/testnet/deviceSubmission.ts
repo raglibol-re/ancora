@@ -14,9 +14,9 @@ import { deviceFeeKey } from "./feeKey.ts";
 import type { Network } from "./readContract.ts";
 import type { TestnetConfig } from "./testnetConfig.ts";
 
-// The device sends its transactions to Stellar itself instead of handing them to ancora's
+// The device sends its transactions to Stellar itself instead of handing them to akkeri's
 // relayer. The passkey still authorizes every action; the fee key only pays and carries the
-// sequence number. ancora's server is asked for one thing here: XLM for the fee key.
+// sequence number. akkeri's server is asked for one thing here: XLM for the fee key.
 
 /** The network's minimum balance of an account without extras; it can't be spent on fees. */
 const RESERVE_STROOPS = 10_000_000n;
@@ -33,7 +33,7 @@ export type SubmissionDeps = {
 	network: Network;
 	server: Server;
 	key: () => Promise<Keypair>;
-	/** Asks ancora for XLM; resolves to a message when it can't give any. */
+	/** Asks akkeri for XLM; resolves to a message when it can't give any. */
 	refill: (account: string) => Promise<string | null>;
 	wait?: (ms: number) => Promise<void>;
 };
@@ -116,7 +116,7 @@ export class DeviceSubmission {
 
 let submission: DeviceSubmission | null = null;
 
-/** This page's submission, or null where ancora's server sends (the default). */
+/** This page's submission, or null where akkeri's server sends (the default). */
 export function deviceSubmission(config: TestnetConfig): DeviceSubmission | null {
 	if (submitFrom(config.submitFrom) !== "device") return null;
 	submission ??= new DeviceSubmission({
@@ -131,7 +131,7 @@ export function deviceSubmission(config: TestnetConfig): DeviceSubmission | null
 async function askForFeeMoney(account: string): Promise<string | null> {
 	const answer = await post("/api/fee-key", { account });
 	if (answer?.success) return null;
-	return answer?.error ?? "ancora's server is unreachable right now. Try again shortly.";
+	return answer?.error ?? "akkeri's server is unreachable right now. Try again shortly.";
 }
 
 /**
@@ -149,7 +149,7 @@ export function sendFromDevice(kit: SmartAccountKit, device: DeviceSubmission): 
 						auth: auth.map((entry) => xdr.SorobanAuthorizationEntry.fromXDR(entry, "base64")),
 					}),
 				);
-				// Best effort: ancora tells the others about it (approvals waiting, decisions).
+				// Best effort: akkeri tells the others about it (approvals waiting, decisions).
 				void post("/api/submitted", { hash });
 				return { success: true, hash };
 			} catch (error) {

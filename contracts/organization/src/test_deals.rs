@@ -1,4 +1,4 @@
-//! Deals between two real ancora organizations. Only members' signatures are mocked; each
+//! Deals between two real akkeri organizations. Only members' signatures are mocked; each
 //! organization authorizes the deal contract by calling it itself after its own rules were
 //! met (and authorizes the deposit's token pull explicitly), exactly as on the network.
 

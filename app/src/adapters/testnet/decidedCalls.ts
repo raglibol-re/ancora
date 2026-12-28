@@ -9,7 +9,7 @@ import { postToServer } from "./serverRoutes.ts";
 import type { TestnetConfig } from "./testnetConfig.ts";
 
 // Calls whose decision was taken already, so the contract lets anyone send them: a due standing
-// order and a request past its objection window. This device sends them, or ancora's server does.
+// order and a request past its objection window. This device sends them, or akkeri's server does.
 
 export type DecidedCall = { orgId: string; kind: "order" | "request"; id: string };
 

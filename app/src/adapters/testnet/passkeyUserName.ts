@@ -8,7 +8,7 @@ const MAX_BYTES = 24;
 
 export function passkeyUserName(orgName: string): string {
 	const encoder = new TextEncoder();
-	let name = orgName.trim() || "ancora";
+	let name = orgName.trim() || "akkeri";
 	while (encoder.encode(name).length > MAX_BYTES) name = name.slice(0, -1);
 	return name;
 }

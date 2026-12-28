@@ -10,7 +10,7 @@ import { takeShare } from "./_lib/usageLimits.js";
 
 // Gives a device's fee key the XLM it pays network fees with, and refills it when it runs low.
 // The key belongs to the device alone and holds no role anywhere: it can pay for a transaction,
-// never authorize one. Everything a member does is then sent by the device, not by ancora.
+// never authorize one. Everything a member does is then sent by the device, not by akkeri.
 
 export const config = { maxDuration: 120 };
 
@@ -31,7 +31,7 @@ export default apiHandler("POST", async (request) => {
 	const booking = await bookGrant(account, grant);
 	if (!booking) {
 		throw new RequestError(
-			"ancora's budget for network fees is used up for today. Try again tomorrow.",
+			"akkeri's budget for network fees is used up for today. Try again tomorrow.",
 			429,
 		);
 	}

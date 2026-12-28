@@ -74,9 +74,9 @@ pub enum Error {
     LinkClosed = 45,
     /// This payer has already paid this link.
     AlreadyPaid = 46,
-    /// An upgrade must name the latest `ancora-startup-organization` release on the Stellar Registry.
+    /// An upgrade must name the latest `akkeri-organization` release on the Stellar Registry.
     NotLatestRelease = 47,
-    /// The Stellar Registry didn't answer with a published `ancora-startup-organization` release.
+    /// The Stellar Registry didn't answer with a published `akkeri-organization` release.
     ReleaseUnavailable = 48,
     /// The organization only pays recipients on its allowlist.
     RecipientNotAllowed = 49,
@@ -104,7 +104,7 @@ pub enum Error {
     /// The ML-DSA signature doesn't match the member's registered key and this request, the key
     /// isn't a 1,312-byte ML-DSA-44 key, or the verifier doesn't answer like one.
     BadSealSignature = 60,
-    /// The pot didn't answer like ancora's confidential pot (contracts/pot). (When a pot action
+    /// The pot didn't answer like akkeri's confidential pot (contracts/pot). (When a pot action
     /// fails at execution, the request records 2000 + the pot's own error code.)
     PotUnavailable = 61,
 }
@@ -320,7 +320,7 @@ pub enum Change {
     /// The organization's own roles, highest first, plus the SHA-256 of the rules document that
     /// names them: add roles, reorder them, drop roles nobody holds.
     SetRoles(Vec<Symbol>, BytesN<32>),
-    /// Run new code: the Wasm hash of the latest `ancora-startup-organization` release published on the
+    /// Run new code: the Wasm hash of the latest `akkeri-organization` release published on the
     /// Stellar Registry this organization was deployed with. Approvers approve this exact hash;
     /// if a newer release appears before the change applies, it fails instead of moving on.
     Upgrade(BytesN<32>),
@@ -462,7 +462,7 @@ pub enum DealAction {
 #[contracttype]
 #[derive(Clone, Debug, PartialEq)]
 pub struct DealCall {
-    /// The deal contract (ancora's, from the app's configuration).
+    /// The deal contract (akkeri's, from the app's configuration).
     pub deals: Address,
     pub action: DealAction,
     /// Set by the organization when the request is made: the token and amount it holds back
@@ -553,13 +553,13 @@ pub struct OrgInfo {
     /// another currency take the strictest tier (see `rules::evaluate_payment`).
     pub base_currency: Symbol,
     pub registry: Address,
-    /// ancora's Lifeline contract: the only caller of `recover_member`.
+    /// akkeri's Lifeline contract: the only caller of `recover_member`.
     pub recovery: Address,
     pub founder: Address,
     /// Highest role first.
     pub roles: Vec<Symbol>,
     pub created_at: u64,
-    /// https URL of the logo (an image in ancora's store); empty for none.
+    /// https URL of the logo (an image in akkeri's store); empty for none.
     pub logo: String,
 }
 
@@ -581,7 +581,7 @@ pub enum PotAction {
 #[contracttype]
 #[derive(Clone, Debug, PartialEq)]
 pub struct PotCall {
-    /// The pot (ancora's, from the app's configuration).
+    /// The pot (akkeri's, from the app's configuration).
     pub pot: Address,
     pub action: PotAction,
     /// Set by the organization for a deposit: the asset and amount it holds back until the

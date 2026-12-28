@@ -1,10 +1,10 @@
-//! ancora confidential pot auditors.
+//! akkeri confidential pot auditors.
 //!
 //! OpenZeppelin's auditor-key registry (stellar-confidential 0.8.0) without a manager: anyone
 //! registers their own Grumpkin key under the next free number and only they can replace it.
 //! An organization registers the key it derives from its own secret, so the auditor ciphertexts
 //! of its confidential payments reach the organization (and whoever it shares its key with),
-//! never ancora. Taking the next number keeps anyone from claiming a number someone else picked.
+//! never akkeri. Taking the next number keeps anyone from claiming a number someone else picked.
 #![no_std]
 
 use soroban_sdk::{

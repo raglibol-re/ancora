@@ -9,14 +9,14 @@ export type ServerConfig = {
 	accountWasmHash: string;
 	usdcToken: string;
 	allowedOrigins: Set<string>;
-	/** Set by scripts/setup-testnet.sh once ancora's own contracts are deployed; empty before. */
+	/** Set by scripts/setup-testnet.sh once akkeri's own contracts are deployed; empty before. */
 	orgWasmHash: string;
 	registryContract: string;
-	/** ancora's Lifeline recovery contract; organizations name it at deployment. */
+	/** akkeri's Lifeline recovery contract; organizations name it at deployment. */
 	recoveryContract: string;
-	/** ancora's deal contract (milestone escrow between parties); empty keeps deals off. */
+	/** akkeri's deal contract (milestone escrow between parties); empty keeps deals off. */
 	dealContract: string;
-	/** ancora's keyring (encryption keys for private details); empty keeps it off. */
+	/** akkeri's keyring (encryption keys for private details); empty keeps it off. */
 	keyringContract: string;
 	/** The confidential pot's auditor registry, where organizations register their keys. */
 	potAuditors: string;

@@ -33,7 +33,7 @@ test("a second passkey signs for the pass after the first is lost", async ({ pag
 		expect(first).toBeDefined();
 		await removePasskey(authenticator, first ?? "");
 		await page.getByRole("button", { name: "Sign out" }).click();
-		await expect(page.getByRole("heading", { name: "Welcome to ancora" })).toBeVisible();
+		await expect(page.getByRole("heading", { name: "Welcome to akkeri" })).toBeVisible();
 		await page.getByRole("button", { name: "Sign in with my passkey" }).click();
 		await expect(page.getByText(name).first()).toBeVisible();
 	});

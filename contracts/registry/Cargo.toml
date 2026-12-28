@@ -1,6 +1,6 @@
 [package]
 name = "ancora-registry"
-description = "ancora registry: profiles of people (smart-account addresses) and which organizations they belong to"
+description = "akkeri registry: profiles of people (smart-account addresses) and which organizations they belong to"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true

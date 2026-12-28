@@ -37,7 +37,7 @@ export function SignInPage({ identity, onUseSampleData }: SignInPageProps) {
 		<main className={styles.page}>
 			<BrandMark size={44} />
 			<div className={styles.card}>
-				<h1>{t("Welcome to ancora")}</h1>
+				<h1>{t("Welcome to akkeri")}</h1>
 				<p className={styles.lead}>
 					{t(
 						"Your passkey is your login. It creates your own account on Stellar, which represents you in every organization you join. No seed phrase, no password, fees are sponsored.",

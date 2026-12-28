@@ -6,7 +6,7 @@ export type DemoMode = "sample" | "testnet";
 /** What this browser asked for: follow the site default, or force one source. */
 export type SourcePreference = "auto" | DataSourceKind;
 
-/** Answer from /api/health, or "unreachable" when ancora's own server doesn't answer. */
+/** Answer from /api/health, or "unreachable" when akkeri's own server doesn't answer. */
 export type SiteHealth =
 	| {
 			mode: DemoMode;
@@ -67,7 +67,7 @@ export function resolveDataSource(
 	});
 	if (!testnetAvailable) return fallback("This build has no Stellar testnet configuration.");
 	if (health === "unreachable") {
-		return fallback("ancora's server is unreachable right now, and it sponsors the testnet fees.");
+		return fallback("akkeri's server is unreachable right now, and it sponsors the testnet fees.");
 	}
 	if (!health.rpcOk) return fallback("The Stellar testnet is unreachable right now.");
 	return { effective: "testnet", fallbackReason: null, degraded: false, demoMode };

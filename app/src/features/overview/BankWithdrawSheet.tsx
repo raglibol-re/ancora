@@ -22,7 +22,7 @@ type BankWithdrawSheetProps = {
 
 /**
  * Money from the organization to a bank account through the anchor (SEP-24 withdrawal): the
- * anchor's form takes the amount and bank details, then ancora turns the anchor's instructions
+ * anchor's form takes the amount and bank details, then akkeri turns the anchor's instructions
  * (account and reference) into an ordinary payment request that follows the organization's rules.
  */
 export function BankWithdrawSheet({ account, asset, open, onClose }: BankWithdrawSheetProps) {
@@ -100,7 +100,7 @@ export function BankWithdrawSheet({ account, asset, open, onClose }: BankWithdra
 					<p className={styles.muted}>
 						{info
 							? t(
-									"Through the Stellar anchor {anchor} (testnet: a test bank, no real money). Your wallet signs in, the anchor's form takes the amount and the bank details, then ancora creates a payment request from {organization} to the anchor with the anchor's reference. It needs the same approvals as any payment of that size. Settlement by the test anchor after the organization pays is still being tested.",
+									"Through the Stellar anchor {anchor} (testnet: a test bank, no real money). Your wallet signs in, the anchor's form takes the amount and the bank details, then akkeri creates a payment request from {organization} to the anchor with the anchor's reference. It needs the same approvals as any payment of that size. Settlement by the test anchor after the organization pays is still being tested.",
 									{ anchor: info.homeDomain, organization: account.org.name },
 								)
 							: t("Reaching the anchor…")}

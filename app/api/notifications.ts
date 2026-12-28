@@ -9,7 +9,7 @@ import { takeShare } from "./_lib/usageLimits.js";
 // Push notifications on a device:
 // - GET: the public key browsers need to subscribe (null while notifications aren't set up).
 // - POST { action: "subscribe", person, subscription } / { action: "unsubscribe", person, endpoint }.
-// Anyone may subscribe a device to an ancora ID: what is sent only repeats public on-chain facts
+// Anyone may subscribe a device to an akkeri ID: what is sent only repeats public on-chain facts
 // (see _lib/notify.ts), so there is nothing to protect beyond keeping strangers' IDs real.
 
 export const config = { maxDuration: 15 };
@@ -20,14 +20,14 @@ const change = apiHandler("POST", async (request) => {
 	const body = await readJsonObject(request);
 	const person = body.person;
 	if (typeof person !== "string" || !StrKey.isValidContract(person)) {
-		throw new RequestError("Send your ancora ID (C…).");
+		throw new RequestError("Send your akkeri ID (C…).");
 	}
 	if (body.action === "subscribe") {
 		if (!isSubscription(body.subscription)) {
-			throw new RequestError("This browser sent a subscription ancora can't use.");
+			throw new RequestError("This browser sent a subscription akkeri can't use.");
 		}
 		if (!(await isSmartAccount(serverConfig(), person))) {
-			throw new RequestError("Only ancora accounts can receive notifications.", 403);
+			throw new RequestError("Only akkeri accounts can receive notifications.", 403);
 		}
 		await takeShare(request, "records", 1n);
 		await saveSubscription(person, body.subscription);

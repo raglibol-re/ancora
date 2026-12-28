@@ -65,7 +65,7 @@ export type RegistryNameStatus = { name: string | null; verified: boolean };
 
 /**
  * Names on the Stellar Registry (stellar-registry/contracts): the highest role registers the
- * organization's contract under a name in the registry's open channel; ancora remembers the
+ * organization's contract under a name in the registry's open channel; akkeri remembers the
  * name and verifies it against the registry on every read.
  */
 export interface RegistryNameSupport {
@@ -317,7 +317,7 @@ export interface RampSupport {
 /**
  * Lifeline recovery (see domain/lifeline.ts). Commands are signed by `actorId` where the contract
  * requires it: the person for their plan and for cancelling, a guardian for starting and
- * confirming; finishing needs no signature and is submitted by ancora's server.
+ * confirming; finishing needs no signature and is submitted by akkeri's server.
  */
 export interface LifelineSupport {
 	overview(personId: PersonId): Promise<Result<LifelineOverview, RuleError>>;

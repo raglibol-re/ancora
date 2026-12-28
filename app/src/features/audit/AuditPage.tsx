@@ -57,7 +57,7 @@ export function AuditPage() {
 		>
 			<Card title={t("Your part")}>
 				<p className={styles.muted}>
-					{t("Give the organization your ancora ID,")} <code className={styles.code}>{me.id}</code>
+					{t("Give the organization your akkeri ID,")} <code className={styles.code}>{me.id}</code>
 					{t(", and set up this device so they can share their key with you.")}
 				</p>
 				<button

@@ -5,7 +5,7 @@ import { ContractReadError, type Network, readContract } from "./readContract.ts
 import { text } from "./scv.ts";
 
 /** The organization's code on the Stellar Registry (`scripts/publish-registry.sh`). */
-export const ORGANIZATION_RELEASE = "ancora-startup-organization";
+export const ORGANIZATION_RELEASE = "akkeri-organization";
 
 /** The newest published release, or null while nothing is published under the name. */
 export async function latestRelease(network: Network, registry: string): Promise<Release | null> {

@@ -1,4 +1,4 @@
-//! ancora Deals: milestone escrow between two parties.
+//! akkeri Deals: milestone escrow between two parties.
 //!
 //! A creates a deal with B; B accepts the terms; A deposits the total; B asks for each
 //! milestone's payout, which goes out when A approves or automatically once the objection
@@ -6,7 +6,7 @@
 //! is left between A and B. There is no admin and no upgrade: nobody but the parties and the
 //! arbiter can move the money, and the arbiter only between the two parties.
 //!
-//! Parties are usually ancora organizations. Their `require_auth` is met when the organization
+//! Parties are usually akkeri organizations. Their `require_auth` is met when the organization
 //! itself calls, which it does only after its own rules approved the action (level 2); the
 //! deal contract never repeats those rules (level 1 is the party's consent).
 #![no_std]

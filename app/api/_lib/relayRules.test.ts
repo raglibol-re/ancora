@@ -78,7 +78,7 @@ describe("parseSubmission", () => {
 });
 
 describe("validateSubmission", () => {
-	it("accepts a transfer authorized by an ancora account", async () => {
+	it("accepts a transfer authorized by an akkeri account", async () => {
 		const call = invoke(TOKEN, "transfer", transferArgs(WALLET));
 		await expect(
 			validateSubmission(context(), submission(call, [walletAuth(WALLET, call)])),
@@ -95,12 +95,12 @@ describe("validateSubmission", () => {
 		await expect(validateSubmission(context(), submission(call, [v1]))).resolves.toBeUndefined();
 	});
 
-	it("refuses transfers from accounts that aren't ancora smart accounts", async () => {
+	it("refuses transfers from accounts that aren't akkeri smart accounts", async () => {
 		const other = contract();
 		const call = invoke(TOKEN, "transfer", transferArgs(other));
 		await expect(
 			validateSubmission(context(), submission(call, [walletAuth(other, call)])),
-		).rejects.toThrow(/ancora accounts/);
+		).rejects.toThrow(/akkeri accounts/);
 	});
 
 	it("refuses an authorization that signs a different call than the one submitted", async () => {
@@ -126,7 +126,7 @@ describe("validateSubmission", () => {
 		);
 	});
 
-	it("sponsors `execute` only towards ancora's contracts", async () => {
+	it("sponsors `execute` only towards akkeri's contracts", async () => {
 		const toOrg = invoke(WALLET, "execute", [
 			new Address(ORG).toScVal(),
 			nativeToScVal("approve", { type: "symbol" }),
@@ -142,7 +142,7 @@ describe("validateSubmission", () => {
 		]);
 		await expect(
 			validateSubmission(context(), submission(elsewhere, [walletAuth(WALLET, elsewhere)])),
-		).rejects.toThrow(/ancora organizations/);
+		).rejects.toThrow(/akkeri organizations/);
 	});
 
 	it("refuses account functions outside the allowlist, such as upgrade", async () => {

@@ -66,7 +66,7 @@ export function NewOrgPage() {
 			{
 				signature: { kind: "passkey", title: t("Create {name}", { name: name.trim() }) },
 				success: onTestnet
-					? t("Organization created on Stellar. Invite your people by their ancora ID next.")
+					? t("Organization created on Stellar. Invite your people by their akkeri ID next.")
 					: t("Organization created. Add your people next."),
 			},
 		);

@@ -1,5 +1,5 @@
 //! Where deposits go. A deposit into a deal or a pot pays the contract the member named, and the
-//! organization can't tell ancora's contracts from a look-alike, so that contract is the
+//! organization can't tell akkeri's contracts from a look-alike, so that contract is the
 //! recipient the rules weigh.
 
 use soroban_sdk::{contract, contractimpl, symbol_short, token, Address, BytesN, Env, Vec};

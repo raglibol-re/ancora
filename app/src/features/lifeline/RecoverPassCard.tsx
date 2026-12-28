@@ -59,7 +59,7 @@ export function RecoverPassCard() {
 		<Card title={t("Recover an old pass")}>
 			<p className={styles.muted}>
 				{t(
-					"Lost your previous pass? Give its ancora ID to the guardians you had named; they confirm this new pass (",
+					"Lost your previous pass? Give its akkeri ID to the guardians you had named; they confirm this new pass (",
 				)}
 				{shortAddress(me.id)}
 				{t(
@@ -67,7 +67,7 @@ export function RecoverPassCard() {
 				)}
 			</p>
 			<form className={styles.row} onSubmit={check}>
-				<Field label={t("Old ancora ID")} htmlFor="old-pass">
+				<Field label={t("Old akkeri ID")} htmlFor="old-pass">
 					<input
 						id="old-pass"
 						className={controlClass}

@@ -1,5 +1,7 @@
 # Maintainer handbook
 
+> The accounts, addresses and runbook below are the original ancora's (`main`). akkeri, the version on `startup`, has its own: [STARTUP_BRANCH.md](STARTUP_BRANCH.md).
+
 What someone taking over ancora needs beyond the code: where it runs, how it is operated, how it is tested, and what is open. Read it after [CONTRIBUTING.md](../CONTRIBUTING.md) (working rules) and before [ROADMAP.md](ROADMAP.md). Design is in [ARCHITECTURE.md](ARCHITECTURE.md), the reasons behind it in [DECISIONS.md](DECISIONS.md), the history in [CHANGELOG.md](../CHANGELOG.md).
 
 State as of 24 Dec 2026.

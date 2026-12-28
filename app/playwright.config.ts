@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-// End-to-end tests against a deployed ancora on the Stellar testnet (the API functions don't run
+// End-to-end tests against a deployed akkeri on the Stellar testnet (the API functions don't run
 // under `vite preview`). Signed flows use Chromium's virtual WebAuthn authenticator, so no real
 // device is involved. Locally the installed Edge is used; CI installs Chromium.
 

@@ -26,7 +26,7 @@ const describePasskeyError = (error: unknown, action: string) =>
 		: describeKitError(error, action);
 
 type Deps = {
-	/** ancora's registry, which keeps every pass's name and picture. */
+	/** akkeri's registry, which keeps every pass's name and picture. */
 	registry: string;
 	session: PasskeySession;
 	reads: SharedReads;
@@ -73,7 +73,7 @@ export function createIdentitySupport(deps: Deps): IdentitySupport {
 			try {
 				const wallet = await withWork(
 					"Creating your pass on Stellar… confirm with your passkey.",
-					() => session.kit.createWallet("ancora", passkeyUserName(trimmed), { autoSubmit: true }),
+					() => session.kit.createWallet("akkeri", passkeyUserName(trimmed), { autoSubmit: true }),
 				);
 				if (wallet.submitResult && !wallet.submitResult.success) {
 					return failed(
@@ -151,7 +151,7 @@ export function createIdentitySupport(deps: Deps): IdentitySupport {
 				const rule = await everydayRule();
 				const { transaction } = await session.kit.signers.addPasskey(
 					rule.id,
-					"ancora",
+					"akkeri",
 					passkeyUserName(label),
 					{ nickname: label },
 				);

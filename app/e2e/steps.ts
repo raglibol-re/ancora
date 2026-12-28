@@ -22,18 +22,18 @@ export const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "")
 /** Creates a pass with the page's virtual passkey and waits until its name is on-chain. */
 export async function createPass(page: Page, name: string): Promise<void> {
 	await page.goto("/app");
-	await expect(page.getByRole("heading", { name: "Welcome to ancora" })).toBeVisible();
+	await expect(page.getByRole("heading", { name: "Welcome to akkeri" })).toBeVisible();
 	await page.getByLabel("Your name").fill(name);
 	await page.getByRole("button", { name: "Create my passkey" }).click();
 	// The account exists first, the name follows in a second transaction: wait for both.
 	await expect(page.getByText(name).first()).toBeVisible();
 }
 
-/** The pass's ancora ID as shown on the pass page, without the grouping spaces. */
-export async function readAncoraId(page: Page): Promise<string> {
+/** The pass's akkeri ID as shown on the pass page, without the grouping spaces. */
+export async function readAkkeriId(page: Page): Promise<string> {
 	await page.goto("/app/me");
 	const shown =
-		(await page.getByLabel("Your ancora pass").locator("code").first().textContent()) ?? "";
+		(await page.getByLabel("Your akkeri pass").locator("code").first().textContent()) ?? "";
 	const id = shown.replace(/\s/g, "");
 	expect(id).toMatch(/^C[A-Z2-7]{55}$/);
 	return id;

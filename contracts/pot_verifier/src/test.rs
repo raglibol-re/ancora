@@ -5,7 +5,7 @@ use stellar_confidential::verifier::CircuitType;
 
 use crate::{PotVerifier, PotVerifierClient};
 
-// A register proof made in the browser stack ancora ships (noir_js 1.0.0-beta.11, bb.js 0.87.0,
+// A register proof made in the browser stack akkeri ships (noir_js 1.0.0-beta.11, bb.js 0.87.0,
 // Keccak transcript) and its six public inputs, 32 bytes each.
 const REGISTER_PROOF: &[u8] = include_bytes!("../../test-vectors/confidential/register.proof");
 const REGISTER_INPUTS: &[u8] =

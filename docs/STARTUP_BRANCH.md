@@ -1,17 +1,29 @@
 # The `startup` branch
 
-`startup` is where the product develops further. `main` is the original and stays as it was on 24 December 2026. The two share a repository and nothing else.
+`startup` is where the product develops further, under the name **akkeri** (always lowercase). `main` is the original, **ancora**, and stays as it was on 24 December 2026. The two share a repository and nothing else.
 
-| | Original (`main`) | `startup` |
+| | ancora, the original (`main`) | akkeri (`startup`) |
 |---|---|---|
 | Vercel project | `ancora` | `ancora-startup` (`prj_0FwI82sGrRB7roNGZZt8GpA6ecyS`) |
 | Address | ancora-gray.vercel.app | ancora-startup.vercel.app |
 | Database | Neon project `ancora` | its own, empty Neon project |
-| Operator key (Stellar CLI) | `ancora-deployer` | `ancora-startup` |
-| Release names on the Stellar Registry | `ancora-*` | `ancora-startup-*` |
+| Operator key (Stellar CLI) | `ancora-deployer` | `akkeri` |
+| Release names on the Stellar Registry | `ancora-*` | `akkeri-*` |
 | Contracts | ids in `main`'s `app/.env.testnet` | not deployed yet |
 
 Passkeys belong to an address, so a pass from one app does not work in the other.
+
+## What still says ancora
+
+Visible texts, the installed app, passkey prompts and the release names say akkeri. These keep the old name on purpose:
+
+- **Labels that go into keys and hashes** (`ancora/keyring/v1`, `ancora/device-keys/v1` and similar) and the format field `ancora` in the rules document, whose hash the contract compares. Another label gives another key or hash.
+- **Names on the device:** browser storage keys and databases (`ancora.prefs.v1`, `ancora-private`).
+- **Internal names:** Rust crates and their Wasm files, the header `X-Ancora-Admin`, the variables `ANCORA_STAGE` and `ANCORA_URL`, the backup artifact.
+- **Addresses:** the repository, the Vercel project `ancora-startup` and its domain.
+- **History:** `design/`, `docs/HANDOFF.md`, `docs/DEMO.md`, and earlier entries in `CHANGELOG.md` and `docs/DECISIONS.md`.
+
+There is no logo yet. The app shows a plain wordmark, and the icons are placeholder tiles with its "a".
 
 ## Rules
 

@@ -1,4 +1,4 @@
-//! ancora organization.
+//! akkeri organization.
 //!
 //! One contract per organization. It is the organization's account on Stellar: it holds the
 //! organization's balances in the stablecoins it accepts, knows its members by address (their
@@ -48,7 +48,7 @@ const MAX_LINK_PAYMENTS: u32 = 500;
 /// Organizations before this view report nothing.
 const CONTRACT_VERSION: u32 = 10;
 /// The organization's code on the Stellar Registry (`scripts/publish-registry.sh`).
-const RELEASE_NAME: &str = "ancora-startup-organization";
+const RELEASE_NAME: &str = "akkeri-organization";
 const SECONDS_PER_HOUR: u64 = 3_600;
 
 #[contractclient(name = "RegistryClient")]
@@ -117,7 +117,7 @@ enum DataKey {
     Link(u64),
     LinkCount,
     LinkPayments(u64),
-    /// The Stellar Registry whose `ancora-startup-organization` releases this organization may upgrade to.
+    /// The Stellar Registry whose `akkeri-organization` releases this organization may upgrade to.
     Releases,
     /// A member's allowances per asset or budget category (controls.rs).
     Allowances(Address),
@@ -181,9 +181,9 @@ impl Organization {
     /// rules come from the template; `policy_hash` is the SHA-256 of its canonical policy
     /// document. The rules are written in `base_currency`; `assets` are the tokens it accepts
     /// (at least one). The contract is its own AccessControl admin, so positions change only
-    /// through its governance; the deployer (operator) holds no role. `recovery` is ancora's
+    /// through its governance; the deployer (operator) holds no role. `recovery` is akkeri's
     /// Lifeline contract, the only caller allowed to hand a position to a person's new pass.
-    /// `releases` is the Stellar Registry whose `ancora-startup-organization` releases the organization
+    /// `releases` is the Stellar Registry whose `akkeri-organization` releases the organization
     /// may later upgrade to through its own governance.
     ///
     /// Auth: none (deployment).
@@ -864,7 +864,7 @@ impl Organization {
 
     /// Runs a standing order that is due: proposes its payment from the member who set it,
     /// under the rules of this moment, and moves the next due time past now (missed runs are
-    /// skipped). Anyone may call it; ancora's server does when an order is due. A run the
+    /// skipped). Anyone may call it; akkeri's server does when an order is due. A run the
     /// rules refuse (no funds, hard budget) changes nothing and can be tried again.
     ///
     /// Auth: none (the member authorized the schedule when setting it).
@@ -1922,7 +1922,7 @@ fn apply_change(e: &Env, info: &OrgInfo, change: &Change) -> Result<(), Error> {
     Ok(())
 }
 
-/// The hash of the latest `ancora-startup-organization` release on the organization's Stellar Registry.
+/// The hash of the latest `akkeri-organization` release on the organization's Stellar Registry.
 fn latest_release(e: &Env) -> Result<BytesN<32>, Error> {
     let releases: Address = e
         .storage()

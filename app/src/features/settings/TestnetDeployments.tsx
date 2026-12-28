@@ -4,7 +4,7 @@ import { ExplorerLink } from "../../ui/ExplorerLink.tsx";
 import { useT } from "../../ui/useLanguage.ts";
 import styles from "./TestnetDeployments.module.css";
 
-/** Expert mode: the testnet contracts ancora is wired to, verified by scripts/setup-testnet.sh. */
+/** Expert mode: the testnet contracts akkeri is wired to, verified by scripts/setup-testnet.sh. */
 export function TestnetDeployments() {
 	const t = useT();
 	if (!testnetConfig) {

@@ -11,7 +11,7 @@ type Invoke = (target: string, fn: string, args: xdr.ScVal[]) => Promise<Result<
 
 type Deps = {
 	network: Network;
-	/** ancora's ML-DSA verifier, which organizations may name for their seals. */
+	/** akkeri's ML-DSA verifier, which organizations may name for their seals. */
 	verifier: string;
 	invoke: Invoke;
 	failed: (message: string) => Result<never, RuleError>;
