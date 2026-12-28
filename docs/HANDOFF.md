@@ -69,7 +69,7 @@ All documented in `app/.env.example`; local values live in the gitignored `app/.
 
 ## Testing
 
-- **Unit tests** (`pnpm verify`): the domain engine, adapters' pure parts, API helpers.
+- **Unit tests** (`pnpm verify`): the domain engine, adapters' pure parts, API helpers. One Vitest test is occasionally flaky; rerun once before investigating.
 - **Contracts** (`cd contracts && cargo test`): every public function, including strict-auth tests without `mock_all_auths`.
 - **End-to-end** (`cd app && pnpm e2e`): Playwright against production with Chromium's virtual WebAuthn authenticator (`e2e/virtualPasskey.ts`), so passkeys need no device. Locally it uses the installed Edge. The flows, one file each under `app/e2e/`: core path, approval, deal, German first path, Lifeline, money (standing order and Reserve), second passkey, confidential pots, private details, registry name, quantum-safe seal. Every run creates real passes and organizations whose fees the operator pays.
 - **Reading a failure:** `gh run download <run id>` gives screenshots, `error-context.md` (an accessibility snapshot of the failing page) and `trace.zip`. The trace's network log shows whether a transaction was sent at all; its action log shows how long each click took.
