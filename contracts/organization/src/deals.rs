@@ -10,8 +10,8 @@ use soroban_sdk::{contractclient, contractimpl, vec, Address, Env, IntoVal, Symb
 use crate::types::{DealAction, DealCall, DealTerms, Error, Evaluation, OrgInfo, RequestKind};
 use crate::{
     add_committed, available, continuity, controls, extend_instance, find_asset, in_setup_phase,
-    load_assets, load_info, load_policy, new_request, ranked, rules, save_request, settle,
-    Organization, OrganizationArgs, OrganizationClient,
+    load_assets, load_info, load_policy, new_request, ranked, remember_paid, rules, save_request,
+    settle, Organization, OrganizationArgs, OrganizationClient,
 };
 
 /// The deal contract's interface as the organization uses it (contracts/deal).
@@ -89,8 +89,7 @@ fn weigh(e: &Env, info: &OrgInfo, call: DealCall) -> Result<(Evaluation, DealCal
                 return Err(Error::InsufficientFunds);
             }
             reserved = (Some(token.clone()), total);
-            let amount = controls::tier_amount(e, info, &asset, total);
-            rules::evaluate_payment(&policy, amount, false, false, false)?
+            controls::weigh_deposit(e, info, &policy, &asset, &call.deals, total)?
         }
         DealAction::ApproveRelease(id, milestone) => {
             let (token, amount) = quote(&deals, *id, Some(*milestone))?;
@@ -160,7 +159,12 @@ pub(crate) fn perform(e: &Env, call: &DealCall) -> Result<(), u32> {
         DealAction::Dispute(id) => deals.try_dispute(id, &me),
     };
     match outcome {
-        Ok(Ok(())) => Ok(()),
+        Ok(Ok(())) => {
+            if matches!(call.action, DealAction::Fund(_)) {
+                remember_paid(e, &call.deals);
+            }
+            Ok(())
+        }
         Err(Ok(error)) if error.is_type(soroban_sdk::xdr::ScErrorType::Contract) => {
             Err(1000 + error.get_code())
         }

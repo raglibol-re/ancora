@@ -6,11 +6,12 @@
 use soroban_sdk::{contractclient, contractimpl, contracttype, Address, Env, Symbol, Vec};
 
 use crate::types::{
-    Allowance, Asset, Error, MemberAllowance, OrgInfo, Policy, RecipientMode, RecipientRule,
+    Allowance, Asset, Error, Evaluation, MemberAllowance, OrgInfo, Policy, RecipientMode,
+    RecipientRule,
 };
 use crate::{
-    find_asset, find_budget, load_assets, load_info, ranked, rules, DataKey, Organization,
-    OrganizationArgs, OrganizationClient, REQUEST_EXTEND, REQUEST_THRESHOLD,
+    find_asset, find_budget, has_paid, load_assets, load_info, ranked, rules, DataKey,
+    Organization, OrganizationArgs, OrganizationClient, REQUEST_EXTEND, REQUEST_THRESHOLD,
 };
 
 /// Scoped allowances per member, beyond the general spending limit.
@@ -113,6 +114,22 @@ pub(crate) fn recipient_escalates(e: &Env, to: &Address) -> Result<bool, Error> 
         RecipientMode::Only if listed => Ok(false),
         RecipientMode::Only => Err(Error::RecipientNotAllowed),
     }
+}
+
+/// What the rules require for a deposit into `to`, a deal or pot contract the member named. The
+/// organization can't tell ancora's contracts from a look-alike, so the contract that gets the
+/// money is the recipient: the allowlist and the new-recipient approvals apply to it.
+pub(crate) fn weigh_deposit(
+    e: &Env,
+    info: &OrgInfo,
+    policy: &Policy,
+    asset: &Asset,
+    to: &Address,
+    amount: i128,
+) -> Result<Evaluation, Error> {
+    let escalate = recipient_escalates(e, to)?;
+    let in_tiers = tier_amount(e, info, asset, amount);
+    rules::evaluate_payment(policy, in_tiers, !has_paid(e, to), false, escalate)
 }
 
 /// Books the payment against the most specific allowance of `by` that covers it and has room:

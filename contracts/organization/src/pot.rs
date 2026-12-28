@@ -9,9 +9,9 @@ use soroban_sdk::{contractclient, contractimpl, vec, Address, Bytes, Env, IntoVa
 
 use crate::types::{Error, Evaluation, OrgInfo, PotAction, PotCall, RequestKind};
 use crate::{
-    add_committed, available, continuity, controls, extend_instance, find_asset, in_setup_phase,
-    load_assets, load_info, load_policy, new_request, ranked, rules, save_request, settle,
-    Organization, OrganizationArgs, OrganizationClient,
+    add_committed, available, continuity, controls, extend_instance, find_asset, has_paid,
+    in_setup_phase, load_assets, load_info, load_policy, new_request, ranked, remember_paid, rules,
+    save_request, settle, Organization, OrganizationArgs, OrganizationClient,
 };
 
 /// The pot's interface as the organization uses it (OpenZeppelin's confidential token).
@@ -106,13 +106,12 @@ fn weigh(e: &Env, info: &OrgInfo, call: PotCall) -> Result<(Evaluation, PotCall)
                 return Err(Error::InsufficientFunds);
             }
             reserved = (Some(token), *amount);
-            let in_tiers = controls::tier_amount(e, info, &asset, *amount);
-            rules::evaluate_payment(&policy, in_tiers, false, false, false)?
+            controls::weigh_deposit(e, info, &policy, &asset, &call.pot, *amount)?
         }
         PotAction::Transfer(to, _) => {
             // Who is paid stays public, so the allowlist applies; the amount doesn't.
             let escalate = controls::recipient_escalates(e, to)?;
-            rules::evaluate_payment(&policy, None, false, false, escalate)?
+            rules::evaluate_payment(&policy, None, !has_paid(e, to), false, escalate)?
         }
         PotAction::Register(..) | PotAction::Withdraw(..) => rules::evaluate_governance(&policy)?,
     };
@@ -157,7 +156,14 @@ pub(crate) fn perform(e: &Env, call: &PotCall) -> Result<(), u32> {
         PotAction::Transfer(to, data) => pot.try_confidential_transfer(&me, to, data),
     };
     match outcome {
-        Ok(Ok(())) => Ok(()),
+        Ok(Ok(())) => {
+            match &call.action {
+                PotAction::Deposit(_) => remember_paid(e, &call.pot),
+                PotAction::Transfer(to, _) => remember_paid(e, to),
+                PotAction::Register(..) | PotAction::Withdraw(..) => {}
+            }
+            Ok(())
+        }
         Err(Ok(error)) if error.is_type(soroban_sdk::xdr::ScErrorType::Contract) => {
             Err(2000 + error.get_code())
         }

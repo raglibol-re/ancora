@@ -11,6 +11,7 @@ import { msg, t } from "../../ui/i18n.ts";
 import { Page } from "../../ui/Page.tsx";
 import { SimulatedTag } from "../../ui/SimulatedTag.tsx";
 import { useT } from "../../ui/useLanguage.ts";
+import { DepositNote } from "../rules/DepositNote.tsx";
 import { OrgRequired } from "../shell/OrgRequired.tsx";
 import { useCommand } from "../workspace/useCommand.ts";
 import { useWorkspace } from "../workspace/WorkspaceContext.ts";
@@ -212,6 +213,7 @@ function PotBody({ account, support, status, reading, onChanged }: BodyProps) {
 					</button>
 				</div>
 			)}
+			<DepositNote account={account} contract={support.contract()} />
 			<div className={styles.grid}>
 				<PotAmountForm
 					title={t("Move money in")}

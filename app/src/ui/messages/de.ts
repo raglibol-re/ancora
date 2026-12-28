@@ -993,6 +993,12 @@ export const de: Readonly<Record<string, string>> = {
 	"Add an address": "Adresse hinzufügen",
 	"G… or C…": "G… oder C…",
 	"Add to the list": "Zur Liste hinzufügen",
+	"Deposits into deals": "Einzahlungen in Vereinbarungen",
+	"Deposits into the confidential pot": "Einzahlungen in die vertrauliche Kasse",
+	"Your organization only pays recipients on its list, and these deposits aren't on it. Tick them on the Rules page under “Who you pay”.":
+		"Ihre Organisation zahlt nur an Empfänger auf ihrer Liste, und diese Einzahlungen stehen nicht darauf. Haken Sie sie auf der Regeln-Seite unter „Wen Sie bezahlen“ an.",
+	"These deposits aren't on your organization's list of recipients, so they need the strictest approvals.":
+		"Diese Einzahlungen stehen nicht auf der Empfängerliste Ihrer Organisation und brauchen deshalb die strengsten Freigaben.",
 	"Save who you pay": "Empfängerliste speichern",
 	Roles: "Rollen",
 	". This organization was created before custom roles existed; organizations created from 28 Oct 2026 can add, reorder and remove their own roles.":
