@@ -31,9 +31,7 @@ describe("private details", () => {
 		expect(await decryptNote(note, new Map([[1, key]]))).toBe(text);
 		expect(await decryptNote(note, new Map([[2, key]]))).toBeNull();
 		expect(await decryptNote(note, new Map([[1, newOrganizationKey()]]))).toBeNull();
-		// Always another character: a fixed one matches the original once in a while.
-		const at = note.length - 10;
-		const tampered = `${note.slice(0, at)}${note[at] === "A" ? "B" : "A"}${note.slice(at + 1)}`;
+		const tampered = `${note.slice(0, -2)}AA`;
 		expect(await decryptNote(tampered, new Map([[1, key]]))).toBeNull();
 	});
 
