@@ -73,6 +73,32 @@ describe("setup phase", () => {
 		).toMatchObject({ error: { code: "not-in-setup-phase" } });
 	});
 
+	it("stays over when a member leaves", () => {
+		// Max can still ask while Tess and Bo approve, so Bea may leave.
+		const result = applyChange(club(), { type: "removeMember", personId: "bea" });
+		if (!result.ok) throw new Error(result.error.message);
+		expect(isSetupPhase(result.value)).toBe(false);
+		expect(
+			applyChangeDirectly(result.value, "tess", {
+				type: "addMember",
+				personId: "x",
+				roleId: "board",
+			}),
+		).toMatchObject({ error: { code: "not-in-setup-phase" } });
+	});
+
+	it("refuses, once over, a removal that leaves nobody able to decide", () => {
+		const three = orgWith("club", [
+			["tess", "treasurer"],
+			["bo", "board"],
+			["bea", "board"],
+		]);
+		const without = { type: "removeMember", personId: "bea" } as const;
+		expect(applyChange(three, without)).toMatchObject({ error: { code: "would-lock-account" } });
+		const added = applyChange(three, { type: "addMember", personId: "cy", roleId: "board" });
+		expect(added.ok && applyChange(added.value, without).ok).toBe(true);
+	});
+
 	it("is only available to the founder", () => {
 		const org = orgWith("club", [
 			["tess", "treasurer"],
