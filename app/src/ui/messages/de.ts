@@ -1772,6 +1772,10 @@ export const de: Readonly<Record<string, string>> = {
 		"{needed} von {total} Vertrauenspersonen können einen neuen Pass für Sie bestätigen. Details unten.",
 	"No spending limit: every payment follows the rules.":
 		"Kein Ausgabelimit: Jede Zahlung folgt den Regeln.",
+	"These rules ask for no approval on any payment, so a spending limit doesn't cap what a member can pay.":
+		"Diese Regeln verlangen für keine Zahlung eine Freigabe. Ein Ausgabelimit begrenzt deshalb nicht, was ein Mitglied zahlen kann.",
+	"Every single payment up to {amount} needs no approval, even beyond a member's spending limit. To make limits a ceiling, have the approval tiers start at the smallest amount.":
+		"Jede einzelne Zahlung bis {amount} braucht keine Freigabe, auch über das Ausgabelimit eines Mitglieds hinaus. Damit Limits eine echte Obergrenze sind, lassen Sie die Freigabestufen beim kleinsten Betrag beginnen.",
 	"Moved in": "Eingezahlt",
 	"Taken out": "Entnommen",
 	Received: "Erhalten",
