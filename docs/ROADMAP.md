@@ -68,7 +68,7 @@ Starting point (2 Nov 2026), real on testnet and open source under Apache-2.0:
 |---|---|
 | Nightly end-to-end coverage of every flow: the eleven nightly flows (Lifeline claims included) plus secure handover, payment links paid by a payer and a governed upgrade | Each flow green for 14 nights in a row against production |
 | Reproducible, attested builds: pinned toolchain, a build container, the Stellar Registry's GitHub attestation action. Today rebuilds give new hashes, so organizations see "upgrade available" for unchanged code | Two independent builds of a release give the same hash; Settings shows the attestation |
-| Rate limits on every function, error tracking, an alert drill (uptime and float checks run hourly since 1 Nov) | Ten simultaneous server transactions settle within two ledgers; an alert fires in a drill |
+| Rate limits on every function (daily limits on fees, pictures and records since 28 Dec), error tracking, an alert drill (uptime and float checks run hourly since 1 Nov) | Ten simultaneous server transactions settle within two ledgers; an alert fires in a drill |
 | History beyond the RPC's one-week window: a durable event archive (Mercury or SubQuery) behind `orgHistory.ts` and the pot's event reader | A device away for a month, or a new one, sees the full activity and reads the pot |
 
 #### M2: privacy and keys beyond preview (weeks 7–14)

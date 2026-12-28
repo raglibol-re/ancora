@@ -6,6 +6,7 @@ import { bookGrant, cancelGrant, feeKeyGrant, STROOPS_PER_XLM } from "./_lib/fee
 import { apiHandler, RequestError, readJsonObject } from "./_lib/http.js";
 import { sendClassicAsServer } from "./_lib/ledger.js";
 import { required, serverConfig } from "./_lib/serverConfig.js";
+import { takeShare } from "./_lib/usageLimits.js";
 
 // Gives a device's fee key the XLM it pays network fees with, and refills it when it runs low.
 // The key belongs to the device alone and holds no role anywhere: it can pay for a transaction,
@@ -26,6 +27,7 @@ export default apiHandler("POST", async (request) => {
 	const state = await accountState(rpcServer(settings.rpcUrl), account);
 	const grant = feeKeyGrant(state?.balanceStroops ?? 0n);
 	if (grant === null) return { grantedStroops: "0" };
+	await takeShare(request, "fees", grant);
 	const booking = await bookGrant(account, grant);
 	if (!booking) {
 		throw new RequestError(

@@ -119,6 +119,7 @@ Status: **Testnet** runs on ancora's contracts on the Stellar testnet · **Previ
 | Private details | References, batch lines and recipient names encrypted with the organization's key; members and named auditors read them, nobody else | Testnet |
 | Confidential pot | Balances and transfers between pots hidden on the network with zero-knowledge proofs made in the browser | Preview |
 | Quantum-safe seal | ML-DSA-44 signatures from a device-held key, verified by ancora's on-chain verifier | Testnet |
+| Daily limits and browser protection | Bounds what one connection can use of ancora's network fees and storage; the browser runs only ancora's own scripts | Testnet |
 | Notifications | Web push for approvals, outcomes and recovery attempts | Testnet |
 
 **Platform**

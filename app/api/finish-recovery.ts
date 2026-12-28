@@ -4,6 +4,7 @@ import { refuseIfDevicesSubmit } from "./_lib/deviceSubmission.js";
 import { apiHandler, RequestError, readJsonObject } from "./_lib/http.js";
 import { invokeAsServer } from "./_lib/ledger.js";
 import { required, serverConfig } from "./_lib/serverConfig.js";
+import { FEE_ESTIMATE, takeShare } from "./_lib/usageLimits.js";
 
 // Finishing a Lifeline claim needs no signature: the recovery contract checks the guardians'
 // confirmations and the waiting period itself. The operator submits it so the person's new pass
@@ -58,6 +59,7 @@ export default apiHandler("POST", async (request) => {
 		const info = (await readView(settings, org, "info")) as Native;
 		(String(info.recovery ?? "") === recovery ? supported : skipped).push(org);
 	}
+	await takeShare(request, "fees", FEE_ESTIMATE.finishRecovery);
 	const operator = Keypair.fromSecret(required("DEPLOYER_SECRET"));
 	const hash = await invokeAsServer(
 		settings,

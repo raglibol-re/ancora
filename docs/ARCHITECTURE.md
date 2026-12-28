@@ -235,13 +235,13 @@ Related actions share one function, split by HTTP method. The Pro plan sets no l
 
 | Function | Purpose | Auth |
 |----------|---------|------|
-| `relay` | Sponsors fees for smart-account calls | [Validation](#relayer-validation) |
+| `relay` | Sponsors fees for smart-account calls | [Validation](#relayer-validation) and [daily limits](#daily-limits) |
 | `fee-key` | Gives a device's fee key XLM for network fees | Only with `VITE_SUBMIT_FROM=device`; [daily limits](#sending-from-the-device) |
 | `submitted` | Sends the notifications for a transaction a device sent itself | Only with `VITE_SUBMIT_FROM=device`; the transaction is read from the ledger |
-| `create-organization` | Deploys and registers an organization with the founder as only member | Assets only from `ORG_ASSETS` |
+| `create-organization` | Deploys and registers an organization with the founder as only member | Assets only from `ORG_ASSETS`; [daily limits](#daily-limits) |
 | `due` | Runs what is due; executes one request or standing order; indexes an organization | See [Scheduled jobs](#scheduled-jobs) |
-| `finish-recovery` | Submits `finish_claim` for a person | None needed: the recovery contract checks guardians and time |
-| `test-money` | Sends test stablecoins from the operator's float to an organization | Testnet only; the operator can give, not take |
+| `finish-recovery` | Submits `finish_claim` for a person | None needed: the recovery contract checks guardians and time; [daily limits](#daily-limits) |
+| `test-money` | Sends test stablecoins from the operator's float to an organization | Testnet only; the operator can give, not take; [daily limits](#daily-limits) |
 | `discussions` | Discussion entries and reactions | Membership read from the organization contract |
 | `image` | Stores and serves pictures by content hash (≤ 300 KB, type checked) | None: the on-chain owner decides which picture an address shows |
 | `notifications` | Web push subscriptions per person and device | None: notifications repeat only public on-chain facts |
@@ -263,6 +263,25 @@ The kit POSTs `{ func, auth }` to `/api/relay`. `api/_lib/relayRules.ts` checks 
 - The simulated resource fee must be at most 300 XLM.
 
 Only then is the operator key read and the transaction submitted with the operator as fee source. After the response, `api/_lib/notify.ts` sends notifications in `waitUntil`; a failure there never affects the transaction.
+
+### Daily limits
+
+A new pass needs no login, so nothing proves who calls the functions that cost ancora something. `api/_lib/usageLimits.ts` bounds them per internet connection (an IPv4 address or an IPv6 /64) and for everyone together, over the last 24 hours:
+
+| Resource | Per connection | Everyone | Counted |
+|---|---|---|---|
+| Network fees | 6,000 XLM | 20,000 XLM | `relay` (the simulated fee), `create-organization`, `finish-recovery`, `test-money`, `due` for one item (estimates), `fee-key` (the grant, on top of its own limits) |
+| Pictures | 10 MB | 100 MB | `image` |
+| Records | 500 | 10,000 | `discussions`, `notifications`, `registry-name` |
+
+- Beyond a limit the function answers 429 before it signs or stores anything. A booked amount isn't given back when the step fails.
+- The table `daily_usage` holds a keyed hash of the connection, never the address. The daily job deletes rows older than a day.
+- When the database doesn't answer, the step goes ahead and the log says `[limits] not checked`. `/admin` shows today's fees, or "No limits" when the table can't be read.
+- Many connections together can use up the total, which stops sponsoring for the day; the operator's float is what the limit protects.
+
+### Browser security headers
+
+`app/vercel.json` sets a Content Security Policy on every answer. Only ancora's own script files run (plus WebAssembly for the pot's prover), the app connects only to the listed services, and no other site can frame it. Styles may be inline because the wallet picker injects its own. A new external service has to be added to `connect-src`; `contentSecurityPolicy.test.ts` checks the ones from the network settings. The policy applies only to the deployed app, not to `pnpm dev`.
 
 ### Server transactions
 
@@ -324,6 +343,7 @@ One Neon Postgres database; schema in `app/db/schema.sql`, access only through `
 | `registry_names` | Name per organization on the Stellar Registry | The registry resolves name → contract only |
 | `discussion_entries`, `discussion_reactions` | Discussion on requests | Conversation, not account state |
 | `push_subscriptions` | Web push endpoints per person and device | Device-specific, not account state |
+| `daily_usage` | What each connection used of fees, pictures and records in a day, by keyed hash | Operating data of ancora's server; not backed up |
 | `fee_key_grants` | XLM given to devices' fee keys, for the daily limits | Operating data of ancora's server; not backed up |
 | `announced_transactions` | Hashes whose notifications went out, for a day | Keeps a message from being repeated; not backed up |
 | `images` | Profile pictures and logos, by SHA-256 | Too large for contract storage; the URL is written on-chain |

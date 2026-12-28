@@ -11,6 +11,7 @@ import {
 } from "./_lib/discussionStore.js";
 import { apiHandler, RequestError, readJsonObject } from "./_lib/http.js";
 import { serverConfig } from "./_lib/serverConfig.js";
+import { takeShare } from "./_lib/usageLimits.js";
 
 // Discussion on approval requests, off-chain (see docs/DECISIONS.md). The server checks that
 // the organization is an ancora organization and that the person is one of its members by
@@ -73,6 +74,7 @@ const write = apiHandler("POST", async (request) => {
 	const requestId = requestParam(body.requestId);
 	const person = personParam(body.person);
 	const settings = await requireMember(org, person);
+	await takeShare(request, "records", 1n);
 
 	switch (body.action) {
 		case "post": {

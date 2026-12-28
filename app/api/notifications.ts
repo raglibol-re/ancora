@@ -4,6 +4,7 @@ import { apiHandler, RequestError, readJsonObject } from "./_lib/http.js";
 import { pushPublicKey } from "./_lib/notify.js";
 import { isSubscription, removeSubscription, saveSubscription } from "./_lib/pushStore.js";
 import { serverConfig } from "./_lib/serverConfig.js";
+import { takeShare } from "./_lib/usageLimits.js";
 
 // Push notifications on a device:
 // - GET: the public key browsers need to subscribe (null while notifications aren't set up).
@@ -28,6 +29,7 @@ const change = apiHandler("POST", async (request) => {
 		if (!(await isSmartAccount(serverConfig(), person))) {
 			throw new RequestError("Only ancora accounts can receive notifications.", 403);
 		}
+		await takeShare(request, "records", 1n);
 		await saveSubscription(person, body.subscription);
 		return { subscribed: true };
 	}

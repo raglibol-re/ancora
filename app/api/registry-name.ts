@@ -3,6 +3,7 @@ import { isOrganization, readView } from "./_lib/contracts.js";
 import { sql } from "./_lib/database.js";
 import { apiHandler, RequestError, readJsonObject } from "./_lib/http.js";
 import { serverConfig } from "./_lib/serverConfig.js";
+import { takeShare } from "./_lib/usageLimits.js";
 
 // The name an organization registered for its treasury on the Stellar Registry. The registry
 // resolves a name to a contract, not the other way round, so ancora remembers the name per
@@ -52,6 +53,7 @@ const write = apiHandler("POST", async (request) => {
 	if (!members.some((m) => String(m.address) === person)) {
 		throw new RequestError("Only members of the organization record its registry name.", 403);
 	}
+	await takeShare(request, "records", 1n);
 	await sql()`
 		insert into registry_names (org, name, recorded_by) values (${org}, ${name}, ${person})
 		on conflict (org) do update

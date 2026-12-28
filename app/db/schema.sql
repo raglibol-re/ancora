@@ -76,3 +76,16 @@ create table if not exists announced_transactions (
 	hash text primary key,
 	announced_at timestamptz not null default now()
 );
+
+-- What a caller used of the operator's fees, picture storage and records in the last day
+-- (api/_lib/usageLimits.ts). `caller` is a keyed hash of the connection's address, never the
+-- address itself; rows go after a day and are not part of the backup.
+create table if not exists daily_usage (
+	id bigint generated always as identity primary key,
+	resource text not null,
+	caller text not null,
+	amount bigint not null,
+	used_at timestamptz not null default now()
+);
+
+create index if not exists daily_usage_recent on daily_usage (resource, used_at);

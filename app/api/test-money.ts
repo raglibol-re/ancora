@@ -8,6 +8,7 @@ import { apiHandler, RequestError, readJsonObject } from "./_lib/http.js";
 import { invokeAsServer } from "./_lib/ledger.js";
 import { required, serverConfig } from "./_lib/serverConfig.js";
 import { grantFor, REFILL_BELOW, STROOPS_PER_UNIT } from "./_lib/testMoney.js";
+import { FEE_ESTIMATE, takeShare } from "./_lib/usageLimits.js";
 
 // Testnet only: the demo operator sends test money in one of the accepted stablecoins from its
 // float to an ancora organization. The operator holds no role in any organization; it can only
@@ -49,6 +50,7 @@ export default apiHandler("POST", async (request) => {
 			503,
 		);
 	}
+	await takeShare(request, "fees", FEE_ESTIMATE.sendTestMoney);
 	const hash = await invokeAsServer(
 		settings,
 		operator,
