@@ -105,8 +105,6 @@ export type Org = {
 	members: readonly Member[];
 	policy: Policy;
 	founderId: PersonId;
-	/** The setup phase has ended for good; absent while it may still be running. */
-	setupOver?: boolean;
 	/** The currency the rules are written in; payments in other currencies take the strictest tier. */
 	baseCurrency: Currency;
 	assets: readonly Asset[];

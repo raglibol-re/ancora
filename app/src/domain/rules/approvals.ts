@@ -100,12 +100,3 @@ export function canBeSatisfied(
 	// No real requester is involved, so pass an id no member has.
 	return approvalProgress(org, requirements, everyone, "").satisfied;
 }
-
-/**
- * Whether some member could make a request the others can approve (a requester never approves
- * their own). The lowest-ranked member is the one whose approval is missed least.
- */
-export function canBeDecided(org: Org, requirements: readonly Requirement[]): boolean {
-	const lowest = org.members.toSorted((a, b) => rankOf(org, b.roleId) - rankOf(org, a.roleId))[0];
-	return lowest !== undefined && canBeSatisfied(org, requirements, [lowest.personId]);
-}
