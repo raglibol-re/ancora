@@ -1913,4 +1913,138 @@ export const de: Readonly<Record<string, string>> = {
 	"Apply for the pilot": "Für das Pilotprogramm bewerben",
 	"Or write to {email}.": "Oder schreiben Sie an {email}.",
 	"Try the preview": "Vorschau ausprobieren",
+	// Receipts and the DATEV export.
+	"Receipts and DATEV export": "Belege und DATEV-Export",
+	Receipts: "Belege",
+	"Nothing here.": "Hier ist nichts.",
+	"Export for DATEV": "Export für DATEV",
+	"Creates a CSV file in the DATEV format for your accountant to import. Your accountant gives you the numbers below and checks accounts and tax: the file carries no tax keys, and the receipts themselves aren't in it. Not yet tested with DATEV's own software.":
+		"Erstellt eine CSV-Datei im DATEV-Format, die Ihre Steuerberatung importieren kann. Die Nummern unten bekommen Sie von Ihrer Steuerberatung; sie prüft auch Konten und Steuer. Die Datei enthält keine Steuerschlüssel und die Belege selbst nicht. Noch nicht mit der Software von DATEV getestet.",
+	"Create file": "Datei erstellen",
+	"Money received is listed for about the last week plus what this device has read before. Compare the month with your account's balance.":
+		"Geldeingänge sind für etwa die letzte Woche aufgeführt, dazu alles, was dieses Gerät schon früher gelesen hat. Vergleichen Sie den Monat mit dem Stand Ihres Kontos.",
+	"No file: nothing in this month can be booked yet.":
+		"Keine Datei: In diesem Monat lässt sich noch nichts buchen.",
+	"Bookings in the file: {count}.": "Buchungen in der Datei: {count}.",
+	"Not in the file: {count}.": "Nicht in der Datei: {count}.",
+	"Adviser number": "Beraternummer",
+	"Client number": "Mandantennummer",
+	"Chart of accounts": "Kontenrahmen",
+	"Another one": "Ein anderer",
+	"Digits per account": "Stellen je Sachkonto",
+	"Fiscal year starts in": "Wirtschaftsjahr beginnt im",
+	"Account for {asset}": "Konto für {asset}",
+	"Account for: {type}": "Konto für: {type}",
+	"The stop is off.": "Die Sperre ist aus.",
+	"The stop is on, for payments from now on.": "Die Sperre ist an, für Zahlungen ab jetzt.",
+	"When receipts are missing": "Wenn Belege fehlen",
+	"Off: missing receipts are listed here, nobody is stopped.":
+		"Aus: Fehlende Belege stehen hier in der Liste, niemand wird gesperrt.",
+	"On since {date}.": "An seit {date}.",
+	"When it is on, a member with {count} missing receipts, the oldest at least {days} days old, can't send money in ancora until they add them. This works in the app only: the account itself doesn't check receipts, so it is a reminder and not a guarantee.":
+		"Ist die Sperre an, kann ein Mitglied mit {count} fehlenden Belegen, von denen der älteste mindestens {days} Tage fehlt, in ancora kein Geld senden, bis die Belege da sind. Das gilt nur in der App: Das Konto selbst prüft keine Belege. Es ist also eine Erinnerung und keine Garantie.",
+	"Turn off": "Ausschalten",
+	"Turn on": "Einschalten",
+	"Receipt or invoice": "Beleg oder Rechnung",
+	"PDF or photo, up to 3 MB. Keep the original.":
+		"PDF oder Foto, bis 3 MB. Bewahren Sie das Original auf.",
+	"There is no receipt": "Es gibt keinen Beleg",
+	"Why not?": "Warum nicht?",
+	"Your accountant decides whether this note is enough.":
+		"Ob diese Notiz reicht, entscheidet Ihre Steuerberatung.",
+	"Paid to or received from": "Bezahlt an oder erhalten von",
+	"Invoice number": "Rechnungsnummer",
+	"If there is one.": "Falls es eine gibt.",
+	Type: "Art",
+	Area: "Bereich",
+	"Only for German non-profits, which keep these four areas apart.":
+		"Nur für gemeinnützige Organisationen, die diese vier Bereiche trennen.",
+	"Not needed": "Nicht nötig",
+	"Ledger account": "Sachkonto",
+	"Optional. Empty takes the account set for this type in the export.":
+		"Optional. Ohne Angabe gilt das Konto, das im Export für diese Art eingetragen ist.",
+	"Save receipt": "Beleg speichern",
+	"Receipt saved.": "Beleg gespeichert.",
+	"Receipt on file": "Beleg liegt vor",
+	"Receipt missing": "Beleg fehlt",
+	Download: "Herunterladen",
+	Correct: "Korrigieren",
+	"Add receipt": "Beleg hinzufügen",
+	Receipt: "Beleg",
+	"Open settings": "Einstellungen öffnen",
+	"Add your missing receipts first": "Bitte zuerst Ihre fehlenden Belege hinzufügen",
+	"{organization} asks for a receipt per payment. {count} of yours are missing. Add them and you can send money again.":
+		"{organization} verlangt zu jeder Zahlung einen Beleg. {count} davon fehlen bei Ihnen. Sobald Sie sie hinzufügen, können Sie wieder Geld senden.",
+	"Receipt not readable on this device": "Beleg auf diesem Gerät nicht lesbar",
+	"No. {number}": "Nr. {number}",
+	"Account {number}": "Konto {number}",
+	"No receipt: {reason}": "Kein Beleg: {reason}",
+	"added by {name}, {date}": "hinzugefügt von {name}, {date}",
+	"A receipt for every payment, and a monthly file for your accountant.":
+		"Zu jeder Zahlung ein Beleg, und jeden Monat eine Datei für Ihre Steuerberatung.",
+	"Loading receipts…": "Belege werden geladen …",
+	"Payments and receipts": "Zahlungen und Belege",
+	Show: "Anzeigen",
+	Missing: "Fehlt",
+	"On file": "Liegt vor",
+	"Sample data: receipts stay in this tab and are gone after a reload.":
+		"Beispieldaten: Belege bleiben in diesem Tab und sind nach dem Neuladen weg.",
+	"Encrypted on your device before they are stored on servers in the EU; ancora can't read them. Nothing is deleted: a corrected receipt is kept next to the first. This is a test preview, so keep your originals for as long as the law asks.":
+		"Belege werden auf Ihrem Gerät verschlüsselt und dann auf Servern in der EU gespeichert; ancora kann sie nicht lesen. Gelöscht wird nichts: Ein korrigierter Beleg liegt neben dem ersten. Dies ist eine Testversion. Bewahren Sie Ihre Originale so lange auf, wie das Gesetz es verlangt.",
+	"Reserve move or earnings: book it by hand":
+		"Bewegung oder Ertrag der Reserve: bitte von Hand buchen",
+	"receipt missing": "Beleg fehlt",
+	"receipt not readable on this device": "Beleg auf diesem Gerät nicht lesbar",
+	"no ledger account, or one of another length": "kein Sachkonto oder eines mit anderer Länge",
+	"no exchange rate for the day": "kein Wechselkurs für den Tag",
+	"less than one cent in euros": "weniger als ein Cent in Euro",
+	Expense: "Ausgabe",
+	Income: "Einnahme",
+	Donation: "Spende",
+	"Transfer between own accounts": "Umbuchung zwischen eigenen Konten",
+	"Non-profit core": "Ideeller Bereich",
+	"Asset management": "Vermögensverwaltung",
+	"Purpose-related business": "Zweckbetrieb",
+	"Commercial business": "Wirtschaftlicher Geschäftsbetrieb",
+	"Shared between areas": "Bereichsübergreifend",
+	"Choose the receipt, or say that there is none.":
+		"Wählen Sie den Beleg aus oder geben Sie an, dass es keinen gibt.",
+	"Enter who the money went to or came from.":
+		"Geben Sie an, an wen das Geld ging oder von wem es kam.",
+	"Add the receipt as a file, or say why there is none.":
+		"Fügen Sie den Beleg als Datei hinzu oder sagen Sie, warum es keinen gibt.",
+	"Use a PDF or a JPG, PNG or WebP picture.":
+		"Verwenden Sie ein PDF oder ein Bild als JPG, PNG oder WebP.",
+	"The file is larger than 3 MB. Choose a smaller one.":
+		"Die Datei ist größer als 3 MB. Wählen Sie eine kleinere.",
+	"A ledger account has 4 to 9 digits. Leave it empty if you don't know it.":
+		"Ein Sachkonto hat 4 bis 9 Ziffern. Lassen Sie das Feld leer, wenn Sie es nicht kennen.",
+	"Keep each entry under 120 characters.": "Bitte höchstens 120 Zeichen je Angabe.",
+	"This picture couldn't be read. Try another photo or a PDF.":
+		"Dieses Bild konnte nicht gelesen werden. Versuchen Sie ein anderes Foto oder ein PDF.",
+	"The adviser number has 4 to 7 digits and starts at 1001.":
+		"Die Beraternummer hat 4 bis 7 Ziffern und beginnt bei 1001.",
+	"The client number has 1 to 5 digits.": "Die Mandantennummer hat 1 bis 5 Ziffern.",
+	"An account number doesn't match the account length. Check the numbers.":
+		"Eine Kontonummer passt nicht zur Kontenlänge. Prüfen Sie die Nummern.",
+	"Receipts are stored encrypted. Set up private details on this device first, under Settings.":
+		"Belege werden verschlüsselt gespeichert. Richten Sie zuerst in den Einstellungen die vertraulichen Angaben auf diesem Gerät ein.",
+	"Receipts are stored encrypted. Turn on private details for the organization first, under Settings.":
+		"Belege werden verschlüsselt gespeichert. Schalten Sie zuerst in den Einstellungen die vertraulichen Angaben für die Organisation ein.",
+	"Couldn't reach the receipts": "Die Belege sind nicht erreichbar",
+	"This device can't read the receipt: it lacks the key it was stored with.":
+		"Dieses Gerät kann den Beleg nicht lesen: Ihm fehlt der Schlüssel, mit dem er gespeichert wurde.",
+	"Receipts aren't available on this network.": "Belege gibt es in diesem Netzwerk nicht.",
+	"You can add receipts to your own payments only.":
+		"Sie können Belege nur zu Ihren eigenen Zahlungen hinzufügen.",
+	"Only the organization's highest role changes this.":
+		"Das ändert nur die höchste Rolle der Organisation.",
+	"This receipt has no file.": "Zu diesem Beleg gibt es keine Datei.",
+	"Your role doesn't read this receipt.": "Ihre Rolle darf diesen Beleg nicht lesen.",
+	"Only members and auditors see an organization's receipts.":
+		"Nur Mitglieder und Prüfer sehen die Belege einer Organisation.",
+	"The organization added 200 receipts today. Go on tomorrow.":
+		"Die Organisation hat heute schon 200 Belege hinzugefügt. Machen Sie morgen weiter.",
+	"This device couldn't prove who you are. Set up private details on it under Settings, and check its clock.":
+		"Dieses Gerät konnte nicht nachweisen, wer Sie sind. Richten Sie in den Einstellungen die vertraulichen Angaben darauf ein und prüfen Sie die Uhrzeit des Geräts.",
 };
