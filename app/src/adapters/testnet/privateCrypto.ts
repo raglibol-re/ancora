@@ -122,3 +122,38 @@ export async function decryptNote(
 		return null;
 	}
 }
+
+/**
+ * `plain` encrypted with the organization key as nonce ‖ ciphertext. It opens only with the same
+ * `context` (what it is and where it belongs), so a stored one can't be passed off as another.
+ */
+export async function sealBytes(
+	plain: Uint8Array,
+	organizationKey: Uint8Array,
+	context: string,
+): Promise<Uint8Array> {
+	const iv = crypto.getRandomValues(new Uint8Array(NONCE_BYTES));
+	const additionalData = new TextEncoder().encode(context);
+	const sealed = await crypto.subtle.encrypt(
+		{ name: "AES-GCM", iv, additionalData },
+		await aesKey(organizationKey),
+		own(plain),
+	);
+	return concat(iv, new Uint8Array(sealed));
+}
+
+/** What `sealBytes` encrypted; throws with another key or context, or when it was altered. */
+export async function openBytes(
+	sealed: Uint8Array,
+	organizationKey: Uint8Array,
+	context: string,
+): Promise<Uint8Array> {
+	const iv = own(sealed.slice(0, NONCE_BYTES));
+	const additionalData = new TextEncoder().encode(context);
+	const plain = await crypto.subtle.decrypt(
+		{ name: "AES-GCM", iv, additionalData },
+		await aesKey(organizationKey),
+		own(sealed.slice(NONCE_BYTES)),
+	);
+	return new Uint8Array(plain);
+}

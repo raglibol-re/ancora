@@ -15,7 +15,7 @@ State as of 24 Dec 2026.
 | What | Where | Notes |
 |---|---|---|
 | Hosting | Vercel project `ancora` (team `team_xirrUVu2J9SfwzpeKmFiMfK6`, project `prj_6voCmAG5QelT7MXNdc60kBoLwHHR`), Pro plan | Root Directory `app`; production deploys from `main`. One daily cron: `/api/due` at 07:00 UTC (`app/vercel.json`). |
-| Off-chain records | Neon Postgres, project `ancora` (`twilight-breeze-67785613`), aws-eu-central-1 | Schema `app/db/schema.sql`; access only through `app/api/_lib/database.ts`. Holds discussions, pictures, push subscriptions, registry names and the scheduler's organization list. |
+| Off-chain records | Neon Postgres, project `ancora` (`twilight-breeze-67785613`), aws-eu-central-1 | Schema `app/db/schema.sql`; access only through `app/api/_lib/database.ts`. Holds discussions, encrypted receipts, pictures, push subscriptions, registry names and the scheduler's organization list. |
 | Source and CI | GitHub `raglibol-re/ancora` (public) | Workflows below. Failure emails come from these workflows, not from Vercel. |
 | Chain | Stellar testnet via `https://soroban-testnet.stellar.org` | Contract IDs: README, [Testnet contracts](../README.md#testnet-contracts). |
 | Operator key | `GC2BKJOG56UXZQKMV475BNHMEHUA54GPGY6W2FILRB4DHCOJFJXOYJE3` (Stellar CLI alias `ancora-deployer`) | Pays fees, deploys organizations, runs due requests, hands out test money. Holds no role in any organization. Server calls travel on eight channel accounts derived from its secret (`api/_lib/channels.ts`). |
@@ -81,7 +81,8 @@ In priority order. Product milestones are in ROADMAP.
 1. **Legal pages:** imprint (Impressum), terms and privacy, English and German. They need the legal entity, address and contact person; none of these exist in the repository yet and must not be invented.
 2. **Mainnet preparation:** the open items under ROADMAP, *SCF #46 milestones* and *Off-chain records* (an off-GitHub backup copy, a scheduled restore drill, registry names read from the registry instead of a table).
 3. **`app/src/adapters/testnet/testnetDataSource.ts`** is about 460 lines against the 250-line guideline. Commands, session, identity, reads and workspace building are already separate tested modules; what remains is the session state, the refresh loop and the wiring (about 135 lines of constructor). Splitting further means a second stateful object; worth it only if the class grows again.
-4. **Pilot contact:** move `PILOT_EMAIL` to a pilot@ address once ancora has its own domain and mailbox.
+4. **Receipts:** apply `app/db/schema.sql` (`pnpm db:schema`) before the version with receipts is deployed; without its tables `/api/receipts` answers with an error and nothing else is affected. Then have an accountant import a test file into DATEV.
+5. **Pilot contact:** move `PILOT_EMAIL` to a pilot@ address once ancora has its own domain and mailbox.
 
 ## Known issues
 
@@ -95,4 +96,4 @@ In priority order. Product milestones are in ROADMAP.
 
 - **Real on testnet:** everything marked so in the README feature table; both automatic stablecoin refills (mechanism exercised on 4 and 15 Nov); a backup taken by hand and its restore (drilled into an empty Neon branch on 15 Nov).
 - **Simulated:** sample data, the IBAN card, the fallback exchange-rate table, the landing page's use cases.
-- **Unverified:** any run of the backup workflow (blocked on the missing secrets); a restore of discussion rows (the tables were empty during the drill); the refills firing inside a live request.
+- **Unverified:** receipts against the live database and with real passkeys (tested with a stand-in server and sample data); a DATEV import of the exported file; any run of the backup workflow (blocked on the missing secrets); a restore of discussion rows (the tables were empty during the drill); the refills firing inside a live request.

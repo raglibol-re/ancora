@@ -16,6 +16,7 @@ import { formatMoney } from "../../ui/format.ts";
 import { Page } from "../../ui/Page.tsx";
 import { Segmented } from "../../ui/Segmented.tsx";
 import { useT } from "../../ui/useLanguage.ts";
+import { ReceiptStop } from "../receipts/ReceiptStop.tsx";
 import { OrgRequired } from "../shell/OrgRequired.tsx";
 import { useCommand } from "../workspace/useCommand.ts";
 import { useWorkspace } from "../workspace/WorkspaceContext.ts";
@@ -45,18 +46,20 @@ function SendMoney({ account }: { account: OrgAccount }) {
 			title={t("Send money")}
 			lead={t("From the account of {organization}.", { organization: account.org.name })}
 		>
-			{batches && (
-				<Segmented<"one" | "several">
-					label={t("Recipients")}
-					value={mode}
-					onChange={setMode}
-					options={[
-						{ value: "one", label: t("One recipient") },
-						{ value: "several", label: t("Several (batch)") },
-					]}
-				/>
-			)}
-			{mode === "several" ? <BatchForm account={account} /> : <PayForm account={account} />}
+			<ReceiptStop account={account}>
+				{batches && (
+					<Segmented<"one" | "several">
+						label={t("Recipients")}
+						value={mode}
+						onChange={setMode}
+						options={[
+							{ value: "one", label: t("One recipient") },
+							{ value: "several", label: t("Several (batch)") },
+						]}
+					/>
+				)}
+				{mode === "several" ? <BatchForm account={account} /> : <PayForm account={account} />}
+			</ReceiptStop>
 		</Page>
 	);
 }

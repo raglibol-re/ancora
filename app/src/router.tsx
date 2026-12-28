@@ -20,6 +20,7 @@ import { PayPage } from "./features/pay/PayPage.tsx";
 import { PayeesPage } from "./features/payees/PayeesPage.tsx";
 import { PotPage } from "./features/pot/PotPage.tsx";
 import { ProfilePage } from "./features/profile/ProfilePage.tsx";
+import { ReceiptsPage } from "./features/receipts/ReceiptsPage.tsx";
 import { RulesPage } from "./features/rules/RulesPage.tsx";
 import { SettingsPage } from "./features/settings/SettingsPage.tsx";
 import { AppShell } from "./features/shell/AppShell.tsx";
@@ -52,6 +53,7 @@ export const router = createBrowserRouter([
 			{ path: "pay", element: <PayPage /> },
 			{ path: "payees", element: <PayeesPage /> },
 			{ path: "activity", element: <ActivityPage /> },
+			{ path: "receipts", element: <ReceiptsPage /> },
 			{ path: "links", element: <LinksPage /> },
 			{ path: "deals", element: <DealsPage /> },
 			{ path: "audit", element: <AuditPage /> },

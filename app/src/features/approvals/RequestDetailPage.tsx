@@ -4,6 +4,7 @@ import { formatDateTime } from "../../ui/format.ts";
 import { Page } from "../../ui/Page.tsx";
 import { useT } from "../../ui/useLanguage.ts";
 import { DiscussionCard } from "../discussion/DiscussionCard.tsx";
+import { RequestReceiptsCard } from "../receipts/RequestReceiptsCard.tsx";
 import { describeEvaluation } from "../requests/describe.ts";
 import { RequestCard } from "../requests/RequestCard.tsx";
 import { useWorkspace } from "../workspace/WorkspaceContext.ts";
@@ -49,6 +50,7 @@ export function RequestDetailPage() {
 					</ul>
 				</Card>
 			)}
+			<RequestReceiptsCard account={account} request={request} />
 			<DiscussionCard account={account} request={request} />
 			{preferences.expertMode && <ExpertDetails account={account} request={request} />}
 		</Page>

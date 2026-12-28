@@ -110,6 +110,8 @@ Status: **Testnet** runs on ancora's contracts on the Stellar testnet · **Previ
 | Multi-asset balances | Balances per stablecoin with a headline total in the home currency | Testnet |
 | Reserve | Per-asset DeFindex vault (Blend strategy), value and earnings read from the vault | Testnet (BlendUSDC) |
 | Activity and statements | Searchable history from the ledger's events, monthly statements, CSV export | Testnet |
+| Receipts | A file or a note per payment with invoice number, type and non-profit area, encrypted on the device; optional stop on the Send page when receipts are missing (app only, not enforced by the account) | Preview (stored off-chain) |
+| DATEV export | A month's bookings as a file in the DATEV format, without tax keys or receipts | Preview, not yet tested in DATEV |
 | Add money | From Freighter, Hana, xBull or Albedo, or test money from ancora's operator | Testnet |
 
 **Privacy and security**
@@ -213,7 +215,7 @@ Production deploys from `main` to one Vercel project (Root Directory `app`). Pas
 - **Fees are sponsored** by ancora's operator. Testnet fees are currently far above mainnet's because testnet state exceeds its rent target ([details](docs/ARCHITECTURE.md)).
 - **Test money:** BlendUSDC and Circle USDC refill automatically; Circle EURC depends on a captcha-gated faucet and is often unavailable, which the app shows per asset.
 - **Scheduled runs** (standing orders, requests past their objection window) happen daily (not when devices send for themselves, see [Architecture](docs/ARCHITECTURE.md#sending-from-the-device)), when a member opens the organization, or on demand. Missed runs are skipped, not caught up.
-- **Off-chain records:** discussions, pictures and notification subscriptions are stored by ancora's server, checked against the contracts, and not yet signed by the author's passkey.
+- **Off-chain records:** discussions, pictures and notification subscriptions are stored by ancora's server, checked against the contracts, and not yet signed by the author's passkey. Receipts are encrypted on the device and readable only by the organization; they are not backed up yet, so keep the originals.
 - **Organizations are contract addresses (C…).** A plain Stellar payment can't reach them; use "Add money" or a wallet that can pay contracts.
 - **The confidential pot is a preview:** not audited, and OpenZeppelin's proving setup is provisional.
 

@@ -9,6 +9,7 @@ import {
 	HomeIcon,
 	InboxIcon,
 	OrganizationIcon,
+	ReceiptIcon,
 	RulesIcon,
 	SealIcon,
 	SendIcon,
@@ -39,6 +40,7 @@ export const primaryItems: readonly NavItem[] = [
 	{ to: "/app/pay", label: msg("Send"), icon: <SendIcon />, inTabBar: true },
 	{ to: "/app/approvals", label: msg("Approvals"), icon: <ApprovalsIcon />, inTabBar: true },
 	{ to: "/app/activity", label: msg("Activity"), icon: <ActivityIcon />, inTabBar: false },
+	{ to: "/app/receipts", label: msg("Receipts"), icon: <ReceiptIcon />, inTabBar: false },
 	{ to: "/app/deals", label: msg("Deals"), icon: <DealsIcon />, inTabBar: false },
 	{ to: "/app/pot", label: msg("Confidential pot"), icon: <SealIcon />, inTabBar: false },
 ];

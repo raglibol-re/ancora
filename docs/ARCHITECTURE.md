@@ -8,13 +8,13 @@ How ancora is built: what runs where, how the app is layered, what each contract
 flowchart LR
   subgraph Vercel["One Vercel project (root: app/)"]
     SPA["PWA: landing /, app /app/*, /admin"]
-    API["Vercel Functions /api/*<br/>relay, create-organization, due, test-money,<br/>finish-recovery, discussions, image, notifications,<br/>registry-name, wallet-index, health, admin"]
+    API["Vercel Functions /api/*<br/>relay, create-organization, due, test-money,<br/>finish-recovery, discussions, receipts, image, notifications,<br/>registry-name, wallet-index, health, admin"]
   end
   Browser["Browser / installed PWA<br/>passkeys (WebAuthn)"] --> SPA
   SPA --> API
   SPA --> RPC["Stellar testnet RPC"]
   API --> RPC
-  API --> DB["Neon Postgres (pictures, discussions, push subscriptions,<br/>registry names, organization list)"]
+  API --> DB["Neon Postgres (pictures, discussions, encrypted receipts, push subscriptions,<br/>registry names, organization list)"]
   RPC --> Person["Person: OZ smart account<br/>(passkey signer) = ancora ID"]
   RPC --> Org["Organization: ancora_organization<br/>USDC, roles, rules, requests"]
   RPC --> Registry["ancora_registry<br/>profiles, organizations per person"]
@@ -76,7 +76,8 @@ Features never talk to the outside world directly. They use one `DataSource` int
 - a snapshot of the person's workspace, plus commands;
 - `identity` (optional): sign-in, sign-out, profile, for sources where the person is real;
 - `funding` (optional): connect a Stellar wallet and deposit into an organization. The testnet adapter backs it with Stellar Wallets Kit, loaded on demand (`walletFunding.ts`);
-- `discussions`: post, react, mark answered.
+- `discussions`: post, react, mark answered;
+- `receipts` (optional): list, add, open, and the rule on missing ones.
 
 | Implementation | Where | Status |
 |----------------|-------|--------|
@@ -243,6 +244,7 @@ Related actions share one function, split by HTTP method. The Pro plan sets no l
 | `finish-recovery` | Submits `finish_claim` for a person | None needed: the recovery contract checks guardians and time |
 | `test-money` | Sends test stablecoins from the operator's float to an organization | Testnet only; the operator can give, not take |
 | `discussions` | Discussion entries and reactions | Membership read from the organization contract |
+| `receipts` | Encrypted receipts per payment and the rule on missing ones | [Caller proof](#receipts-and-the-datev-export); role and auditors read from the contracts |
 | `image` | Stores and serves pictures by content hash (≤ 300 KB, type checked) | None: the on-chain owner decides which picture an address shows |
 | `notifications` | Web push subscriptions per person and device | None: notifications repeat only public on-chain facts |
 | `registry-name` | Name per organization on the Stellar Registry | Members only |
@@ -323,10 +325,21 @@ One Neon Postgres database; schema in `app/db/schema.sql`, access only through `
 | `organizations` | The scheduler's list | Planned to move on-chain (see ROADMAP) |
 | `registry_names` | Name per organization on the Stellar Registry | The registry resolves name → contract only |
 | `discussion_entries`, `discussion_reactions` | Discussion on requests | Conversation, not account state |
+| `receipts` | Receipts per movement of money, encrypted on the device | Files with personal data; not backed up yet (DECISIONS, 2026-12-28) |
+| `receipt_rules` | Whether missing receipts stop members on the Send page | An app reminder, not an account rule; not backed up yet |
 | `push_subscriptions` | Web push endpoints per person and device | Device-specific, not account state |
 | `fee_key_grants` | XLM given to devices' fee keys, for the daily limits | Operating data of ancora's server; not backed up |
 | `announced_transactions` | Hashes whose notifications went out, for a day | Keeps a message from being repeated; not backed up |
 | `images` | Profile pictures and logos, by SHA-256 | Too large for contract storage; the URL is written on-chain |
+
+### Receipts and the DATEV export
+
+- **What a receipt hangs on.** `StatementItem.ref`: `pay-<request>`, `pay-<request>-<line>` for a batch, `in-evt-<ledger event>` for money received.
+- **Encryption.** `adapters/testnet/receiptSupport.ts` seals details and file with the organization key of the current epoch (AES-256-GCM, bound to organization, movement and receipt). Photos are re-encoded in the browser first, which makes them smaller and drops their metadata. Files go up to 3 MB because Vercel takes request bodies up to 4.5 MB.
+- **Caller proof.** `shared/callerProof.ts`: device and server agree on a secret from the person's X25519 key (public half in the keyring contract) and the server's (derived from the operator secret; public half from `GET /api/receipts`). The device sends an HMAC over time and payload, valid for five minutes.
+- **Access.** `api/_lib/receiptRules.ts`: everyone above the lowest role and the auditors read all receipts; the lowest role reads what it added and adds to payments it requested. 200 receipts per organization and day.
+- **Missing receipts.** `domain/receipts.ts` decides, `ReceiptStop` shows it in place of the send form. App only.
+- **Export.** `domain/datevExport.ts` turns movements and receipts into bookings, `domain/datevFile.ts` writes them. A payment is booked on the day its transfer went out (`domain/paymentDates.ts`) and, if the history doesn't reach that far, on the day it was requested. The accountant's numbers stay in the browser.
 
 ## Backups
 

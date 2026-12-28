@@ -105,7 +105,7 @@ Gaps measured against Revolut Business for everyday banking and Squads (Solana) 
 ### Everyday banking
 
 1. **Notifications:** money received (needs ledger events, not the relayer), a refused standing order, email through a partner.
-2. **Receipts and attachments** per payment (off-chain, hash on the request); opening balances once full history is indexed.
+2. **Receipts:** done in the app (encrypted, off-chain, DATEV file). Open: a backup copy within the EU, a deletion routine once the retention period is over, a hash on the payment request and, with it, a stop the account enforces; opening balances once full history is indexed.
 3. **Reimbursement claims** by members, on top of batch payments.
 4. **Payment links:** reminders, card and bank payment through a ramp partner, a notification when a link is paid.
 5. **Sub-accounts:** pots per project or team with their own budgets and views.
@@ -118,7 +118,7 @@ Gaps measured against Revolut Business for everyday banking and Squads (Solana) 
 2. **More policy:** velocity limits for the whole organization, emergency freeze by a quorum, time locks per tier (the objection window exists), template switching on-chain.
 3. **Keys:** hardware security keys tested through the passkey flow, moving and backing up the ML-DSA seal key, passkey re-authentication for sensitive actions.
 4. **Lifeline:** reminders before a claim (M2), professional guardians.
-5. **Integrations:** signed audit-log export, webhooks, an SDK, accounting exports (DATEV, QuickBooks).
+5. **Integrations:** signed audit-log export, webhooks, an SDK, accounting exports beyond the DATEV file: a test import with an accountant, DATEV Rechnungsdatenservice (carries the receipts too), QuickBooks.
 
 ### Platform
 

@@ -156,3 +156,10 @@ export const ReceiveIcon = () => (
 		<path d="M6 13l6 6 6-6" />
 	</Icon>
 );
+
+export const ReceiptIcon = () => (
+	<Icon>
+		<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" />
+		<path d="M9 8h6M9 12h6" />
+	</Icon>
+);

@@ -38,6 +38,7 @@ import {
 	withReaction,
 } from "../../domain/discussion.ts";
 import type { Cents } from "../../domain/money.ts";
+import type { ReceiptSupport } from "../../domain/receipts.ts";
 import { err, ok, type Result } from "../../domain/result.ts";
 import { bookUse } from "../../domain/rules/controls.ts";
 import {
@@ -59,6 +60,7 @@ import {
 	sealRequest,
 } from "../../domain/rules/requests.ts";
 import { LocalLifeline } from "./localLifeline.ts";
+import { createLocalReceipts } from "./localReceipts.ts";
 import { type KeyValueStorage, notFound, WorkspaceStore } from "./workspaceStore.ts";
 
 export const notAllowed = (message: string) => err(ruleError("not-allowed", message));
@@ -166,6 +168,7 @@ export class LocalDataSource implements DataSource {
 				return ok(thread.map((e) => (e.id === entryId ? { ...e, answered: true } : e)));
 			}),
 	};
+	readonly receipts: ReceiptSupport;
 	readonly payments: "auto" | "manual";
 	readonly supportsReserve: boolean = true;
 	readonly availableAssets: readonly AssetOption[];
@@ -187,6 +190,11 @@ export class LocalDataSource implements DataSource {
 			payments: options.payments,
 			clock: this.clock,
 			seed: () => options.seed(this.clock()),
+		});
+		this.receipts = createLocalReceipts({
+			account: (orgId) => this.store.account(orgId),
+			clock: this.clock,
+			newId: this.newId,
 		});
 		this.lifeline = new LocalLifeline({
 			clock: this.clock,

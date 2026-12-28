@@ -5,6 +5,8 @@ import {
 	encryptNote,
 	newKeyPair,
 	newOrganizationKey,
+	openBytes,
+	sealBytes,
 	unwrapKey,
 	wrapKey,
 } from "./privateCrypto.ts";
@@ -40,5 +42,14 @@ describe("private details", () => {
 	it("know when a note is too long to encrypt into a reference", () => {
 		expect(fitsPrivately("x".repeat(70), 1)).toBe(true);
 		expect(fitsPrivately("x".repeat(80), 1)).toBe(false);
+	});
+
+	it("open a sealed file only with its key and in its place", async () => {
+		const key = newOrganizationKey();
+		const file = new TextEncoder().encode("invoice");
+		const sealed = await sealBytes(file, key, "org/pay-1/file");
+		expect(await openBytes(sealed, key, "org/pay-1/file")).toEqual(file);
+		await expect(openBytes(sealed, key, "org/pay-2/file")).rejects.toThrow();
+		await expect(openBytes(sealed, newOrganizationKey(), "org/pay-1/file")).rejects.toThrow();
 	});
 });

@@ -160,6 +160,9 @@ function Activity({ account }: { account: OrgAccount }) {
 					>
 						{t("Statement for {month}", { month: monthLabel(statementMonth) })}
 					</Link>
+					<Link to="/app/receipts" className={buttonClass("secondary")}>
+						{t("Receipts and DATEV export")}
+					</Link>
 				</div>
 			</Card>
 

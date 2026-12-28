@@ -6,6 +6,8 @@ Notable changes to ancora, newest first. The project is in public preview on the
 
 ### Added
 
+- Receipts per payment, under *Receipts* and on each payment: a PDF or photo (or the reason there is none), invoice number, counterparty, type, non-profit area and ledger account. Encrypted on the device; needs private details. Organizations can let missing receipts stop a member on the Send page, a reminder in the app that the account doesn't enforce. Needs the new tables of `app/db/schema.sql`.
+- Export for DATEV: a month's bookings as a file in the DATEV format, for members who keep the books and for auditors. Not yet tested with DATEV's own software.
 - Members' devices can send their transactions to Stellar themselves instead of through ancora's server. Off by default; `VITE_SUBMIT_FROM=device` switches a deployment over. The device pays network fees from its own small account, which ancora tops up, and standing orders run when a member opens ancora, with a reminder on the day. See `docs/ARCHITECTURE.md`, *Sending from the device*.
 
 ### Fixed
