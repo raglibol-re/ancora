@@ -28,7 +28,7 @@ STELLAR_REGISTRY_CONTRACT=""
 # assets (from https://orchestrator-testnet.reflector.network/config, checked 1 Nov 2026).
 FX_ORACLE="${FX_ORACLE:-CCSSOHTBL3LEWUCBBEB5NJFC2OKFRC74OWEIJIZLRJBGAAU4VMU5NV4W}"
 PASSPHRASE="Test SDF Network ; September 2015"
-DEPLOYER="ancora-deployer"
+DEPLOYER="ancora-startup"
 
 # BlendUSDC: Stellar Asset Contract of USDC:GATALT… issued by Blend's testnet faucet (7 decimals).
 BLEND_USDC="CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU"
@@ -59,7 +59,11 @@ RELAYER_URL="/api/relay"
 # Keep at least this much XLM (in stroops) for sponsored fees. Testnet rent is escalated while its
 # Soroban state is above target (~20–50 XLM per passkey transaction; see docs/DECISIONS.md).
 MIN_XLM_FLOAT=30000000000 # 3,000 XLM
-PRODUCTION_ORIGIN="https://ancora-gray.vercel.app"
+PRODUCTION_ORIGIN="https://ancora-startup.vercel.app"
+# The Vercel project of the `startup` branch (docs/STARTUP_BRANCH.md). Set here so that the CLI
+# never uses a checkout's own link, which may point at the original project.
+VERCEL_TEAM="team_xirrUVu2J9SfwzpeKmFiMfK6"
+VERCEL_PROJECT="prj_0FwI82sGrRB7roNGZZt8GpA6ecyS"
 NATIVE_XLM_SAC="CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -220,20 +224,29 @@ verify_external_contracts() {
 	fi
 }
 
+# An id from app/.env.testnet, but only when the operator running this script deployed it. The file
+# may still name the original's contracts, which this environment must not take over.
+own_id() {
+	local operator
+	operator="$(sed -n 's/^VITE_DEPLOYER_ADDRESS=//p' "$ENV_FILE" 2>/dev/null | head -1)"
+	[[ "$operator" == "$DEPLOYER_ADDRESS" ]] || return 0
+	sed -n "s/^$1=//p" "$ENV_FILE" | head -1
+}
+
 # ancora's own contracts: the organization WASM (uploaded once per build; the operator deploys an
 # instance per organization) and the registry (deployed once, id kept in app/.env.testnet).
 ensure_ancora_contracts() {
 	say "ancora contracts"
 	local wasm_dir="$ROOT/contracts/target/wasm32v1-none/release"
-	REGISTRY_CONTRACT="$(sed -n 's/^VITE_REGISTRY_CONTRACT=//p' "$ENV_FILE" 2>/dev/null | head -1)"
-	SEAL_VERIFIER="$(sed -n 's/^VITE_SEAL_VERIFIER=//p' "$ENV_FILE" 2>/dev/null | head -1)"
-	DEAL_CONTRACT="$(sed -n 's/^VITE_DEAL_CONTRACT=//p' "$ENV_FILE" 2>/dev/null | head -1)"
-	KEYRING_CONTRACT="$(sed -n 's/^VITE_KEYRING_CONTRACT=//p' "$ENV_FILE" 2>/dev/null | head -1)"
-	POT_VERIFIER="$(sed -n 's/^VITE_POT_VERIFIER=//p' "$ENV_FILE" 2>/dev/null | head -1)"
-	POT_AUDITORS="$(sed -n 's/^VITE_POT_AUDITORS=//p' "$ENV_FILE" 2>/dev/null | head -1)"
-	POT_CONTRACT="$(sed -n 's/^VITE_POT_CONTRACT=//p' "$ENV_FILE" 2>/dev/null | head -1)"
-	RECOVERY_CONTRACT="$(sed -n 's/^VITE_RECOVERY_CONTRACT=//p' "$ENV_FILE" 2>/dev/null | head -1)"
-	ORG_WASM_HASH="$(sed -n 's/^VITE_ORG_WASM_HASH=//p' "$ENV_FILE" 2>/dev/null | head -1)"
+	REGISTRY_CONTRACT="$(own_id VITE_REGISTRY_CONTRACT)"
+	SEAL_VERIFIER="$(own_id VITE_SEAL_VERIFIER)"
+	DEAL_CONTRACT="$(own_id VITE_DEAL_CONTRACT)"
+	KEYRING_CONTRACT="$(own_id VITE_KEYRING_CONTRACT)"
+	POT_VERIFIER="$(own_id VITE_POT_VERIFIER)"
+	POT_AUDITORS="$(own_id VITE_POT_AUDITORS)"
+	POT_CONTRACT="$(own_id VITE_POT_CONTRACT)"
+	RECOVERY_CONTRACT="$(own_id VITE_RECOVERY_CONTRACT)"
+	ORG_WASM_HASH="$(own_id VITE_ORG_WASM_HASH)"
 	if $CHECK_ONLY; then
 		[[ -n "$ORG_WASM_HASH" ]] && ok "organization WASM $ORG_WASM_HASH" || problem "organization WASM hash missing"
 		if [[ -n "$REGISTRY_CONTRACT" ]] && contract_exists "$REGISTRY_CONTRACT"; then
@@ -455,6 +468,7 @@ sync_vercel() {
 	command -v vercel >/dev/null || die "vercel CLI is required for --sync-vercel."
 	(
 		cd "$ROOT"
+		export VERCEL_ORG_ID="$VERCEL_TEAM" VERCEL_PROJECT_ID="$VERCEL_PROJECT"
 		vercel_env STELLAR_RPC_URL "$RPC_URL"
 		vercel_env STELLAR_NETWORK_PASSPHRASE "$PASSPHRASE"
 		vercel_env ACCOUNT_WASM_HASH "$KIT_ACCOUNT_WASM_HASH"
