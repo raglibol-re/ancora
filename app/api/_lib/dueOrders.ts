@@ -38,6 +38,19 @@ async function standingOrdersOf(
 	}
 }
 
+/** Whether an active standing order's next run lies at or before `atSeconds`. */
+export const isOrderDue = (order: Record<string, unknown>, atSeconds: number): boolean =>
+	order.active === true && Number(order.next_at) <= atSeconds;
+
+/** Whether an approved request's objection window ends at or before `atSeconds`. */
+export function isRequestDue(request: Record<string, unknown>, atSeconds: number): boolean {
+	const status = Array.isArray(request.status) ? request.status[0] : request.status;
+	const after = request.execute_after;
+	return (
+		status === "Scheduled" && after !== null && after !== undefined && Number(after) <= atSeconds
+	);
+}
+
 export async function runDueOrders(
 	config: ServerConfig,
 	operator: Keypair,
@@ -57,7 +70,7 @@ export async function runDueOrders(
 			continue;
 		}
 		for (const order of orders) {
-			if (order.active !== true || Number(order.next_at) > nowSeconds) continue;
+			if (!isOrderDue(order, nowSeconds)) continue;
 			report.due += 1;
 			const orderId = Number(order.id);
 			try {
@@ -98,10 +111,7 @@ export async function runDueRequests(
 			nativeToScVal(50, { type: "u32" }),
 		]).catch(() => [])) as Record<string, unknown>[];
 		for (const request of requests) {
-			const status = Array.isArray(request.status) ? request.status[0] : request.status;
-			const after = request.execute_after;
-			if (status !== "Scheduled" || after === null || after === undefined) continue;
-			if (Number(after) > nowSeconds) continue;
+			if (!isRequestDue(request, nowSeconds)) continue;
 			const requestId = Number(request.id);
 			try {
 				const hash = await invokeAsServer(

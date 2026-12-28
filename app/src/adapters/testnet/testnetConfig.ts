@@ -44,6 +44,8 @@ export type TestnetConfig = {
 	potContract: string;
 	potVerifier: string;
 	potAuditors: string;
+	/** Who sends transactions: "device" for this device; empty or "server" for the relayer. */
+	submitFrom: string;
 };
 
 /** Keys that may be empty without disabling the testnet. */
@@ -55,6 +57,7 @@ const OPTIONAL: ReadonlySet<keyof TestnetConfig> = new Set([
 	"potContract",
 	"potVerifier",
 	"potAuditors",
+	"submitFrom",
 ]);
 
 type EnvSource = Record<string, string | boolean | undefined>;
@@ -87,6 +90,7 @@ const KEYS: Record<keyof TestnetConfig, string> = {
 	potContract: "VITE_POT_CONTRACT",
 	potVerifier: "VITE_POT_VERIFIER",
 	potAuditors: "VITE_POT_AUDITORS",
+	submitFrom: "VITE_SUBMIT_FROM",
 };
 
 export type AssetOption = Asset & { label: string };

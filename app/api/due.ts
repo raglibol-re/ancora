@@ -1,8 +1,10 @@
 import { Contract, Keypair, nativeToScVal, StrKey } from "@stellar/stellar-sdk";
 import { requireAdmin } from "./_lib/adminAuth.js";
 import { isOrganization } from "./_lib/contracts.js";
+import { devicesSubmit, refuseIfDevicesSubmit } from "./_lib/deviceSubmission.js";
 import { runDueDeals } from "./_lib/dueDeals.js";
 import { runDueOrders, runDueRequests } from "./_lib/dueOrders.js";
+import { remindOfDue } from "./_lib/dueReminders.js";
 import { apiHandler, RequestError, readJsonObject } from "./_lib/http.js";
 import { invokeAsServer } from "./_lib/ledger.js";
 import { rememberOrganization } from "./_lib/organizationIndex.js";
@@ -16,6 +18,8 @@ import { required, serverConfig } from "./_lib/serverConfig.js";
 // - POST { organization, requestId }: execute one request whose objection window has passed.
 // - POST { organization, orderId }: run one due standing order.
 // - POST { organization }: add an organization to the scheduler's index.
+// Where devices send for themselves (VITE_SUBMIT_FROM=device), GET reminds people instead and the
+// two runs of one item are refused: the device sends them.
 
 export const config = { maxDuration: 120 };
 
@@ -25,6 +29,7 @@ const runAllDue = apiHandler("GET", async (request) => {
 		secret !== undefined && request.headers.get("authorization") === `Bearer ${secret}`;
 	if (!fromCron) requireAdmin(request, process.env.ADMIN_PASSPHRASE);
 	const settings = serverConfig();
+	if (devicesSubmit()) return remindOfDue(settings);
 	const operator = Keypair.fromSecret(required("DEPLOYER_SECRET"));
 	const orders = await runDueOrders(settings, operator);
 	const requests = await runDueRequests(settings, operator);
@@ -48,6 +53,7 @@ const runOne = apiHandler("POST", async (request) => {
 		await rememberOrganization(organization);
 		return { indexed: true };
 	}
+	refuseIfDevicesSubmit();
 	const [fn, id] = positive(requestId)
 		? (["execute", requestId] as const)
 		: positive(orderId)

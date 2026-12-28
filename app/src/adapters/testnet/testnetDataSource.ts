@@ -22,10 +22,12 @@ import type { KeyValueStorage } from "../local/workspaceStore.ts";
 import type { CommandDeps } from "./commandDeps.ts";
 import { createContinuitySupport } from "./continuitySupport.ts";
 import { createDealSupport } from "./dealSupport.ts";
+import { sendDecidedCall } from "./decidedCalls.ts";
 import { createDeviceKeySupport } from "./deviceKeySupport.ts";
+import { deviceSubmission } from "./deviceSubmission.ts";
 import { createDiscussionSupport } from "./discussionSupport.ts";
 import { DiscussionThreads } from "./discussionThreads.ts";
-import { DueOrderRuns } from "./dueOrderRuns.ts";
+import { type DueOrder, DueOrderRuns } from "./dueOrderRuns.ts";
 import { backfillHistory } from "./historyBackfill.ts";
 import { type HistoryCache, historyCache } from "./historyCache.ts";
 import { createIdentitySupport } from "./identitySupport.ts";
@@ -72,6 +74,7 @@ export class TestnetDataSource {
 	readonly registryNames: RegistryNameSupport | null;
 	readonly releases: ReleaseSupport | null;
 	readonly deals: DealSupport | null;
+	readonly feeAccount: (() => Promise<string>) | null;
 	readonly fxOracle: string | null;
 	readonly continuity: ContinuitySupport;
 	readonly privacy: PrivacySupport | null;
@@ -118,6 +121,7 @@ export class TestnetDataSource {
 			account: (orgId) => source.account(orgId),
 			invoke: source.session.invoke,
 			post: postToServer,
+			sendDecided: (call) => sendDecidedCall(config, call),
 			refresh: () => source.refresh(),
 			protectNote: (orgId, actorId, note, onChain) =>
 				source.protectNote(orgId, actorId, note, onChain),
@@ -199,6 +203,8 @@ export class TestnetDataSource {
 			failed,
 			refresh,
 		});
+		const device = deviceSubmission(config);
+		this.feeAccount = device ? () => device.account() : null;
 		this.fxOracle = config.fxOracle || null;
 		this.privateKeys = config.keyringContract
 			? createPrivateKeys({
@@ -358,26 +364,29 @@ export class TestnetDataSource {
 		this.notify();
 	}
 
-	/** Runs the due standing orders of my organizations (see dueOrderRuns.ts). */
+	/** Runs what is due in my organizations (see dueOrderRuns.ts). */
 	private async runDueOrders(me: string): Promise<void> {
 		const now = Date.now();
-		const due = this.snapshot.accounts.flatMap((account) =>
-			(account.standingOrders ?? [])
-				.filter((order) => order.active && order.nextAt <= now)
-				.map((order) => ({ orgId: account.org.id, id: order.id }))
-				.filter((order) => this.orderRuns.canTry(order)),
-		);
+		const due = this.snapshot.accounts
+			.flatMap((account): DueOrder[] => {
+				const orgId = account.org.id;
+				const orders = (account.standingOrders ?? [])
+					.filter((order) => order.active && order.nextAt <= now)
+					.map((order) => ({ orgId, kind: "order" as const, id: order.id }));
+				const requests = account.requests
+					.filter((request) => this.feeAccount !== null && request.status === "ready")
+					.map((request) => ({ orgId, kind: "request" as const, id: request.id }));
+				return [...orders, ...requests];
+			})
+			.filter((call) => this.orderRuns.canTry(call));
 		if (due.length === 0 || this.me?.id !== me) return;
 		const ran = await this.orderRuns.run(
 			due,
 			async (order) => {
-				const result = await postToServer("/api/due", {
-					organization: order.orgId,
-					orderId: Number(order.id),
-				});
+				const result = await sendDecidedCall(this.config, order);
 				return result.ok ? { ok: true } : { ok: false, message: result.error.message };
 			},
-			(message) => this.record("standing order", message),
+			(message) => this.record("due payment", message),
 		);
 		// Only a run changes what the chain says; after a failure the next poll tries again.
 		if (ran) await this.refresh();

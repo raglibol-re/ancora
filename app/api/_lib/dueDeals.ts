@@ -12,6 +12,8 @@ export type DueRelease = { deal: number; milestone: number; hash?: string; error
 
 type NativeDeal = {
 	id: unknown;
+	/** The organization that delivers and is paid. */
+	party_b?: unknown;
 	status: unknown;
 	objection_seconds: unknown;
 	milestones: { status: unknown; requested_at: unknown }[];
@@ -38,6 +40,15 @@ export function dueMilestones(
 	return [...due.values()];
 }
 
+/** The deals an organization is a party to; empty when there are none or they can't be read. */
+export async function dealsOf(config: ServerConfig, organization: string): Promise<NativeDeal[]> {
+	if (!config.dealContract) return [];
+	const rows = await readView(config, config.dealContract, "deals_of", [
+		new Address(organization).toScVal(),
+	]).catch(() => []);
+	return Array.isArray(rows) ? (rows as NativeDeal[]) : [];
+}
+
 export async function runDueDeals(
 	config: ServerConfig,
 	operator: Keypair,
@@ -46,10 +57,7 @@ export async function runDueDeals(
 	if (!config.dealContract) return [];
 	const deals: NativeDeal[] = [];
 	for (const organization of await listOrganizations()) {
-		const rows = await readView(config, config.dealContract, "deals_of", [
-			new Address(organization).toScVal(),
-		]).catch(() => []);
-		if (Array.isArray(rows)) deals.push(...(rows as NativeDeal[]));
+		deals.push(...(await dealsOf(config, organization)));
 	}
 	const runs: DueRelease[] = [];
 	for (const { deal, milestone } of dueMilestones(deals, nowSeconds)) {

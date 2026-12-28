@@ -95,6 +95,7 @@ export class LocalDataSource implements DataSource {
 	/** Deals run in the deal contract on the testnet; sample data has none. */
 	readonly deals = null;
 	/** No live exchange rates in sample data; other currencies take the strictest approvals. */
+	readonly feeAccount = null;
 	readonly fxOracle = null;
 	/** Succession claims and seal keys need the ledger's clock and a device key: testnet only. */
 	readonly continuity = null;

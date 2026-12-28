@@ -6,6 +6,7 @@ import { Page } from "../../ui/Page.tsx";
 import { useT } from "../../ui/useLanguage.ts";
 import { OrgRequired } from "../shell/OrgRequired.tsx";
 import { useWorkspace } from "../workspace/WorkspaceContext.ts";
+import { FeeAccountCard } from "./FeeAccountCard.tsx";
 import { LogoCard } from "./LogoCard.tsx";
 import { OrgCodeCard } from "./OrgCodeCard.tsx";
 import { PrivacyCard } from "./PrivacyCard.tsx";
@@ -41,6 +42,7 @@ export function SettingsPage() {
 					</>
 				)}
 			</OrgRequired>
+			{preferences.expertMode && <FeeAccountCard />}
 			{preferences.expertMode && <TestnetDeployments />}
 		</Page>
 	);
