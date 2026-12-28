@@ -65,7 +65,7 @@ All documented in `app/.env.example`; local values live in the gitignored `app/.
 
 **Backups and restore.** Steps in ARCHITECTURE, [Backups](ARCHITECTURE.md#backups). By hand: `pnpm db:backup <file>` and `pnpm db:restore <file>`.
 
-**Releases of the contracts.** Contract versions are published on the Stellar Registry by the operator (`scripts/publish-registry.sh --publish` after bumping `contracts/Cargo.toml`). Order: dry run, `--publish`, then `scripts/setup-testnet.sh --sync-vercel` so new organizations are deployed from the same Wasm, then commit `app/.env.testnet`. Existing organizations move over under Settings → Organization code. Prepared but not published as of 28 Dec 2026: 0.12.0, which ends the founder's direct rights for good. Never redeploy the registry or recovery contract: every organization stores their addresses.
+**Releases of the contracts.** Contract versions are published on the Stellar Registry by the operator (`scripts/publish-registry.sh --publish` after bumping `contracts/Cargo.toml`). Never redeploy the registry or recovery contract: every organization stores their addresses.
 
 ## Testing
 
