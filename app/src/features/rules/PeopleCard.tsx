@@ -11,6 +11,7 @@ import { currencySymbol, formatMoney } from "../../ui/format.ts";
 import { SimulatedTag } from "../../ui/SimulatedTag.tsx";
 import { useT } from "../../ui/useLanguage.ts";
 import { useWorkspace } from "../workspace/WorkspaceContext.ts";
+import { LimitNote } from "./LimitNote.tsx";
 import styles from "./PeopleCard.module.css";
 import { useProposeChange } from "./useProposeChange.ts";
 
@@ -119,6 +120,7 @@ export function PeopleCard({ account }: { account: OrgAccount }) {
 					);
 				})}
 			</ul>
+			<LimitNote account={account} />
 
 			{(onTestnet || outside.length > 0) && (
 				<form className={styles.invite} onSubmit={invite}>

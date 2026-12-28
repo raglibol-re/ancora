@@ -19,7 +19,13 @@ export type AdminHealth = {
 		floats: { symbol: string; token: string; stroops: string }[];
 		channels: { ready: number; total: number };
 	} | null;
-	relayer: { allowedOrigins: string[]; rpcUrl: string; submitFrom: SubmitFrom };
+	relayer: {
+		allowedOrigins: string[];
+		rpcUrl: string;
+		submitFrom: SubmitFrom;
+		/** Fees booked in the last day against the total for everyone; null: the limits are off. */
+		feeUse: { usedStroops: string; limitStroops: string } | null;
+	};
 };
 
 export class AdminError extends Error {

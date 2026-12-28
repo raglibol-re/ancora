@@ -347,6 +347,10 @@ export const de: Readonly<Record<string, string>> = {
 	"This device sends your transactions to Stellar itself. It pays the network fees from its own small account, which ancora tops up. That account can't move your organization's money.":
 		"Dieses Gerät sendet Ihre Transaktionen selbst an Stellar. Die Netzwerkgebühren zahlt es aus einem eigenen kleinen Konto, das ancora auffüllt. Dieses Konto kann das Geld Ihrer Organisation nicht bewegen.",
 	"Fee account of this device": "Gebührenkonto dieses Geräts",
+	"Too many pictures were uploaded today, so this one wasn't stored. Try again tomorrow.":
+		"Heute wurden zu viele Bilder hochgeladen, deshalb wurde dieses nicht gespeichert. Versuchen Sie es morgen wieder.",
+	"Too many entries were saved today, so this one wasn't. Try again tomorrow.":
+		"Heute wurden zu viele Einträge gespeichert, deshalb wurde dieser nicht gespeichert. Versuchen Sie es morgen wieder.",
 	"ancora's budget for network fees is used up for today. Try again tomorrow.":
 		"Das Budget von ancora für Netzwerkgebühren ist für heute aufgebraucht. Versuchen Sie es morgen wieder.",
 	"This device has too little for the network fee. Try again in a moment.":
@@ -1772,6 +1776,10 @@ export const de: Readonly<Record<string, string>> = {
 		"{needed} von {total} Vertrauenspersonen können einen neuen Pass für Sie bestätigen. Details unten.",
 	"No spending limit: every payment follows the rules.":
 		"Kein Ausgabelimit: Jede Zahlung folgt den Regeln.",
+	"These rules ask for no approval on any payment, so a spending limit doesn't cap what a member can pay.":
+		"Diese Regeln verlangen für keine Zahlung eine Freigabe. Ein Ausgabelimit begrenzt deshalb nicht, was ein Mitglied zahlen kann.",
+	"Every single payment up to {amount} needs no approval, even beyond a member's spending limit. To make limits a ceiling, have the approval tiers start at the smallest amount.":
+		"Jede einzelne Zahlung bis {amount} braucht keine Freigabe, auch über das Ausgabelimit eines Mitglieds hinaus. Damit Limits eine echte Obergrenze sind, lassen Sie die Freigabestufen beim kleinsten Betrag beginnen.",
 	"Moved in": "Eingezahlt",
 	"Taken out": "Entnommen",
 	Received: "Erhalten",

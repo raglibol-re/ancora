@@ -7,6 +7,7 @@ import { notifyAfterRelay } from "./_lib/notify.js";
 import { relayContext } from "./_lib/relayContext.js";
 import { parseSubmission, validateSubmission } from "./_lib/relayRules.js";
 import { required, serverConfig } from "./_lib/serverConfig.js";
+import { takeShare } from "./_lib/usageLimits.js";
 
 // Fee-sponsoring relayer for smart-account-kit: validate, cap the fee, then submit with the demo
 // operator's key as the fee-paying source. The validation guarantees the sponsor only signs the
@@ -34,7 +35,9 @@ export default apiHandler("POST", async (request) => {
 			413,
 		);
 	}
-	// Security invariant: the sponsor key is read only after validation and the fee check.
+	await takeShare(request, "fees", fee);
+	// Security invariant: the sponsor key is read only after validation, the fee check and the
+	// caller's daily share.
 	const sponsor = Keypair.fromSecret(required("DEPLOYER_SECRET"));
 	const hash = await invokeAsServer(
 		settings,

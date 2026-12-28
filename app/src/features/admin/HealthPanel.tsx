@@ -169,7 +169,12 @@ export function HealthPanel({ health, busy, passphrase, onRefresh }: HealthPanel
 					)}
 				</Card>
 
-				<Card title="Relayer">
+				<Card
+					title="Relayer"
+					action={
+						<Status ok={relayer.feeUse !== null} label={relayer.feeUse ? "OK" : "No limits"} />
+					}
+				>
 					<dl className={styles.list}>
 						<dt>Endpoint</dt>
 						<dd>
@@ -179,6 +184,12 @@ export function HealthPanel({ health, busy, passphrase, onRefresh }: HealthPanel
 						</dd>
 						<dt>Allowed origins</dt>
 						<dd>{relayer.allowedOrigins.join(", ")}</dd>
+						<dt>Fees in the last 24 hours</dt>
+						<dd>
+							{relayer.feeUse
+								? `${formatStroops(relayer.feeUse.usedStroops, "XLM")} of ${formatStroops(relayer.feeUse.limitStroops, "XLM")}`
+								: "Daily limits aren't working: apply the database schema (pnpm db:schema) or check the database."}
+						</dd>
 					</dl>
 				</Card>
 			</div>

@@ -8,6 +8,7 @@ import { contractsHealth, operatorHealth, rentHealth, rpcHealth } from "./_lib/h
 import { apiHandler, RequestError, readJsonObject } from "./_lib/http.js";
 import { required, serverConfig } from "./_lib/serverConfig.js";
 import { siteMode } from "./_lib/siteMode.js";
+import { feeUse } from "./_lib/usageLimits.js";
 
 // Demo admin (operator tool, testnet only). Everything here is read-only except running what is
 // due and the XLM top-up of the operator's own fee float. The operator key is not a signer
@@ -63,11 +64,12 @@ export default apiHandler("POST", async (request) => {
 	switch (body.action) {
 		case "health": {
 			const nativeToken = typeof body.nativeToken === "string" ? body.nativeToken : null;
-			const [rpc, rent, contracts, operator] = await Promise.all([
+			const [rpc, rent, contracts, operator, fees] = await Promise.all([
 				rpcHealth(settings),
 				rentHealth(settings),
 				contractsHealth(settings, contractList(body.contracts)),
 				nativeToken ? operatorHealth(settings, nativeToken) : null,
+				feeUse(),
 			]);
 			return {
 				demo: { mode: siteMode() },
@@ -78,6 +80,7 @@ export default apiHandler("POST", async (request) => {
 				relayer: {
 					allowedOrigins: [...settings.allowedOrigins],
 					rpcUrl: settings.rpcUrl,
+					feeUse: fees,
 					submitFrom: devicesSubmit() ? "device" : "server",
 				},
 			};

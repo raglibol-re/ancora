@@ -13,6 +13,7 @@ import { apiHandler, RequestError, readJsonObject } from "./_lib/http.js";
 import { invokeAsServer } from "./_lib/ledger.js";
 import { rememberOrganization } from "./_lib/organizationIndex.js";
 import { type OrgAsset, required, serverConfig } from "./_lib/serverConfig.js";
+import { FEE_ESTIMATE, takeShare } from "./_lib/usageLimits.js";
 
 // The operator deploys the organization contract and registers it. The founder (a person's
 // smart account) is the organization's first and only member; the operator holds no role. The
@@ -82,6 +83,7 @@ export default apiHandler("POST", async (request) => {
 	if (!settings.stellarRegistryContract) {
 		throw new RequestError("Server is missing the STELLAR_REGISTRY_CONTRACT setting.", 500);
 	}
+	await takeShare(request, "fees", FEE_ESTIMATE.createOrganization);
 	const operator = Keypair.fromSecret(required("DEPLOYER_SECRET"));
 	const salt = randomBytes(32);
 	const contractId = deployedContractId(settings.networkPassphrase, operator.publicKey(), salt);

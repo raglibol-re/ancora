@@ -51,6 +51,8 @@ All documented in `app/.env.example`; local values live in the gitignored `app/.
 
 **Who sends transactions.** `VITE_SUBMIT_FROM` (Vercel, production and preview): empty or `server` for the relayer, `device` for the members' devices (ARCHITECTURE, *Sending from the device*). Run `cd app && pnpm db:schema` before the first switch to `device`, then redeploy. To go back, set `server` and redeploy; fee keys keep their XLM. The current mode shows in `/admin`. Not yet tried on the public testnet or on real phones.
 
+**Daily limits.** Fees, pictures and records are limited per connection and in total (ARCHITECTURE, *Daily limits*). They need a database with the table `daily_usage`, which the build creates; without one `/admin` shows "No limits" on the Relayer card and everything goes through. The nightly end-to-end run uses up part of one connection's share; if it starts failing with 429, raise `DAILY_LIMITS` in `api/_lib/usageLimits.ts`.
+
 **Fee float.** New passes, organizations and payments cost the operator roughly 100 test XLM per new visitor (testnet rent is high; ARCHITECTURE, *Testnet rent*). The XLM float does not refill on its own: top it up from Friendbot with the button in `/admin` when it runs low. It held about 34,000 XLM on 15 Nov.
 
 **Test money.** Grants come from the operator's float of each accepted stablecoin (`api/test-money.ts`, `api/_lib/testMoney.ts`). Below 500 a grant shrinks to a tenth of the float, and a refill starts in the background:
@@ -87,7 +89,7 @@ In priority order. Product milestones are in ROADMAP.
 
 ## Known issues
 
-- **Nightly backup has never run:** the repository has no GitHub Actions secrets, so `backup.yml` starts with an empty `DATABASE_URL` and exits (every scheduled run since it was added). The account owner sets them with `gh secret set DATABASE_URL` and `gh secret set BACKUP_PASSPHRASE`, then starts one run by hand with `gh workflow run backup.yml`.
+- **Nightly backup has never run:** the repository has no GitHub Actions secrets, so `backup.yml` starts with an empty `DATABASE_URL` and exits (every scheduled run since it was added). The account owner sets them under GitHub → Settings → Secrets and variables → Actions, or with `gh secret set DATABASE_URL` and `gh secret set BACKUP_PASSPHRASE` (both ask for the value). `DATABASE_URL` is the Neon connection string, `BACKUP_PASSPHRASE` a new passphrase whose copy stays outside GitHub. Then start one run by hand with `gh workflow run backup.yml`.
 - **End-to-end flakiness in CI:** one-off stalls (15 Nov: the deal flow's "Propose the deal" click took 154 s while the page stopped painting) and testnet RPC timeouts. A flow now gets one retry in CI and the run summary lists flows that passed only on the second try; if the same flow keeps appearing there, investigate it rather than raising retries.
 - **Testnet RPC latency** is often 1–6 s per call. The app waits 12 s for `/api/health` before falling back to sample data, and every RPC client times out after 30 s and asks again up to three times while the RPC answers busy (`app/shared/rpcServer.ts`; always use `rpcServer()` or `withRpcGuards()`). Once a page runs on the testnet, a failed health check keeps it there with a "slow network" notice instead of switching to sample data.
 - **Pictures uploaded before 12 Nov** point at the old Blob store and show initials once it is deleted, until they are uploaded again.

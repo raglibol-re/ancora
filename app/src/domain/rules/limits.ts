@@ -1,5 +1,5 @@
 import type { Cents } from "../money.ts";
-import type { Member, Org, PersonId, SpendingLimit } from "./model.ts";
+import type { Member, Org, PersonId, Policy, SpendingLimit } from "./model.ts";
 
 // Crew and agent allowances: up to `amount` per rolling period goes out without approvals.
 // Mirrors the organization contract (`use_limit`, `current_window`); timestamps here are ms.
@@ -27,6 +27,21 @@ export function remainingAllowance(limit: SpendingLimit, now: number): Cents {
 
 export function fitsLimit(member: Member | undefined, amount: Cents, now: number): boolean {
 	return member?.limit !== undefined && remainingAllowance(member.limit, now) >= amount;
+}
+
+/**
+ * Up to which amount a single payment needs no approval, whoever requests it: 0 when every
+ * payment needs one, null when none does. Below it a member's limit is no ceiling, because a
+ * payment that doesn't fit the limit falls back to these rules.
+ */
+export function approvalFreeUpTo(policy: Policy): Cents | null {
+	let upTo: Cents = 0;
+	for (const tier of policy.tiers) {
+		if (tier.approvals.length > 0) return upTo;
+		if (tier.upTo === null) return null;
+		upTo = tier.upTo;
+	}
+	return upTo;
 }
 
 /** Books a payment that went out inside the member's limit. */

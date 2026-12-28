@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { sql } from "./_lib/database.js";
 import { apiHandler, RequestError } from "./_lib/http.js";
+import { takeShare } from "./_lib/usageLimits.js";
 
 // Profile pictures and organization logos, addressed by their content hash, in one function:
 // - POST with the image as the body: stores it and answers with its URL. The URL is then
@@ -46,6 +47,7 @@ const upload = apiHandler("POST", async (request) => {
 		throw new RequestError("The picture must be smaller than 300 KB.");
 	}
 	if (!looksLikeImage(bytes, type)) throw new RequestError("That file isn't a valid image.");
+	await takeShare(request, "pictures", BigInt(bytes.length));
 	const hash = createHash("sha256").update(bytes).digest("hex");
 	try {
 		await sql()`

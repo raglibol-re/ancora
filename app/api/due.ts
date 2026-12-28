@@ -9,6 +9,7 @@ import { apiHandler, RequestError, readJsonObject } from "./_lib/http.js";
 import { invokeAsServer } from "./_lib/ledger.js";
 import { rememberOrganization } from "./_lib/organizationIndex.js";
 import { required, serverConfig } from "./_lib/serverConfig.js";
+import { FEE_ESTIMATE, forgetOldUse, takeShare } from "./_lib/usageLimits.js";
 
 // Work that was decided already and only needs someone to send it, in one function since the
 // routes share their setup and time budget. The contracts let anyone do these; the operator
@@ -29,6 +30,9 @@ const runAllDue = apiHandler("GET", async (request) => {
 		secret !== undefined && request.headers.get("authorization") === `Bearer ${secret}`;
 	if (!fromCron) requireAdmin(request, process.env.ADMIN_PASSPHRASE);
 	const settings = serverConfig();
+	await forgetOldUse().catch((error: unknown) =>
+		console.error("[limits] cleanup", error instanceof Error ? error.message : error),
+	);
 	if (devicesSubmit()) return remindOfDue(settings);
 	const operator = Keypair.fromSecret(required("DEPLOYER_SECRET"));
 	const orders = await runDueOrders(settings, operator);
@@ -60,6 +64,7 @@ const runOne = apiHandler("POST", async (request) => {
 			? (["run_standing_order", orderId] as const)
 			: [null, 0];
 	if (!fn) throw new RequestError("Send the request id or the standing order id.");
+	await takeShare(request, "fees", FEE_ESTIMATE.runDue);
 	const hash = await invokeAsServer(
 		settings,
 		Keypair.fromSecret(required("DEPLOYER_SECRET")),
